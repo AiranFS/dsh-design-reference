@@ -1,35 +1,64 @@
-[简体中文](../README.md) · [English](README.en.md)
+<h1 align="center">dsh-design-reference</h1>
 
-# Riferimenti di design per DSH
+<p align="center"><strong>Confronta più stili sulla stessa interfaccia in DeepSeek Harness.</strong></p>
 
-Esplora offline 134 riferimenti di design in **DeepSeek Harness**. Confronta palette, caratteri e spaziature, poi copia i valori e il link alla fonte in formato JSON per il tuo sito, la tua app o la tua presentazione.
+<p align="center">
+  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml"><img alt="Check plugin" src="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
+</p>
 
-![Galleria con risultati di ricerca, palette ed esempio di impaginazione](gallery.png)
+<p align="center">
+  <strong>Italiano</strong> · <a href="../README.md">简体中文</a> · <a href="README.en.md">English</a>　|　<a href="#guida-rapida">Guida rapida</a> · <a href="#esplorare-la-galleria">Anteprima</a> · <a href="https://github.com/AiranFS/dsh-design-reference/issues">Segnala un problema</a>
+</p>
+
+<p align="center">
+  <img src="cover.png" alt="DSH Design Reference — Color, Type, Space" width="100%">
+</p>
+
+<details>
+<summary>🌐 Languages · 12</summary>
+
+<a href="../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa Indonesia</a>
+
+</details>
+
+## Panoramica del progetto
+
+Questo plugin per **DeepSeek Harness (DSH)** ti permette di consultare offline 134 riferimenti di design. L’interfaccia è disponibile in 12 lingue. Confronta palette, caratteri e spaziature per il tuo sito, la tua app o la tua presentazione.
 
 ## Guida rapida
 
-Usa Node.js 24 e un profilo DSH Web o Desktop con strumenti, competenze e server web attivi. Nei comandi sostituisci `desktop` con il nome del tuo profilo.
+Servono Node.js 24 e un profilo DSH Web o Desktop con strumenti, competenze e server web attivi.
 
-### Installare una versione pubblicata
-
-Scarica il file `.tgz` dalla pagina dell’[ultima versione pubblicata](https://github.com/AiranFS/dsh-design-reference/releases/latest). Nella cartella dei download usa il nome esatto del file scaricato. Per la versione 0.2.0 esegui questo comando.
+1. Scarica il file `.tgz` dalla pagina dell’[ultima versione pubblicata](https://github.com/AiranFS/dsh-design-reference/releases/latest) e rinominalo in `dsh-design-reference.tgz`.
+2. Apri un terminale nella cartella dei download. Se usi un altro profilo, sostituisci `desktop` con il nome del tuo profilo nel comando seguente.
 
 ~~~sh
-dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
+dsh plugin --profile desktop add ./dsh-design-reference.tgz
 ~~~
 
-Se il profilo richiede l’attivazione manuale, abilita il plugin nella sezione **Plugins** e ricarica l’interfaccia di DSH.
+Se necessario, abilita il plugin nella sezione **Plugins** e ricarica l’interfaccia di DSH. Nella barra laterale, seleziona **Riferimenti di design** sopra gli spazi di lavoro. La galleria si apre nell’area principale.
 
-### Esplorare la galleria nella versione di sviluppo 0.3.0
+Il ramo principale può includere funzionalità ancora assenti nella versione pubblicata su GitHub.
 
-1. Nella barra laterale di DSH seleziona **Riferimenti di design** sopra gli spazi di lavoro. La galleria si apre in una pagina dedicata nell’area principale.
-2. Cerca **Linear** o `#5e6ad2`. Quando selezioni una scheda, tutta la galleria ne adotta lo stile. Puoi anche seguire il tema di DSH o scegliere la modalità chiara o scura. La chat, la barra laterale e il tema globale restano invariati.
-3. Inizia dall’esempio compatto. Espandi i grafici, il modulo e l’elenco per confrontare gli stili. La modalità sfondo mostra un effetto vetro satinato semitrasparente solo se DSH fornisce già un’immagine di sfondo. Puoi tornare a uno sfondo a tinta unita in qualsiasi momento.
-4. Copia i valori in formato JSON oppure apri una sezione del file `DESIGN.md` originale. Consulta prima la cache e scarica la fonte da GitHub quando serve. Se salvi una preferenza per il progetto, cambia solo l’ordine dei risultati.
+## Esplorare la galleria
 
-## Verificare e installare la versione 0.3.0 dai sorgenti
+![Risultati di ricerca, palette ed esempio di impaginazione nella galleria](gallery.png)
 
-Servono Node.js 24, pnpm 11.28.5 e Chrome. Esegui questi comandi dalla radice del repository.
+Cerca un marchio come **Linear** o un codice colore come `#5e6ad2`. Seleziona una scheda per applicarne lo stile alla galleria. Espandi i grafici, il modulo o l’elenco per confrontare la resa dei singoli elementi.
+
+La galleria può seguire il tema di DSH oppure usare la modalità chiara o scura. Se DSH dispone di un’immagine di sfondo, puoi anche provare l’effetto vetro satinato. La chat e la barra laterale mantengono il loro aspetto.
+
+[Linear](linear.png) · [Airbnb](airbnb.png) · [Vetro satinato](glass.png)
+
+Copia i valori e il link alla fonte in formato JSON oppure consulta la sezione del file `DESIGN.md` originale che ti interessa. Controlla prima la cache locale e scarica il testo da GitHub solo quando serve. Se salvi una preferenza per il progetto, cambia solo l’ordine dei risultati.
+
+## Verifica locale
+
+Usa Node.js 24 e la versione di pnpm indicata nel campo `packageManager` di [package.json](../package.json). Per i test nel browser serve Chrome. Esegui questi comandi dalla radice del repository.
 
 ~~~sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -38,12 +67,13 @@ pnpm run test:browser
 pnpm run preview
 ~~~
 
-Apri l’indirizzo locale indicato nel terminale. Arresta il server di anteprima con Ctrl+C, poi crea e installa il pacchetto locale.
+Apri l’indirizzo locale indicato nel terminale. Arresta il server di anteprima con **Ctrl+C**, poi crea il pacchetto.
 
 ~~~sh
 npm pack
-dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 ~~~
+
+Per installare il pacchetto locale, rinomina il file generato come indicato nella guida rapida ed esegui il comando di installazione dalla stessa cartella.
 
 ## Struttura del repository
 

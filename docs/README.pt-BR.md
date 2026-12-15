@@ -1,35 +1,62 @@
-[简体中文](../README.md) · [English](README.en.md)
+<h1 align="center">dsh-design-reference</h1>
 
-# DSH Design Reference — Referências de design
+<p align="center"><strong>Compare estilos na mesma interface do DeepSeek Harness.</strong></p>
 
-Explore 134 referências de design offline no **DeepSeek Harness (DSH)**. Compare paletas, tipografia e espaçamentos e copie os valores e o link da fonte em JSON para usar em um site, aplicativo ou apresentação.
+<p align="center">
+  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml"><img alt="Check plugin" src="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
+</p>
 
-![Galeria com resultados de busca, paleta de cores e exemplo de layout](gallery.png)
+<p align="center">
+  <strong>Português (Brasil)</strong> · <a href="../README.md">简体中文</a> · <a href="README.en.md">English</a>　|　<a href="#início-rápido">Início rápido</a> · <a href="#prévia-da-galeria">Prévia</a> · <a href="https://github.com/AiranFS/dsh-design-reference/issues">Relatar problema</a>
+</p>
+
+<p align="center">
+  <img src="cover.png" alt="DSH Design Reference — Color, Type, Space" width="100%">
+</p>
+
+<details>
+<summary>🌐 Languages · 12</summary>
+
+<a href="../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa Indonesia</a>
+
+</details>
+
+## Visão geral do projeto
+
+O DSH Design Reference reúne 134 referências de design para consulta offline no **DeepSeek Harness (DSH)**. A interface está disponível em 12 idiomas. Compare cores, tipografia e espaçamentos no mesmo layout e copie os valores e o link da fonte em JSON.
 
 ## Início rápido
 
-Use o Node.js 24 e um perfil do DSH Web ou Desktop com ferramentas, habilidades e servidor web habilitados. Nos comandos, substitua `desktop` pelo nome do seu perfil.
+Use o Node.js 24 e um perfil do DSH Web ou Desktop com ferramentas, habilidades e servidor web habilitados.
 
-### Instalar uma versão publicada
-
-Baixe o arquivo `.tgz` da [versão mais recente](https://github.com/AiranFS/dsh-design-reference/releases/latest). Na pasta de downloads, execute o comando com o nome exato do arquivo baixado. O exemplo usa a versão 0.2.0.
+1. Baixe o arquivo `.tgz` da [versão mais recente](https://github.com/AiranFS/dsh-design-reference/releases/latest) e renomeie-o para `dsh-design-reference.tgz`.
+2. Abra um terminal na pasta de downloads. Se usar outro perfil, substitua `desktop` pelo nome dele no comando abaixo.
 
 ~~~sh
-dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
+dsh plugin --profile desktop add ./dsh-design-reference.tgz
 ~~~
 
-Se o perfil exigir ativação manual, habilite a extensão em **Plugins** e atualize a interface do DSH.
+Se o perfil exigir ativação manual, habilite o plugin em **Plugins** e atualize a interface do DSH. Na barra lateral, clique em **Referências de design**, acima de **Espaço de trabalho**, para abrir a galeria na área principal.
 
-### Explorar a versão em desenvolvimento (0.3.0)
+## Prévia da galeria
 
-1. Na barra lateral do DSH, selecione **Referências de design** acima de **Espaço de trabalho**. Essa opção da navegação nativa abre uma página própria na área principal (`main`).
-2. Busque **Linear** ou `#5e6ad2` e selecione um cartão. A galeria inteira adota o estilo da referência. Você também pode acompanhar o tema do DSH ou escolher o modo claro ou escuro. O chat, a barra lateral e o tema global permanecem como estão.
-3. Comece pelo exemplo compacto. Expanda os gráficos, o formulário e a lista para testar o estilo com dados fictícios. No modo papel de parede, o efeito de vidro fosco semitransparente só aparece quando o DSH já fornece uma imagem de fundo. Você pode voltar ao fundo sólido a qualquer momento.
-4. Copie os valores em JSON ou abra uma seção do `DESIGN.md` original. Consulte o cache antes de baixar o documento do GitHub. Para dar prioridade à referência nas buscas, informe o caminho absoluto da pasta do projeto e clique em **Definir referência do projeto**. A preferência só altera a ordem dos resultados.
+As imagens mostram a galeria da branch principal. Os recursos da versão publicada no GitHub podem variar.
 
-## Verificar e instalar a versão 0.3.0 a partir do código-fonte
+![Galeria com resultados de busca, paleta de cores e exemplo de layout](gallery.png)
 
-Use **Node.js 24**, **pnpm 11.28.5** e **Chrome**. Na raiz do repositório, instale as dependências, execute os testes e inicie a prévia local.
+Compare os estilos de [Linear](linear.png) e [Airbnb](airbnb.png) ou veja o [efeito de vidro fosco](glass.png).
+
+- Busque **Linear** ou `#5e6ad2` e selecione um cartão para aplicar o estilo à galeria inteira. Expanda os gráficos, o formulário e a lista para comparar as referências com os mesmos dados.
+- Use o tema do DSH ou escolha o modo claro ou escuro. A escolha afeta apenas a galeria. Se o DSH tiver um papel de parede, você pode alternar entre o efeito de vidro fosco e o fundo sólido.
+- Copie os valores em JSON. Para consultar uma seção do `DESIGN.md` original, verifique o cache e baixe o documento do GitHub só se precisar. Salvar uma referência para o projeto é opcional e só altera a ordem dos resultados da busca.
+
+## Verificação local
+
+Use o Node.js 24 e a versão do pnpm indicada no campo `packageManager` do [package.json](../package.json). Os testes de navegador exigem o Chrome. Na raiz do repositório, execute os comandos a seguir.
 
 ~~~sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -38,14 +65,13 @@ pnpm run test:browser
 pnpm run preview
 ~~~
 
-Abra o endereço local exibido no terminal. Selecione duas referências em sequência e confira se o estilo muda em toda a galeria. Encerre a prévia com **Ctrl+C** e execute os comandos abaixo para gerar e instalar o pacote local.
+Abra o endereço local exibido no terminal. Selecione dois cartões, um de cada vez, e confira se o estilo muda em toda a galeria. Encerre a prévia com **Ctrl+C** e gere o pacote local.
 
 ~~~sh
 npm pack
-dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 ~~~
 
-## Estrutura do repositório
+## Estrutura de diretórios
 
 | Diretório | Conteúdo |
 | --- | --- |
@@ -56,8 +82,8 @@ dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 | [data/](../data/) | Índice local e metadados das fontes |
 | [scripts/](../scripts/) · [tests/](../tests/) | Prévia, verificação do pacote e testes |
 
-## Origem, modificações e licenças
+## Projeto de origem e modificações
 
-O índice usa o commit [`f263c872e7ca1d41581cfee762df0017ce9018cc`](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc) de [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md). Este projeto extrai valores de design, localizações das seções e créditos. Também acrescenta busca local, exemplos interativos e integração com o DSH. Os documentos completos permanecem no repositório de origem.
+O índice incluído no plugin se baseia no commit [`f263c872e7ca1d41581cfee762df0017ce9018cc`](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc) de [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md). O projeto extrai os valores de design, a localização das seções e os créditos. Também acrescenta busca local, exemplos interativos e integração com o DSH. Os documentos completos ficam no repositório de origem.
 
 O código do plugin usa a [licença MIT](../LICENSE). Os [avisos de terceiros](../THIRD-PARTY.txt) preservam a licença MIT e os créditos da VoltAgent. Consulte cada fonte para verificar os termos adicionais. Os nomes de produtos e as marcas pertencem aos respectivos titulares.

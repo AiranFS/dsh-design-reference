@@ -1,37 +1,63 @@
-[简体中文](../README.md) · [English](README.en.md)
+<h1 align="center">dsh-design-reference</h1>
 
-# Referensi desain untuk DSH
+<p align="center"><strong>Bandingkan gaya desain pada satu antarmuka di DeepSeek Harness.</strong></p>
 
-Cari palet warna, ukuran huruf, dan jarak antarelemen untuk situs web, aplikasi, atau presentasi di DeepSeek Harness (DSH). Anda bisa menelusuri 134 referensi secara luring, menyalin nilai desain dalam format JSON, dan membuka bagian tertentu dari dokumen asli saat memerlukan penjelasan lebih lanjut.
+<p align="center">
+  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml"><img alt="Check plugin" src="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
+</p>
 
-![Galeri berisi hasil pencarian, palet warna, dan contoh tata letak](gallery.png)
+<p align="center">
+  <strong>Bahasa Indonesia</strong> · <a href="../README.md">简体中文</a> · <a href="README.en.md">English</a>　|　<a href="#panduan-cepat">Mulai cepat</a> · <a href="#pratinjau-galeri">Pratinjau</a> · <a href="https://github.com/AiranFS/dsh-design-reference/issues">Laporkan masalah</a>
+</p>
+
+<p align="center">
+  <img src="cover.png" alt="DSH Design Reference — Color, Type, Space" width="100%">
+</p>
+
+<details>
+<summary>🌐 Languages · 12</summary>
+
+<a href="../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa Indonesia</a>
+
+</details>
+
+## Tentang proyek
+
+Referensi desain adalah plugin DeepSeek Harness (DSH) dengan galeri dalam 12 bahasa. Anda bisa menelusuri 134 referensi desain secara luring, membandingkan palet warna, ukuran huruf, dan jarak antarelemen, lalu menyalin nilai yang dibutuhkan dalam format JSON untuk situs web, aplikasi, atau presentasi.
 
 ## Panduan cepat
 
-### Memasang versi rilis
+Siapkan Node.js 24 dan pilih profil DSH Desktop atau Web yang sudah mengaktifkan alat, keterampilan, dan server web.
 
-Siapkan Node.js 24 dan profil DSH Desktop atau Web dengan alat, keterampilan, dan server web yang aktif. Unduh berkas `.tgz` dari bagian **Assets** di [halaman rilis terbaru](https://github.com/AiranFS/dsh-design-reference/releases/latest). Jalankan perintah ini di folder unduhan. Contoh ini memakai versi 0.2.0. Sesuaikan nomor versi dengan nama berkas yang diunduh dan ganti `desktop` dengan nama profil Anda.
+Unduh berkas `.tgz` dari bagian **Assets** di [rilis terbaru](https://github.com/AiranFS/dsh-design-reference/releases/latest), lalu ubah namanya menjadi `dsh-design-reference.tgz`. Jalankan perintah berikut di folder unduhan. Jika Anda menggunakan profil lain, ganti `desktop` dengan nama profil tersebut.
 
 ~~~sh
-dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
+dsh plugin --profile desktop add ./dsh-design-reference.tgz
 ~~~
 
-Jika profil memerlukan aktivasi manual, aktifkan plugin di halaman pengelolaan plugin, lalu muat ulang antarmuka DSH.
+Jika perlu, aktifkan plugin secara manual di halaman pengelolaan plugin, lalu muat ulang DSH. Pilih **Referensi desain** di atas daftar ruang kerja untuk membuka galeri di halaman utama.
 
-### Mencoba versi pengembangan 0.3.0
+## Pratinjau galeri
 
-Ikuti petunjuk di bawah untuk membangun dan memasang plugin dari kode sumber terlebih dahulu.
+Cuplikan layar berikut menampilkan galeri dari cabang utama. Fitur yang tersedia dalam rilis GitHub bisa berbeda dari fitur di cabang utama.
 
-1. Pilih **Referensi desain** di menu navigasi DSH di atas daftar ruang kerja. Galeri terbuka di halaman tersendiri di area utama (`main`).
-2. Cari `Linear` atau `#5e6ad2`, lalu pilih kartu. Seluruh halaman galeri otomatis mengikuti gaya referensi itu. Anda juga dapat mengikuti tema DSH atau memilih mode terang maupun gelap secara manual.
-3. Galeri menampilkan contoh sederhana terlebih dahulu. Buka contoh grafik, formulir, dan daftar sesuai kebutuhan. Dalam mode gambar latar, efek kaca buram semitransparan hanya muncul jika DSH sudah memiliki latar belakang. Anda bisa kembali ke warna polos kapan saja. Tampilan obrolan, bilah samping, dan tema global DSH tetap sama.
-4. Periksa warna, ukuran huruf, jarak, dan radius sudut, lalu salin JSON. Saat membuka bagian dokumen, plugin memeriksa cache terlebih dahulu. Plugin baru mengunduh dan memverifikasi dokumen saat Anda memilih untuk memuat teks aslinya.
+![Hasil pencarian, palet warna, dan contoh tata letak di galeri](gallery.png)
 
-Untuk memprioritaskan referensi pada pencarian berikutnya, masukkan jalur absolut folder proyek dan simpan preferensi. Preferensi hanya memengaruhi urutan hasil dan dapat dihapus kapan saja.
+[Linear](linear.png) · [Airbnb](airbnb.png) · [Efek kaca buram](glass.png)
 
-## Verifikasi lokal dan pembuatan paket
+1. Cari nama merek seperti `Linear` atau kode warna seperti `#5e6ad2`. Pilih kartu untuk melihat gaya referensi tersebut di seluruh halaman galeri.
+2. Ikuti tema DSH atau pilih mode terang atau gelap secara manual. Jika sudah memasang gambar latar di DSH, aktifkan mode gambar latar untuk melihat efek kaca buram. Pengaturan ini hanya berlaku di galeri.
+3. Buka contoh grafik, formulir, atau daftar saat ingin membandingkan komponen. Ketika Anda membuka bagian dokumen, plugin memeriksa cache terlebih dahulu. Plugin hanya mengunduh dan memverifikasi dokumen jika Anda memilih untuk memuat teks aslinya.
 
-Siapkan Node.js 24, pnpm 11.28.5, dan Chrome. Jalankan perintah berikut dari direktori utama repositori.
+Agar referensi pilihan Anda muncul lebih awal pada pencarian berikutnya, masukkan jalur absolut folder proyek dan simpan preferensi. Preferensi hanya memengaruhi urutan hasil pencarian dan dapat dihapus kapan saja.
+
+## Verifikasi lokal
+
+Siapkan Node.js 24, Chrome, dan pnpm sesuai versi yang ditentukan oleh `packageManager` di [package.json](../package.json). Jalankan perintah berikut secara berurutan dari direktori utama repositori.
 
 ~~~sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -40,11 +66,10 @@ pnpm run test:browser
 pnpm run preview
 ~~~
 
-Buka alamat lokal yang muncul di terminal dengan Chrome. Pilih dua kartu secara bergantian dan pastikan gaya seluruh halaman galeri ikut berubah. Setelah selesai, tekan Ctrl+C untuk menghentikan pratinjau, lalu buat dan pasang paket pengembangan.
+Buka alamat lokal yang muncul di terminal dengan Chrome. Pilih dua kartu secara bergantian dan pastikan gaya galeri ikut berubah. Tekan `Ctrl+C` untuk menghentikan pratinjau, lalu jalankan perintah berikut untuk membuat paket.
 
 ~~~sh
 npm pack
-dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 ~~~
 
 ## Struktur direktori
@@ -56,7 +81,7 @@ dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 | [data/](../data/), [skills/](../skills/) | Indeks bawaan, informasi sumber, dan keterampilan agen |
 | [scripts/](../scripts/), [tests/](../tests/) | Pratinjau, pemeriksaan paket, dan pengujian otomatis |
 
-## Sumber, perubahan, dan lisensi
+## Sumber dan perubahan
 
 Indeks mengacu pada [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) di commit [`f263c872e7ca1d41581cfee762df0017ce9018cc`](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc). Proyek ini mengekstrak nilai desain, tautan sumber, dan lokasi 4.827 bagian dari 134 dokumen `DESIGN.md`. Dokumen lengkap tetap berada di repositori asal. Pencarian lokal, galeri multibahasa, dan integrasi DSH dikembangkan dalam proyek ini.
 

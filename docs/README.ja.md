@@ -1,37 +1,63 @@
-[简体中文](../README.md) · [English](README.en.md)
+<h1 align="center">dsh-design-reference</h1>
 
-# DSH デザイン参考集
+<p align="center"><strong>DeepSeek Harness の同じ画面でデザインの違いを比べましょう。</strong></p>
 
-DeepSeek Harness（DSH）で、Web ページやアプリ、スライドの配色や文字サイズ、余白を検討できます。134 件の資料をオフラインで検索し、デザインの数値や色を JSON でコピーできます。背景を詳しく知りたいときは、必要な章だけ原文を開けます。
+<p align="center">
+  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml"><img alt="Check plugin" src="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
+</p>
 
-![検索結果、カラーパレット、レイアウト例を表示したギャラリー](gallery.png)
+<p align="center">
+  <strong>日本語</strong> · <a href="../README.md">简体中文</a> · <a href="README.en.md">English</a>　|　<a href="#クイックスタート">クイックスタート</a> · <a href="#表示例">プレビュー</a> · <a href="https://github.com/AiranFS/dsh-design-reference/issues">問題を報告</a>
+</p>
+
+<p align="center">
+  <img src="cover.png" alt="DSH Design Reference — Color, Type, Space" width="100%">
+</p>
+
+<details>
+<summary>🌐 Languages · 12</summary>
+
+<a href="../README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.it.md">Italiano</a> · <a href="README.id.md">Bahasa Indonesia</a>
+
+</details>
+
+## プロジェクト概要
+
+「デザイン参考集」は DeepSeek Harness（DSH）用のプラグインです。12 言語に対応したギャラリーで、134 件のデザイン資料をオフラインで検索できます。Web ページやアプリ、スライドの配色や文字サイズ、余白を見比べて、必要な値を JSON 形式でコピーできます。
 
 ## クイックスタート
 
-### リリース版をインストールする
+Node.js 24 と、ツール、スキル、Web サーバーが有効な DSH デスクトップ版または Web 版のプロファイルを用意します。
 
-Node.js 24 と、ツール、スキル、Web サーバーが有効な DSH デスクトップ版または Web 版のプロファイルを用意します。[最新リリース](https://github.com/AiranFS/dsh-design-reference/releases/latest)の **Assets** から `.tgz` ファイルをダウンロードし、保存先で次のコマンドを実行します。例は 0.2.0 です。実際のファイル名に合わせてバージョンを、使用するプロファイル名に合わせて `desktop` を変更してください。
+[最新リリース](https://github.com/AiranFS/dsh-design-reference/releases/latest)の **Assets** から `.tgz` ファイルをダウンロードし、名前を `dsh-design-reference.tgz` に変更します。別のプロファイルを使う場合は `desktop` をその名前に置き換え、ダウンロード先のフォルダーで次のコマンドを実行します。
 
 ~~~sh
-dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
+dsh plugin --profile desktop add ./dsh-design-reference.tgz
 ~~~
 
-手動での有効化が必要な場合は、プラグイン管理画面で有効にしてから画面を再読み込みします。
+手動での有効化が必要な場合は、プラグイン管理画面で有効にしてから DSH を再読み込みします。「ワークスペース」の上にある「デザイン参考集」を選ぶと、メイン画面にギャラリーが開きます。
 
-### 開発版 0.3.0 を試す
+## 表示例
 
-先に下記の手順でソースからビルドしてインストールします。
+以下はメインブランチの画面です。GitHub のリリース版では、利用できる機能が異なる場合があります。
 
-1. ワークスペースの上にある DSH のナビゲーションで「デザイン参考集」を選びます。メイン領域（`main`）にギャラリーが独立したページとして開きます。
-2. `Linear`、`#5e6ad2`、「ダーク系のテックダッシュボード」などで検索します。カードを選ぶと、ギャラリーのページ全体にそのデザインが自動で反映されます。DSH のテーマに合わせることも、ライトとダークを手動で切り替えることもできます。
-3. 最初はシンプルなサンプルが表示されます。必要に応じてグラフ、フォーム、リストの例を展開します。壁紙モードでは DSH に背景が設定されている場合に限り、半透明のすりガラス効果が現れます。単色の背景にも戻せます。チャット、サイドバー、DSH 全体のテーマはそのままです。
-4. 色、文字サイズ、余白、角丸を確認して JSON をコピーします。章を開くとまずキャッシュを確認します。原文の読み込みを選んだときに、その文書をダウンロードして検証します。
+![ギャラリーの検索結果、カラーパレット、レイアウト例](gallery.png)
 
-次回の検索で優先したい資料は、プロジェクトフォルダーの絶対パスを入力して保存します。設定は検索順位だけに影響し、いつでも解除できます。
+[Linear](linear.png) · [Airbnb](airbnb.png) · [すりガラス効果](glass.png)
 
-## ローカルでの検証とパッケージ作成
+1. ブランド名の `Linear` やカラーコードの `#5e6ad2` で検索します。カードを選ぶと、そのスタイルでギャラリー全体をプレビューできます。
+2. テーマは DSH に合わせるか、ライトとダークを手動で切り替えます。DSH に背景を設定している場合は、壁紙モードですりガラス効果を確認できます。変更はギャラリー内だけに反映されます。
+3. 比較したいときだけ、グラフやフォーム、リストの例を展開します。章を開くと、まずキャッシュが参照されます。原文の読み込みを選んだときだけ、プラグインが対象の文書をダウンロードして検証します。
 
-Node.js 24、pnpm 11.28.5、Chrome を用意し、リポジトリのルートで実行します。
+次回の検索で選んだ資料を優先するには、プロジェクトフォルダーの絶対パスを入力して設定を保存します。設定は検索順位だけに影響し、いつでも解除できます。
+
+## ローカルでの検証
+
+Node.js 24、Chrome、[package.json](../package.json) の `packageManager` で指定されたバージョンの pnpm を用意し、リポジトリのルートで次のコマンドを順に実行します。
 
 ~~~sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -40,11 +66,10 @@ pnpm run test:browser
 pnpm run preview
 ~~~
 
-ターミナルに表示されたローカル URL を Chrome で開きます。カードを 2 枚順に選び、ギャラリー全体のスタイルが切り替わることを確認します。その後、Ctrl+C でプレビューを停止し、開発版をパッケージ化してインストールします。
+ターミナルに表示されたローカル URL を Chrome で開きます。カードを 2 枚順に選び、ギャラリーのスタイルが切り替わることを確認します。`Ctrl+C` でプレビューを停止したら、次のコマンドでパッケージを作成します。
 
 ~~~sh
 npm pack
-dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 ~~~
 
 ## ディレクトリ構成
@@ -56,7 +81,7 @@ dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 | [data/](../data/)、[skills/](../skills/) | 同梱の索引、出典情報、エージェント用スキル |
 | [scripts/](../scripts/)、[tests/](../tests/) | プレビュー、パッケージの検証、自動テスト |
 
-## 参照元、変更点、ライセンス
+## 参照元と変更点
 
 索引の作成には [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) のコミット [`f263c872e7ca1d41581cfee762df0017ce9018cc`](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc) を使用しています。134 件の `DESIGN.md` からデザインの値、出典へのリンク、4,827 件の章の位置情報を抽出しました。原文は上流リポジトリにあり、本プロジェクトではローカル検索、多言語ギャラリー、DSH 連携を独自に実装しています。
 
