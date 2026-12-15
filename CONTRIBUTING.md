@@ -21,3 +21,17 @@ node scripts/update-index.mjs --tree data/source-tree.json --source /path/to/awe
 ~~~
 
 Generated timestamps can vary. Compare indexId, computed from the versioned source and entries. Ship only metadata, attribution and reference values. The original documents stay upstream. Keep the release tarball separate from the Git tree.
+
+## Distribution badges
+
+GitHub Releases and the npm registry are separate distribution channels. Keep the npm badge linked to the latest GitHub release while the package is unpublished. After the first public npm release, verify the package identity and latest version with the command below. Then replace the unpublished badge in the root and localized guides with the live version badge and link it to the npm package page.
+
+~~~sh
+npm view dsh-design-reference name version repository.url --registry=https://registry.npmjs.org
+~~~
+
+~~~html
+<a href="https://www.npmjs.com/package/dsh-design-reference"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-design-reference?style=flat-square&amp;logo=npm&amp;logoColor=white&amp;color=CB3837"></a>
+~~~
+
+Verify the registry version separately from the package manifest and GitHub release tag. Run the documentation tests after changing the badges.

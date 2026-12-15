@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
-  <a href="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml"><img alt="Check plugin" src="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="npm: unpublished" src="https://img.shields.io/badge/npm-unpublished-777777?style=flat-square&amp;logo=npm&amp;logoColor=white"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
@@ -49,7 +49,7 @@ Node.js 24를 준비하고 도구, 스킬, 웹 서버가 활성화된 DSH 데스
 dsh plugin --profile desktop add ./dsh-design-reference.tgz
 ~~~
 
-수동으로 활성화해야 하는 경우 플러그인 관리 화면에서 플러그인을 켜고 DSH를 새로 고치세요. 워크스페이스 위의 **디자인 레퍼런스**를 선택하면 메인 화면에 갤러리가 열립니다.
+수동으로 활성화해야 하는 경우 플러그인 관리 화면에서 플러그인을 켜고 DSH를 새로 고치세요. 사이드바에서 **디자인 레퍼런스**를 여세요. 설치한 버전에 따라 위치가 달라질 수 있습니다.
 
 ## 미리 보기
 

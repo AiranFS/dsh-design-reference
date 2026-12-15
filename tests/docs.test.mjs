@@ -3,6 +3,14 @@ import assert from 'node:assert/strict'
 import { readFile,access,readdir } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 
+function introHasReleaseAndNpm(text) {
+  const header=text.split(/^## /m)[0]
+  const release=header.includes('img.shields.io/github/v/release/AiranFS/dsh-design-reference')
+  const npm=header.includes('img.shields.io/npm/v/dsh-design-reference?')
+  const pending=header.includes('img.shields.io/badge/npm-unpublished-') && header.includes('alt="npm: unpublished"')
+  return release && npm!==pending
+}
+
 test('all language guides link to checked-in files and explain source builds', async()=>{
   const files=['README.md',...(await readdir('docs')).filter(f=>f.startsWith('README.')).map(f=>'docs/'+f)]
   assert.equal(files.length,13)
@@ -14,7 +22,8 @@ test('all language guides link to checked-in files and explain source builds', a
     for(const token of ['dsh plugin --profile desktop add ./dsh-design-reference.tgz','pnpm run check','pnpm run preview','pnpm run test:browser','npm pack','VoltAgent/awesome-design-md','/releases/latest']) assert.ok(text.includes(token),f+' '+token)
     assert.doesNotMatch(text,/\bv?\d+\.\d+\.\d+\b/,f)
     assert.equal((text.match(/<h1 align="center">/g)||[]).length,1,f)
-    assert.ok(text.includes('actions/workflows/check.yml/badge.svg') && text.includes('img.shields.io/github/v/release/'),f)
+    assert.ok(introHasReleaseAndNpm(text),f+' needs release and npm badges')
+    assert.doesNotMatch(text,/alt="Check plugin"|actions\/workflows\/check[.]yml\/badge[.]svg/i,f)
     const [intro,...sections]=text.split(/^## /m)
     assert.equal((intro.match(/cover\.png/g)||[]).length,1,f)
     assert.ok(!intro.includes('gallery.png') && sections.length>=5,f)

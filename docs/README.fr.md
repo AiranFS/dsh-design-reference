@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
-  <a href="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml"><img alt="Check plugin" src="https://github.com/AiranFS/dsh-design-reference/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="npm: unpublished" src="https://img.shields.io/badge/npm-unpublished-777777?style=flat-square&amp;logo=npm&amp;logoColor=white"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
@@ -50,7 +50,7 @@ Utilisez Node.js 24 et un profil DSH Web ou Desktop avec les outils, les compét
 dsh plugin --profile desktop add ./dsh-design-reference.tgz
 ~~~
 
-Si nécessaire, activez l’extension dans **Plugins**, puis actualisez l’interface de DSH. Dans la barre latérale, cliquez sur **Références de design** au-dessus des espaces de travail. La galerie s’ouvre dans la zone principale.
+Si nécessaire, activez l’extension dans **Plugins**, puis actualisez l’interface de DSH. Ouvrez **Références de design** dans la barre latérale. Son emplacement dépend de la version installée.
 
 Certaines fonctionnalités de la branche principale peuvent manquer dans la version publiée sur GitHub.
 

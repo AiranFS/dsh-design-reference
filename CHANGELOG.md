@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0
+## Unreleased
 
 - Restyle the gallery as you select references. Choose a fixed scheme or follow the host, and switch between automatic, frosted and opaque backgrounds. Keep interactive examples collapsed by default.
 
