@@ -121,6 +121,7 @@
     "reference": "跟隨參考",
     "host": "跟隨主程式",
     "surface": "背景",
+    "translucent": "半透明",
     "glass": "霧面玻璃",
     "solid": "純色",
     "expandDemo": "展開互動範例",

@@ -49,6 +49,18 @@ export class DesignReferenceStore {
     const warnings=index.entries.flatMap(row=>row.warnings.map(message=>row.slug+' '+message));
     return structuredClone({...index,total:index.entries.length,preference,warnings,versions:this.#versions});
   }
+  // Return one consistent snapshot for the panel without cloning the entire index twice.
+  async gallery({workspace,query,limit}) {
+    const preference=workspace ? await this.preference({workspace,action:'get'}) : null;
+    const index=this.#index;
+    const {items}=searchIndex(index,{query,limit,workspace,browse:!query,preference});
+    return {
+      status:{indexId:index.indexId,commit:index.commit,total:index.entries.length,preference,versions:this.#versions},
+      items:items.map(({slug,name,tags,reasons,sourceUrl,summary,license,sections})=>({
+        slug,name,tags,reasons,sourceUrl,summary,license,sections:sections.map(({id,title})=>({id,title}))
+      }))
+    };
+  }
   async search({workspace,...args}={}) {
     const preference=workspace ? await this.preference({workspace,action:'get'}) : null;
     return structuredClone(searchIndex(this.#index,{...args,preference}));

@@ -43,7 +43,7 @@ export function createHttpRoute({store,ready}) {
     const path = url.pathname.slice((prefix+'/api/').length)
     const params = url.searchParams
     if (!url.pathname.startsWith(prefix+'/api/')) invalid('路径无效','not-found',404)
-    if (req.method === 'GET' && ['search','status'].includes(path)) {
+    if (req.method === 'GET' && ['search','status','gallery'].includes(path)) {
       await ready
       const workspace = params.get('workspace')?.trim() || undefined
       if (path === 'status') {
@@ -52,6 +52,7 @@ export function createHttpRoute({store,ready}) {
       }
       const query = (params.get('q') || '').trim().slice(0,512)
       const limit = Math.max(1,Math.min(200,Number(params.get('limit')) || 200))
+      if (path === 'gallery') return store.gallery({query,limit,workspace})
       return store.search({query,limit,workspace,browse:!query})
     }
     if (req.method !== 'POST' || !['preference','read','update'].includes(path)) invalid('路径无效','not-found',404)

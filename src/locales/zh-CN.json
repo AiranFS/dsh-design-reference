@@ -121,6 +121,7 @@
     "reference": "跟随参考",
     "host": "跟随宿主",
     "surface": "背景",
+    "translucent": "半透明",
     "glass": "磨砂",
     "solid": "实色",
     "expandDemo": "展开交互示例",

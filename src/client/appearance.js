@@ -27,13 +27,30 @@ function numberFrom(values,min,max,fallback){
   const px=values.filter(v=>/^\d+(?:\.\d+)?px$/.test(v)).map(parseFloat).filter(x=>x>=min&&x<=max)
   return px[0]??fallback
 }
+function referenceScheme(tags = [], fallback = 'dark') {
+  if (tags.includes('浅色')) return 'light'
+  if (tags.includes('暗色')) return 'dark'
+  return fallback
+}
+
+// Keep the highest-ranked result first, then browse its peers before changing scheme.
+export function groupReferences(entries, hostScheme) {
+  const groups = new Map()
+  for (const entry of entries) {
+    const scheme = referenceScheme(entry.tags, hostScheme)
+    if (!groups.has(scheme)) groups.set(scheme, { scheme, items: [] })
+    groups.get(scheme).items.push(entry)
+  }
+  return [...groups.values()]
+}
+
 export function appearance(entry,mode='reference',hostScheme='dark') {
   const source=mode==='reference'?entry:null
   const {colors=[],spacing=[],radius=[],typography=[]}=source?.summary??{}
   const tags=source?.tags??[]
   const palette=colors.filter(v=>/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)).map(v=>v.length===4?'#'+[...v.slice(1)].map(c=>c+c).join(''):v.toLowerCase())
   const scheme=mode==='dark'||mode==='light'?mode:
-    tags.includes('暗色') && !tags.includes('浅色')?'dark':tags.includes('浅色')?'light':hostScheme
+    referenceScheme(tags,hostScheme)
   const dark=scheme==='dark'
   const neutral=dark?'#131419':'#f9f9fa'
   const mono=tags.includes('黑白')

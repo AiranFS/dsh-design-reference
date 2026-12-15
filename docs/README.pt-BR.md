@@ -67,7 +67,7 @@ Se o perfil exigir ativação manual, habilite o plugin em **Plugins** e atualiz
 Compare os estilos de [Linear](linear.png) e [Airbnb](airbnb.png) ou veja o [efeito de vidro fosco](glass.png).
 
 - Busque **Linear** ou `#5e6ad2` e selecione um cartão para aplicar o estilo à galeria inteira. Expanda os gráficos, o formulário e a lista para comparar as referências com os mesmos dados.
-- Use o tema do DSH ou escolha o modo claro ou escuro. A escolha afeta apenas a galeria. Se o DSH tiver um papel de parede, você pode alternar entre o efeito de vidro fosco e o fundo sólido.
+- Use o tema do DSH ou escolha o modo claro ou escuro. O fundo é translúcido por padrão. Você também pode escolher o modo automático, o vidro fosco ou o fundo sólido. Use a barra lateral para mudar de página.
 - Copie os valores em JSON. Para consultar uma seção do `DESIGN.md` original, verifique o cache e baixe o documento do GitHub só se precisar. Salvar uma referência para o projeto é opcional e só altera a ordem dos resultados da busca.
 
 ## Verificação local

@@ -1,6 +1,6 @@
 {
   "name": "dsh-design-reference",
-  "version": "0.3.0",
+  "version": "0.3.1-preview.2",
   "description": "Search 134 design references in DeepSeek Harness. Browse colors and typography offline, read selected DESIGN.md sections, and save optional project preferences.",
   "type": "module",
   "main": "lib/index.js",
@@ -32,7 +32,7 @@
     "check": "npm run test && npm run build && node scripts/verify-package.mjs",
     "update:index": "node scripts/update-index.mjs",
     "preview": "node scripts/preview.mjs",
-    "test:browser": "node build.mjs && node scripts/browser-test.mjs",
+    "test:browser": "node build.mjs && node scripts/browser-test.mjs && node scripts/navigation-test.mjs",
     "prepack": "node build.mjs && node scripts/verify-package.mjs"
   },
   "engines": {
@@ -56,7 +56,6 @@
         "@deepseek-ai/dsh-client-runtime",
         "@deepseek-ai/dsh-client-ui-slots",
         "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-sidebar"
       ],
       "immediately": true

@@ -48,7 +48,7 @@ test('light gallery escapes upstream values and excludes unsafe CSS and source l
 })
 test('one native launcher above the workspace opens the matching main panel', async () => {
   const { apply, inject } = await load()
-  assert.ok(inject.includes('slots') && inject.includes('layout'))
+  assert.ok(inject.includes('slots') && !inject.includes('layout'))
   const entries = new Map(), calls=[]
   const slots = { inject: (_, register) => register(), register: (opts, component) => entries.set(opts.name, { opts, component }) }
   apply({get: key => ({slots,layout:{selectPanel:id=>calls.push(id)},locale:'zh-CN',workingDirectory:'E:/test'})[key]})
@@ -61,7 +61,9 @@ test('one native launcher above the workspace opens the matching main panel', as
   assert.equal(props.workspace,'E:/test')
   const content=renderToStaticMarkup(React.createElement(main.component,props))
   assert.match(content,/role="region"/);assert.doesNotMatch(content,/<dialog/)
-  props.onClose();assert.deepEqual(calls,[null])
+  assert.equal(props.onClose,undefined);assert.deepEqual(calls,[])
+  assert.match(content,/dr-skeleton/)
+  assert.doesNotMatch(content,/autofocus|aria-label="关闭图库"/)
 })
 
 test('entry-level licensing remains visible independently of repository terms', async () => {
@@ -98,6 +100,32 @@ test('HTTP adapter uses explicit reads, scoped preferences and pinned update com
   await assert.rejects(createGalleryApi(async () => new Response('oops',{status:502})).status(), /502/)
 })
 
+test('gallery cache keeps one workspace, ignores typed queries and drops stale writes', async () => {
+  const {createGalleryApi} = await load()
+  let release
+  const api = createGalleryApi(async (url,options)=>{
+    if (url.includes('workspace=slow')) await new Promise(resolve=>{release=resolve})
+    return Response.json({ok:true,value:{items:[linear],status:{total:1}}})
+  })
+  const controller=new AbortController()
+  const first=await api.gallery('', 'one', controller.signal)
+  assert.equal(api.peek('one'),first)
+  assert.equal(api.peek('two'),undefined)
+  await api.gallery('Linear','one',controller.signal)
+  assert.equal(api.peek('one'),first)
+  await api.gallery('','two',controller.signal)
+  assert.equal(api.peek('one'),undefined)
+  const pending=api.gallery('','slow',controller.signal)
+  await api.preference({workspace:'two',action:'clear'})
+  release();await pending
+  assert.equal(api.peek('slow'),undefined)
+  assert.equal(api.peek('two'),undefined)
+  const aborted=api.gallery('','slow',controller.signal)
+  controller.abort();release()
+  await assert.rejects(aborted,{name:'AbortError'})
+  assert.equal(api.peek('slow'),undefined)
+})
+
 test('SSR defaults to English and translates text without changing tag values', async () => {
   const html = await render({ locale: undefined, initialStatus: { total: 4 } })
   for (const text of ['lang="en"', 'Design References', 'aria-label="Language"', 'class="dr-language"',
@@ -117,7 +145,8 @@ test('each locale covers gallery controls, accessibility, sample and empty state
     ['ja','デザイン参考集','言語','ギャラリーを閉じる','デザイン値をコピー','操作例を開く','一致する']
   ]) {
     const html = await render({locale})
-    for (const text of ['lang="'+locale+'"', title, 'aria-label="'+language+'"', 'aria-label="'+close+'"', copy, expand,
+    assert.ok(!html.includes('aria-label="'+close+'"'))
+    for (const text of ['lang="'+locale+'"', title, 'aria-label="'+language+'"', copy, expand,
       'value="en"','value="zh-CN"','value="zh-TW"','value="ja"']) assert.ok(html.includes(text), locale+' '+text)
     assert.ok((await render({locale,initialItems:[]})).includes(empty), locale)
   }

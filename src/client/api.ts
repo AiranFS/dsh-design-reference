@@ -33,19 +33,33 @@ export interface Update extends Status {
   licenseChanged?: string[]
 }
 export function createGalleryApi(request: typeof fetch = (...args) => fetch(...args)) {
-  async function call<T>(route: string, body?: object): Promise<T> {
+  type Snapshot = {items: Entry[]; status: Status}
+  // One in-memory entry only. Never persist workspace paths or typed queries.
+  let cached: { workspace: string; value: Snapshot; until: number } | undefined
+  let generation = 0
+  async function call<T>(route: string, body?: object, signal?: AbortSignal): Promise<T> {
     const response = await request('/design-reference/api/' + route, body === undefined
-      ? { method: 'GET', cache: 'no-store' }
+      ? { method: 'GET', cache: 'no-store', signal }
       : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     const data = await response.json().catch(() => null)
     if (!response.ok || data?.ok !== true || !('value' in data)) {
       const reason = typeof data?.error === 'string' ? data.error : data?.error?.message
       throw new Error(reason || 'HTTP ' + response.status)
     }
+    if (route === 'preference' || route === 'update') { cached = undefined; generation++ }
     return data.value
   }
   const scope = (workspace?: string) => workspace ? { workspace } : {}
   return {
+    peek: (workspace: string) => cached?.workspace === workspace && cached.until > Date.now() ? cached.value : undefined,
+    async gallery(q: string, workspace: string, signal: AbortSignal) {
+      const token = generation
+      const params = new URLSearchParams({ q, limit: '200', ...scope(workspace) })
+      const value = await call<Snapshot>('gallery?' + params, undefined, signal)
+      signal.throwIfAborted()
+      if (!q && token === generation) cached = { workspace, value, until: Date.now() + 30000 }
+      return value
+    },
     status: (workspace?: string) => call<Status>('status' + (workspace ? '?' + new URLSearchParams({ workspace }) : '')),
     search: (q: string, workspace?: string) => call<{ items: Entry[] }>('search?' + new URLSearchParams({ q, limit: '200', ...scope(workspace) })),
     read: (args: { slug: string; fetch: boolean; sectionId?: string; offset: number; limit: number }) => call<ReadPage>('read', args),

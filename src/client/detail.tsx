@@ -31,9 +31,14 @@ export function Palette({ entry, compact = false }: { entry: Entry; compact?: bo
   const { t } = useLabels()
   const colors = (entry.summary?.colors ?? []).filter(color => /^#(?:[a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(color))
   if (!colors.length) return <span className="dr-muted">{t('noColors')}</span>
-  return <span className={compact ? 'dr-strip' : 'dr-swatches'}>
-    {colors.slice(0, compact ? 8 : colors.length).map((color, index) => <span key={index} title={color}>
-      <i style={{ backgroundColor: color }} />{!compact && <code>{color}</code>}
+  if (compact) {
+    const strip = colors.slice(0, 8)
+    const stops = strip.map((color, i) => color + ' ' + (100*i/strip.length) + '% ' + (100*(i+1)/strip.length) + '%')
+    return <span className="dr-strip" title={strip.join(' · ')} style={{background:strip.length === 1 ? strip[0] : 'linear-gradient(90deg,' + stops.join(',') + ')'}} />
+  }
+  return <span className="dr-swatches">
+    {colors.map((color, index) => <span key={index} title={color}>
+      <i style={{ backgroundColor: color }} /><code>{color}</code>
     </span>)}
   </span>
 }

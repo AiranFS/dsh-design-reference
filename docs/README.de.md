@@ -66,7 +66,7 @@ Aktivieren Sie die Erweiterung bei Bedarf unter **Plugins** und laden Sie die DS
 
 Suchen Sie nach einer Marke wie **Linear** oder einem Farbwert wie `#5e6ad2`. Wählen Sie eine Karte aus, um ihren Stil in der Galerie zu sehen. Klappen Sie Diagramme, Formular oder Liste auf, um die Wirkung auf einzelne Elemente zu vergleichen.
 
-Die Galerie kann dem DSH-Design folgen oder den hellen oder dunklen Modus verwenden. Wenn DSH ein Hintergrundbild bereitstellt, können Sie den Milchglaseffekt ausprobieren. Chat und Seitenleiste behalten ihr bisheriges Aussehen.
+Die Galerie kann dem DSH-Design folgen oder den hellen oder dunklen Modus verwenden. Der Hintergrund ist standardmäßig halbtransparent. Sie können auch Automatik, Milchglas oder eine Vollfarbe wählen. Wechseln Sie die Seite über die Seitenleiste.
 
 [Linear](linear.png) · [Airbnb](airbnb.png) · [Milchglaseffekt](glass.png)
 

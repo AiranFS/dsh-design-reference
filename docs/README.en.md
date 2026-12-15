@@ -67,7 +67,7 @@ If your profile requires manual activation, enable the plugin in **Plugins** and
 Compare [Linear](linear.png) and [Airbnb](airbnb.png), or see the [frosted glass effect](glass.png).
 
 - Search for **Linear** or `#5e6ad2` and select a card. The whole gallery takes on that style. Expand the charts, form and list to compare the same content across references.
-- Follow the DSH theme or choose light or dark mode. These settings affect only the gallery. If DSH supplies a wallpaper, you can switch between frosted glass and a solid background.
+- The gallery follows DSH or uses a light or dark theme. Its background is translucent by default. Auto respects the system transparency setting. Frosted and solid backgrounds are also available. Use the sidebar to leave the gallery.
 - Copy the design values as JSON. For details, open a section of the original `DESIGN.md` from the cache or load the document from GitHub on demand. Saving a project reference is optional and only changes the order of search results.
 
 ## Local verification

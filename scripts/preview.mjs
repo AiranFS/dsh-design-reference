@@ -14,9 +14,9 @@ export async function preview(dataDir=resolve('.preview/profile')) {
   const app = await readFile('lib/client.js')
   const server = createServer((req,res)=>{
     if (req.url.startsWith('/design-reference/')) return route.handler(req,res)
-    const file = {'/':html,'/host.js':outputFiles[0].contents,'/client.js':app}[req.url]
+    const file = {'/':html,'/host.js':outputFiles[0].contents,'/client.js':app}[req.url.split('?')[0]]
     if (!file) { res.writeHead(404);res.end();return }
-    res.writeHead(200,{'Content-Type':req.url==='/'?'text/html; charset=utf-8':'application/javascript'})
+    res.writeHead(200,{'Content-Type':req.url.split('?')[0]==='/'?'text/html; charset=utf-8':'application/javascript'})
     res.end(file)
   })
   await new Promise((done,fail)=>server.once('error',fail).listen(0,'127.0.0.1',done))
@@ -42,7 +42,7 @@ window.__ModuleLoader__={load({id,factory}){
   const views=new Map()
   const slots={inject:(_,fn)=>fn(),register(spec,Component){views.set(spec.name,{spec,Component})}}
   const layout={selectPanel:id=>show(id)}
-  ui.apply({get:key=>({slots,layout})[key]})
+  ui.apply({get:key=>({slots,layout,workingDirectory:new URLSearchParams(location.search).get('workspace')})[key]})
   const {spec:row,Component:Icon}=views.get('sidebar.panellist')
   const {spec:panel,Component:Panel}=views.get('main')
   if(row.id!==panel.key)throw Error('Mismatched panel')
@@ -53,6 +53,8 @@ window.__ModuleLoader__={load({id,factory}){
     root.render(<><aside><nav><button className="panelRow" aria-label={row.label()} aria-current={current?'page':undefined} onClick={()=>show(panel.key)}><Icon active={current} size={18}/><span>{row.label()}</span></button></nav><h2>{zh?'工作区':'Workspaces'}</h2></aside>
       <main>{current && <Panel {...panel.inject()}/>}</main></>)
   }
+  // Exercise host navigation without wiring a plugin-specific close action.
+  window.selectPreviewPanel = show
   show(null)
 }}
 `

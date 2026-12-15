@@ -6,7 +6,7 @@ import { DesignReferenceGallery } from './components'
 export { createGalleryApi } from './api'
 export { DesignReferenceGallery }
 export type { GalleryProps } from './components'
-export const inject = ['slots', 'layout', 'locale']
+export const inject = ['slots', 'locale']
 const panelId = 'design-reference'
 
 // DSH renders the actual button, tooltip, hover and keyboard focus around the glyph.
@@ -19,11 +19,11 @@ export function GalleryIcon({size=18, active=false}) {
 }
 
 export function apply(ctx: Context) {
-  const slots = ctx.get('slots'), layout = ctx.get('layout')
+  const slots = ctx.get('slots')
   const languageStore = createLanguageStore(ctx.get('locale'))
   slots.inject('main', () => slots.register({ name:'main', key:panelId, inject: () => {
     const path = ctx.get('workingDirectory')
-    return {languageStore, workspace:typeof path==='string' ? path.trim() : '', onClose:()=>layout.selectPanel(null)}
+    return {languageStore, workspace:typeof path==='string' ? path.trim() : ''}
   }}, DesignReferenceGallery))
   slots.inject('sidebar.panellist', () => slots.register({
     name:'sidebar.panellist', id:panelId, order:1000,

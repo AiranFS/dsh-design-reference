@@ -66,7 +66,7 @@ Jika perlu, aktifkan plugin secara manual di halaman pengelolaan plugin, lalu mu
 [Linear](linear.png) · [Airbnb](airbnb.png) · [Efek kaca buram](glass.png)
 
 1. Cari nama merek seperti `Linear` atau kode warna seperti `#5e6ad2`. Pilih kartu untuk melihat gaya referensi tersebut di seluruh halaman galeri.
-2. Ikuti tema DSH atau pilih mode terang atau gelap secara manual. Jika sudah memasang gambar latar di DSH, aktifkan mode gambar latar untuk melihat efek kaca buram. Pengaturan ini hanya berlaku di galeri.
+2. Ikuti tema DSH atau pilih mode terang atau gelap. Latar awal semitransparan. Anda juga dapat memilih mode otomatis, kaca buram, atau warna solid. Gunakan bilah sisi untuk berpindah halaman.
 3. Buka contoh grafik, formulir, atau daftar saat ingin membandingkan komponen. Ketika Anda membuka bagian dokumen, plugin memeriksa cache terlebih dahulu. Plugin hanya mengunduh dan memverifikasi dokumen jika Anda memilih untuk memuat teks aslinya.
 
 Agar referensi pilihan Anda muncul lebih awal pada pencarian berikutnya, masukkan jalur absolut folder proyek dan simpan preferensi. Preferensi hanya memengaruhi urutan hasil pencarian dan dapat dihapus kapan saja.

@@ -66,7 +66,7 @@ Si nécessaire, activez l’extension dans **Plugins**, puis actualisez l’inte
 
 Recherchez une marque comme **Linear** ou un code couleur comme `#5e6ad2`. Sélectionnez une fiche pour appliquer son style à la galerie. Dépliez les graphiques, le formulaire ou la liste pour comparer le rendu de chaque élément.
 
-La galerie peut reprendre le thème de DSH ou s’afficher en mode clair ou sombre. Si DSH fournit un fond d’écran, vous pouvez aussi essayer l’effet de verre dépoli. La conversation et la barre latérale conservent leur apparence.
+La galerie peut reprendre le thème de DSH ou utiliser le mode clair ou sombre. Le fond est translucide par défaut. Vous pouvez aussi choisir le mode automatique, le verre dépoli ou un fond opaque. Changez de page via la barre latérale.
 
 [Linear](linear.png) · [Airbnb](airbnb.png) · [Verre dépoli](glass.png)
 

@@ -1,9 +1,26 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { appearance, contrast } from '../src/client/appearance.js'
+import { appearance, contrast, groupReferences } from '../src/client/appearance.js'
 const {entries}=JSON.parse(await readFile('data/index.json','utf8'))
 const entry=name=>entries.find(e=>e.slug===name)
+
+test('browse groups follow the preview scheme once per entry, preserving top hit and within-group order',()=>{
+  const both={slug:'mixed',tags:['暗色','浅色']}, unknown={slug:'future',tags:[]}
+  const examples=[entry('linear.app'),both,unknown,entry('airbnb')]
+  for(const rows of [entries, examples, examples.slice().reverse(), []]){
+    for(const scheme of ['light','dark']){
+      const groups=groupReferences(rows,scheme)
+      const all=groups.flatMap(g=>g.items)
+      assert.equal(all.length,rows.length)
+      assert.equal(all[0],rows[0])
+      assert.equal(new Set(all).size,rows.length)
+      for(const g of groups)assert.deepEqual(g.items,rows.filter(x=>appearance(x,'reference',scheme).scheme===g.scheme))
+    }
+  }
+  const groups=groupReferences(examples,'dark')
+  assert.deepEqual(groups.map(g=>g.items.map(x=>x.slug)),[['linear.app','future'],['mixed','airbnb']])
+})
 
 test('reference mode restyles the full panel with legible surfaces for every entry',()=>{
   for(const row of entries){

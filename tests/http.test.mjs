@@ -25,6 +25,13 @@ async function request(route, method, url, body) {
   return { status: res.statusCode, json: res.body ? JSON.parse(res.body) : null }
 }
 
+test('gallery accepts a bounded request and passes workspace to the combined read', async () => {
+  const store = { gallery(args) {return args} }
+  const route = createHttpRoute({store,ready:Promise.resolve()})
+  const found = await request(route,'GET','/design-reference/api/gallery?workspace=E%3A%2Fproject&q=Linear&limit=500')
+  assert.deepEqual(found.json,{ok:true,value:{workspace:'E:/project',query:'Linear',limit:200}})
+})
+
 test('HTTP search and preference use the same JSON envelope', async () => {
   const calls = []
   const store = {

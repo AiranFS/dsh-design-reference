@@ -121,6 +121,7 @@
     "reference": "資料に合わせる",
     "host": "DSH に合わせる",
     "surface": "背景",
+    "translucent": "半透明",
     "glass": "すりガラス",
     "solid": "単色",
     "expandDemo": "操作例を開く",

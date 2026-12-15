@@ -121,6 +121,7 @@
     "reference": "Follow reference",
     "host": "Use DSH theme",
     "surface": "Background",
+    "translucent": "Translucent",
     "glass": "Frosted",
     "solid": "Solid",
     "expandDemo": "Interactive examples",

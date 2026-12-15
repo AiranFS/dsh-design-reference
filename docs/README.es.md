@@ -66,7 +66,7 @@ Si es necesario, activa el complemento en **Plugins** y actualiza la interfaz de
 
 Busca una marca como **Linear** o un código de color como `#5e6ad2`. Selecciona una tarjeta para aplicar su estilo a la galería. Despliega los gráficos, el formulario o la lista para comparar el aspecto de cada elemento.
 
-La galería puede seguir el tema de DSH o usar el modo claro u oscuro. Si DSH tiene una imagen de fondo, también puedes probar el efecto de cristal esmerilado. El chat y la barra lateral conservan su aspecto.
+La galería puede seguir el tema de DSH o usar el modo claro u oscuro. El fondo es translúcido de forma predeterminada. También puedes elegir el modo automático, el cristal esmerilado o un fondo opaco. Usa la barra lateral para cambiar de página.
 
 [Linear](linear.png) · [Airbnb](airbnb.png) · [Cristal esmerilado](glass.png)
 

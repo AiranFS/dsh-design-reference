@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Leave navigation to the host sidebar. Drop the gallery close action, global Escape handler and search autofocus.
+- Show a loading layout on first open, reuse the last workspace's catalog briefly and cancel obsolete reads. Use a translucent surface by default, with blur available on request.
+
+- Group references by their preview scheme. Filter by Light or Dark and browse within that group. All keeps the top search result first and lists each design once.
+- Ease gallery color changes over 240 ms and fade in the new preview. The gallery respects the system's reduced motion preference.
+
 ## 0.3.0
 
 - Restyle the gallery as you select references. Choose a fixed scheme or follow the host, and switch between automatic, frosted and opaque backgrounds. Keep interactive examples collapsed by default.

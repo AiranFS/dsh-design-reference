@@ -66,7 +66,7 @@ Se necessario, abilita il plugin nella sezione **Plugins** e ricarica l’interf
 
 Cerca un marchio come **Linear** o un codice colore come `#5e6ad2`. Seleziona una scheda per applicarne lo stile alla galleria. Espandi i grafici, il modulo o l’elenco per confrontare la resa dei singoli elementi.
 
-La galleria può seguire il tema di DSH oppure usare la modalità chiara o scura. Se DSH dispone di un’immagine di sfondo, puoi anche provare l’effetto vetro satinato. La chat e la barra laterale mantengono il loro aspetto.
+La galleria può seguire il tema di DSH oppure usare la modalità chiara o scura. Lo sfondo è semitrasparente per impostazione predefinita. Puoi anche scegliere la modalità automatica, il vetro satinato o uno sfondo opaco. Cambia pagina dalla barra laterale.
 
 [Linear](linear.png) · [Airbnb](airbnb.png) · [Vetro satinato](glass.png)
 
