@@ -32,8 +32,8 @@ async function render(props = {}) {
 
 test('gallery renders dark, accessible and offline with indexed metadata', async () => {
   const html = await render({ workspace: 'E:/project', initialStatus: { total: 1, commit: 'abcdef12345' } })
-  for (const value of ['role="region"', 'dr-example', 'dr-chart', 'dr-switcher', 'dr-type-scale', 'data-theme="dark"', '设计参考', 'Linear', '极简', '名称匹配',
-    '#123456', 'Inter 16px', '8px', '6px', 'Card', 'https://example.org/linear', 'Fonts', '仅读取缓存', '读取原文', '内存', '配色示意',
+  for (const value of ['role="region"', 'dr-hero', 'dr-expand', 'data-appearance="reference"', '设计参考', 'Linear', '极简', '名称匹配',
+    '#123456', 'Inter 16px', '8px', '6px', 'Card', 'https://example.org/linear', 'Fonts', '仅读取缓存', '读取原文', '内存', '展开交互示例',
     'E:/project', '设为项目参考', '清除偏好', '检查更新', '应用更新', '回退', '<style>', '@media']) {
     assert.ok(html.includes(value), value)
   }
@@ -102,22 +102,22 @@ test('SSR defaults to English and translates text without changing tag values', 
   const html = await render({ locale: undefined, initialStatus: { total: 4 } })
   for (const text of ['lang="en"', 'Design References', 'aria-label="Language"', 'class="dr-language"',
     'value="auto" selected=""', 'value="极简">Minimalist</option>', 'Name match', '1 of 4', 'Copy design tokens',
-    'aria-label="Search design references"', 'Project preferences', 'Check for updates', 'Light theme',
-    'Palette preview', 'Weekly briefing', 'Read from cache', 'in memory only', 'document license']) {
+    'aria-label="Search design references"', 'Project preferences', 'Check for updates', 'Light theme', 'Follow reference',
+    'Interactive examples', 'Read from cache', 'in memory only', 'document license']) {
     assert.ok(html.includes(text), text)
   }
   assert.doesNotMatch(html, /设计参考|名称匹配|每周简报/)
 })
 
 test('each locale covers gallery controls, accessibility, sample and empty state', async () => {
-  for (const [locale, title, language, close, copy, weekly, empty] of [
-    ['en','Design References','Language','Close gallery','Copy design tokens','Weekly briefing','No matching'],
-    ['zh-CN','设计参考','语言','关闭图库','复制设计参数','每周简报','没有匹配'],
-    ['zh-TW','設計參考','語言','關閉圖庫','複製設計參數','每週簡報','沒有符合'],
-    ['ja','デザイン参考集','言語','ギャラリーを閉じる','デザイン値をコピー','週間ニュース','一致する']
+  for (const [locale, title, language, close, copy, expand, empty] of [
+    ['en','Design References','Language','Close gallery','Copy design tokens','Interactive examples','No matching'],
+    ['zh-CN','设计参考','语言','关闭图库','复制设计参数','展开交互示例','没有匹配'],
+    ['zh-TW','設計參考','語言','關閉圖庫','複製設計參數','展開互動範例','沒有符合'],
+    ['ja','デザイン参考集','言語','ギャラリーを閉じる','デザイン値をコピー','操作例を開く','一致する']
   ]) {
     const html = await render({locale})
-    for (const text of ['lang="'+locale+'"', title, 'aria-label="'+language+'"', 'aria-label="'+close+'"', copy, weekly,
+    for (const text of ['lang="'+locale+'"', title, 'aria-label="'+language+'"', 'aria-label="'+close+'"', copy, expand,
       'value="en"','value="zh-CN"','value="zh-TW"','value="ja"']) assert.ok(html.includes(text), locale+' '+text)
     assert.ok((await render({locale,initialItems:[]})).includes(empty), locale)
   }

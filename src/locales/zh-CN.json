@@ -116,7 +116,17 @@
     "body": "正文",
     "caption": "注释",
     "contrast": "对比度",
-    "back": "返回"
+    "back": "返回",
+    "appearance": "外观",
+    "reference": "跟随参考",
+    "host": "跟随宿主",
+    "surface": "背景",
+    "glass": "磨砂",
+    "solid": "实色",
+    "expandDemo": "展开交互示例",
+    "compactDemo": "收起交互示例",
+    "prevRef": "上一项",
+    "nextRef": "下一项"
   },
   "tags": {
     "极简": "极简",

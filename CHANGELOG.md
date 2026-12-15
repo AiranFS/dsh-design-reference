@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Restyle the gallery as you select references. Choose a fixed scheme or follow the host, and switch between automatic, frosted and opaque backgrounds. Keep interactive examples collapsed by default.
+
 - Open Design References in the main panel from the native sidebar row above Workspaces. The row uses DSH's hover, keyboard-focus and active states. Cards, buttons and color swatches highlight on hover.
 - Explore sample metrics, edit a local form and filter activity. Preview a type scale and primary button contrast using the current reference.
 - Add Korean, German, French, Spanish, Brazilian Portuguese, Russian, Italian and Indonesian across the gallery, search, agent instructions and guides.

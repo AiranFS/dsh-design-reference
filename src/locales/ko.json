@@ -116,7 +116,17 @@
     "body": "본문",
     "caption": "캡션",
     "contrast": "대비",
-    "back": "뒤로"
+    "back": "뒤로",
+    "appearance": "모양",
+    "reference": "참고 스타일",
+    "host": "DSH 테마",
+    "surface": "배경",
+    "glass": "반투명",
+    "solid": "단색",
+    "expandDemo": "예제 펼치기",
+    "compactDemo": "예제 접기",
+    "prevRef": "이전 자료",
+    "nextRef": "다음 자료"
   },
   "tags": {
     "极简": "미니멀리즘",

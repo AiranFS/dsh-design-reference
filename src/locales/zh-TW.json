@@ -116,7 +116,17 @@
     "body": "內文",
     "caption": "圖說",
     "contrast": "對比度",
-    "back": "返回"
+    "back": "返回",
+    "appearance": "外觀",
+    "reference": "跟隨參考",
+    "host": "跟隨主程式",
+    "surface": "背景",
+    "glass": "霧面玻璃",
+    "solid": "純色",
+    "expandDemo": "展開互動範例",
+    "compactDemo": "收合互動範例",
+    "prevRef": "上一項",
+    "nextRef": "下一項"
   },
   "tags": {
     "极简": "極簡",

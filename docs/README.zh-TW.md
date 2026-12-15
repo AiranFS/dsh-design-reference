@@ -1,50 +1,65 @@
+[简体中文](../README.md) · [English](README.en.md)
+
 # DSH 設計參考
 
-[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [Bahasa Indonesia](README.id.md)
+在 DeepSeek Harness（DSH）裡離線搜尋 134 筆設計參考，為網頁、應用程式或簡報挑選配色、字級與間距。你可以直接複製 JSON 格式的設計參數，需要了解設計脈絡時再按章節讀取原文。
 
-在 DeepSeek Harness 裡為獨立網頁、應用程式和簡報挑選配色、字級與間距。離線搜尋 134 筆設計資料，預覽色票與排版，複製 JSON 參數，必要時再按章節讀取原文。
+![圖庫中的搜尋結果、色票與版面範例](gallery.png)
 
-![圖庫與設計參數](gallery.png)
+## 快速開始
 
-切換概覽、表單與動態，試用指標圖、輸入狀態與清單篩選。範例依參考配色、間距、圓角和字級呈現。儲存只影響當前預覽。對比度以主要按鈕的文字和底色計算。關閉或按 Esc 返回對話。
+### 安裝發行版
 
-## 安裝與移除
-
-需要 Node.js 24 及具備工具、技能與 Web 服務的 DSH 桌面或網頁設定檔。目標版本為 0.2.2-rc.5。從 [v0.3.0 發行頁](https://github.com/AiranFS/dsh-design-reference/releases/tag/v0.3.0) 下載 .tgz，於下載目錄執行下列命令。其他設定檔請將 desktop 換成實際名稱。
+使用 Node.js 24，並選擇已啟用工具、技能與 Web 服務的 DSH 桌面版或網頁版設定檔。從[最新發行頁](https://github.com/AiranFS/dsh-design-reference/releases/latest)的 **Assets** 下載副檔名為 `.tgz` 的套件。在下載目錄執行下列指令，將版本號換成實際檔名中的版本，並將 `desktop` 換成你的設定檔名稱。以下以 0.2.0 為例。
 
 ~~~sh
-dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
+dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
 ~~~
 
-從側欄工作區上方開啟「設計參考」。若尚未出現，請重新整理頁面，視需要在外掛頁啟用。移除命令為 **dsh plugin --profile desktop remove dsh-design-reference**，本機快取和偏好會保留。
+若設定檔需要手動啟用，請到外掛管理頁啟用套件，再重新整理介面。
 
-## 使用方式
+### 試用開發版 0.3.0
 
-1. 輸入「深色科技感儀表板」「紫色加密貨幣」、品牌或色碼。檢視符合理由，複製含來源的 JSON。配色預覽使用統一的示例文字。
-2. 選擇章節，先查快取，需要時再連線取得原文。品牌名、標題和原文沿用來源語言。
-3. 欲記住選擇，請填入專案絕對路徑並明確儲存，隨時可清除。偏好僅用於微調符合條件的排序。單次使用只影響本次工作。
-4. 手動檢查索引更新，核對差異後套用，可回復舊版索引。外掛另行更新。
+請先依下方步驟從原始碼建置並安裝。
 
-design-reference 技能由代理視需求選用。design_reference_search 預設傳回三項，design_reference_read 依準確 slug 讀取章節與分頁，design_reference_preference 可檢視、儲存或清除偏好。現有設計規範和本次需求優先。GenUI 可選用於比較，宿主佈景主題維持原樣。
+1. 在「工作區」上方的 DSH 導覽列選取「設計參考」，圖庫會在主畫面（`main`）開啟獨立頁面。
+2. 搜尋 `Linear`、`#5e6ad2` 或「深色科技感儀表板」。選取卡片後，整個圖庫頁面會自動套用該設計風格。你也可以改為跟隨 DSH 佈景主題，或手動切換亮色與暗色。
+3. 預設先顯示精簡範例。想比較更多元件時，展開圖表、表單和清單。桌布模式只有在 DSH 已設定背景時才會呈現半透明的霧面玻璃效果，隨時可切回純色背景。這些設定只影響圖庫，聊天室、側邊欄和全域佈景主題都維持原樣。
+4. 核對色票、字級、間距與圓角，複製 JSON。讀取章節時會先查快取，選擇載入原文後才會下載並驗證該份文件。
 
-## 語言、資料與來源
+若要保留選擇，請輸入專案資料夾的絕對路徑並儲存偏好。偏好只會提高相符結果的排名，隨時可清除。
 
-圖庫依序採用 DSH、頁面與瀏覽器的語言，最後回退英文。可手選上方 12 種語言，選自動即可恢復跟隨。工具說明和技能以載入時的程序語言為準。設定項 language 可用以下代碼。
+## 本機驗證與打包
 
-`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `id`
-
-搜尋在本機執行。資料存放在 DSH_HOME/dsh-design-reference，偏好以專案路徑雜湊區分。請在可信任的本機設定檔使用。取得原文和更新時透過 DSH Web 服務或 Node 連線到 GitHub。沒有背景更新或統計回報。
-
-[固定來源](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc) 收錄 4,827 個章節位置。安裝包只含擷取資訊與來源記錄。初始 84 項可儲存磁碟快取，另 50 項附有聲明或條款待確認，僅使用記憶體快取。請遵循各來源的聲明。外掛程式碼採用 [MIT](../LICENSE)，另見[第三方說明](../THIRD-PARTY.txt)。本專案獨立開發。
-
-## 從原始碼建置
-
-使用 pnpm 11.28.5 在儲存庫根目錄執行。產出的 .tgz 可依上述方式安裝。
+準備 Node.js 24、pnpm 11.28.5 和 Chrome，在專案根目錄執行下列指令。
 
 ~~~sh
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run check
-npm pack
+pnpm run test:browser
+pnpm run preview
 ~~~
 
-[貢獻指南](../CONTRIBUTING.md) · [回報問題](https://github.com/AiranFS/dsh-design-reference/issues)
+在 Chrome 開啟終端機顯示的本機網址。依序選取兩張卡片，確認整個圖庫頁面會隨之變換風格。預覽完畢後按 Ctrl+C 停止服務，再打包並安裝開發版。
+
+~~~sh
+npm pack
+dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
+~~~
+
+## 目錄結構
+
+| 路徑 | 內容 |
+| --- | --- |
+| [src/client/](../src/client/)、[src/locales/](../src/locales/) | 圖庫介面與多語系文字 |
+| [src/core/](../src/core/)、[src/host/](../src/host/) | 索引、搜尋、快取與 DSH 整合 |
+| [data/](../data/)、[skills/](../skills/) | 內建索引、來源記錄與代理程式技能 |
+| [scripts/](../scripts/)、[tests/](../tests/) | 預覽、套件檢查與自動化測試 |
+
+## 上游來源、修改與授權
+
+索引取自 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)，固定使用提交 [`f263c872e7ca1d41581cfee762df0017ce9018cc`](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc)。本專案從 134 份 `DESIGN.md` 擷取設計參數、來源連結及 4,827 個章節位置，另行實作本機搜尋、多語系圖庫與 DSH 整合。完整文件留在上游。
+
+外掛程式碼採用 [MIT 授權](../LICENSE)。[第三方聲明](../THIRD-PARTY.txt)保留 VoltAgent 的著作權與 MIT 授權文字。各份原始文件適用各自的條款，品牌名稱歸原權利人所有。
+
+[貢獻指南](../CONTRIBUTING.md) · [更新記錄](../CHANGELOG.md) · [回報問題](https://github.com/AiranFS/dsh-design-reference/issues)

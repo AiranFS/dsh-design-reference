@@ -116,7 +116,17 @@
     "body": "本文",
     "caption": "キャプション",
     "contrast": "コントラスト",
-    "back": "戻る"
+    "back": "戻る",
+    "appearance": "外観",
+    "reference": "資料に合わせる",
+    "host": "DSH に合わせる",
+    "surface": "背景",
+    "glass": "すりガラス",
+    "solid": "単色",
+    "expandDemo": "操作例を開く",
+    "compactDemo": "操作例を閉じる",
+    "prevRef": "前の資料",
+    "nextRef": "次の資料"
   },
   "tags": {
     "极简": "ミニマル",

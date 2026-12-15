@@ -116,7 +116,17 @@
     "body": "Corps du texte",
     "caption": "Légende",
     "contrast": "Contraste",
-    "back": "Retour"
+    "back": "Retour",
+    "appearance": "Apparence",
+    "reference": "Selon la référence",
+    "host": "Thème DSH",
+    "surface": "Fond",
+    "glass": "Dépoli",
+    "solid": "Opaque",
+    "expandDemo": "Voir les exemples",
+    "compactDemo": "Masquer les exemples",
+    "prevRef": "Référence précédente",
+    "nextRef": "Référence suivante"
   },
   "tags": {
     "极简": "Minimaliste",

@@ -116,7 +116,17 @@
     "body": "Fließtext",
     "caption": "Bildunterschrift",
     "contrast": "Kontrast",
-    "back": "Zurück"
+    "back": "Zurück",
+    "appearance": "Darstellung",
+    "reference": "Wie Referenz",
+    "host": "DSH-Design",
+    "surface": "Hintergrund",
+    "glass": "Milchglas",
+    "solid": "Deckend",
+    "expandDemo": "Beispiele öffnen",
+    "compactDemo": "Beispiele schließen",
+    "prevRef": "Vorige Referenz",
+    "nextRef": "Nächste Referenz"
   },
   "tags": {
     "极简": "Minimalistisch",

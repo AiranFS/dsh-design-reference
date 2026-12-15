@@ -1,50 +1,65 @@
-# DSH デザイン資料
+[简体中文](../README.md) · [English](README.en.md)
 
-[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [Bahasa Indonesia](README.id.md)
+# DSH デザイン参考集
 
-DeepSeek Harness でページ、アプリ、スライドを作るときに配色や文字サイズ、余白の参考を探せます。134 件の資料をオフラインで検索し、色の組み合わせを確認して JSON 形式でコピーできます。背景を知りたい場合は原文を章ごとに開けます。
+DeepSeek Harness（DSH）で、Web ページやアプリ、スライドの配色や文字サイズ、余白を検討できます。134 件の資料をオフラインで検索し、デザインの数値や色を JSON でコピーできます。背景を詳しく知りたいときは、必要な章だけ原文を開けます。
 
-![ギャラリーとデザインの値](gallery.png)
+![検索結果、カラーパレット、レイアウト例を表示したギャラリー](gallery.png)
 
-概要、フォーム、履歴を切り替えて、グラフや入力欄、一覧の絞り込みを試せます。配色、余白、角丸、文字サイズは選んだ資料に合わせます。保存はプレビュー内だけで有効です。コントラストはメインボタンの文字と背景の比率です。閉じるか Esc で会話に戻ります。
+## クイックスタート
 
-## インストールと削除
+### リリース版をインストールする
 
-Node.js 24 と、ツール・スキル・Web サービスを備えた DSH のデスクトップまたは Web プロファイルが必要です。対象は 0.2.2-rc.5 です。[v0.3.0](https://github.com/AiranFS/dsh-design-reference/releases/tag/v0.3.0) の .tgz をダウンロードし、保存先で次のコマンドを実行します。別のプロファイルを使う場合は desktop を置き換えます。
+Node.js 24 と、ツール、スキル、Web サーバーが有効な DSH デスクトップ版または Web 版のプロファイルを用意します。[最新リリース](https://github.com/AiranFS/dsh-design-reference/releases/latest)の **Assets** から `.tgz` ファイルをダウンロードし、保存先で次のコマンドを実行します。例は 0.2.0 です。実際のファイル名に合わせてバージョンを、使用するプロファイル名に合わせて `desktop` を変更してください。
 
 ~~~sh
-dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
+dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
 ~~~
 
-サイドバーのワークスペース一覧の上にある「デザイン参考集」を開きます。項目が見当たらない場合は画面を再読み込みし、必要に応じてプラグイン一覧で有効にしてください。削除には **dsh plugin --profile desktop remove dsh-design-reference** を使います。キャッシュと設定は端末に残ります。
+手動での有効化が必要な場合は、プラグイン管理画面で有効にしてから画面を再読み込みします。
 
-## 使い方
+### 開発版 0.3.0 を試す
 
-1. 「ダーク系のテックダッシュボード」、ブランド名、色コードなどで検索します。一致理由を確認し、出典とデザインの値を JSON でコピーできます。配色例は共通の見本文を使用します。
-2. 章を選び、まずキャッシュを確認します。必要に応じて原文を取得します。ブランド名、見出し、引用文の言語は原文のままです。
-3. 継続的に使う場合はプロジェクトの絶対パスを入力し、明示的に保存します。一致した候補の順位だけを調整し、いつでも解除できます。一度選んだだけでは保存されません。
-4. 索引を手動で確認し、変更内容を見てから適用します。過去の索引に戻すこともできます。プラグイン本体の更新は別です。
+先に下記の手順でソースからビルドしてインストールします。
 
-エージェントは必要に応じて design-reference スキルを選択します。design_reference_search は既定で 3 件を返し、design_reference_read は正確な slug で章を読み込みます。design_reference_preference はプロジェクト設定の確認、保存、解除に使います。既存の仕様と依頼内容を優先します。候補の比較には任意で GenUI を利用できます。DSH のテーマはそのままです。
+1. ワークスペースの上にある DSH のナビゲーションで「デザイン参考集」を選びます。メイン領域（`main`）にギャラリーが独立したページとして開きます。
+2. `Linear`、`#5e6ad2`、「ダーク系のテックダッシュボード」などで検索します。カードを選ぶと、ギャラリーのページ全体にそのデザインが自動で反映されます。DSH のテーマに合わせることも、ライトとダークを手動で切り替えることもできます。
+3. 最初はシンプルなサンプルが表示されます。必要に応じてグラフ、フォーム、リストの例を展開します。壁紙モードでは DSH に背景が設定されている場合に限り、半透明のすりガラス効果が現れます。単色の背景にも戻せます。チャット、サイドバー、DSH 全体のテーマはそのままです。
+4. 色、文字サイズ、余白、角丸を確認して JSON をコピーします。章を開くとまずキャッシュを確認します。原文の読み込みを選んだときに、その文書をダウンロードして検証します。
 
-## 言語とデータ
+次回の検索で優先したい資料は、プロジェクトフォルダーの絶対パスを入力して保存します。設定は検索順位だけに影響し、いつでも解除できます。
 
-ギャラリーは DSH、ページ、ブラウザーの順で言語を判定し、該当しなければ英語に戻ります。上記 12 言語の手動選択と自動切り替えに対応しています。ツールの説明とスキルは起動時の言語に従います。設定 language には次のコードを指定できます。
+## ローカルでの検証とパッケージ作成
 
-`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `id`
-
-検索はローカルで行います。データは DSH_HOME/dsh-design-reference に置き、プロジェクトのパスのハッシュで設定を分けます。信頼できるローカル環境向けです。原文の取得と更新には DSH Web サービスまたは Node 経由で GitHub に接続します。自動更新や利用統計の送信はありません。
-
-[参照元の固定版](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc) に基づく 4,827 件の章位置を収録しています。配布物は抽出した情報と出典を含みます。初期状態で 84 件はディスクに保存でき、追加の表示や条件の確認が必要な 50 件はメモリーだけに保持します。各資料の表示条件を参照してください。コードは [MIT](../LICENSE) です。[第三者に関する表記](../THIRD-PARTY.txt) もご覧ください。独立したプロジェクトです。
-
-## ソースからのビルド
-
-pnpm 11.28.5 を使いリポジトリ直下で実行します。生成した .tgz は上記の手順でインストールできます。
+Node.js 24、pnpm 11.28.5、Chrome を用意し、リポジトリのルートで実行します。
 
 ~~~sh
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run check
-npm pack
+pnpm run test:browser
+pnpm run preview
 ~~~
 
-[開発ガイド](../CONTRIBUTING.md) · [問題を報告](https://github.com/AiranFS/dsh-design-reference/issues)
+ターミナルに表示されたローカル URL を Chrome で開きます。カードを 2 枚順に選び、ギャラリー全体のスタイルが切り替わることを確認します。その後、Ctrl+C でプレビューを停止し、開発版をパッケージ化してインストールします。
+
+~~~sh
+npm pack
+dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
+~~~
+
+## ディレクトリ構成
+
+| パス | 内容 |
+| --- | --- |
+| [src/client/](../src/client/)、[src/locales/](../src/locales/) | ギャラリーの画面と各言語の表示文言 |
+| [src/core/](../src/core/)、[src/host/](../src/host/) | 索引、検索、キャッシュ、DSH との連携 |
+| [data/](../data/)、[skills/](../skills/) | 同梱の索引、出典情報、エージェント用スキル |
+| [scripts/](../scripts/)、[tests/](../tests/) | プレビュー、パッケージの検証、自動テスト |
+
+## 参照元、変更点、ライセンス
+
+索引の作成には [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) のコミット [`f263c872e7ca1d41581cfee762df0017ce9018cc`](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc) を使用しています。134 件の `DESIGN.md` からデザインの値、出典へのリンク、4,827 件の章の位置情報を抽出しました。原文は上流リポジトリにあり、本プロジェクトではローカル検索、多言語ギャラリー、DSH 連携を独自に実装しています。
+
+プラグインのコードには [MIT ライセンス](../LICENSE) が適用されます。VoltAgent の著作権表示と MIT ライセンスの全文は[第三者に関する表記](../THIRD-PARTY.txt)に収録しています。各資料にはそれぞれの利用条件が適用され、ブランド名は各権利者に帰属します。
+
+[貢献ガイド](../CONTRIBUTING.md) · [変更履歴](../CHANGELOG.md) · [問題を報告](https://github.com/AiranFS/dsh-design-reference/issues)

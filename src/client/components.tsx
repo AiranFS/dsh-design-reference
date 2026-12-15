@@ -3,6 +3,7 @@ import { createGalleryApi, type Entry, type GalleryApi, type Status } from './ap
 import { Actions } from './actions'
 import { Detail, Palette } from './detail'
 import { createLanguageStore, errorText, labels, LanguageContext, languages, useLanguage, type LanguageStore } from './language'
+import { appearance } from './appearance.js'
 import styles from './styles.css'
 
 const service = createGalleryApi()
@@ -19,7 +20,7 @@ export interface GalleryProps {
 }
 
 export function DesignReferenceGallery({ api = service, workspace = '', onClose, initialStatus,
-  initialItems, initialQuery = '', initialTheme = 'dark', locale, languageStore }: GalleryProps) {
+  initialItems, initialQuery = '', initialTheme, locale, languageStore }: GalleryProps) {
   const language = React.useMemo(() => languageStore ?? createLanguageStore(locale), [languageStore, locale])
   const lang = useLanguage(language)
   const mode = React.useSyncExternalStore(language.subscribe, language.mode, language.mode)
@@ -28,7 +29,22 @@ export function DesignReferenceGallery({ api = service, workspace = '', onClose,
   const detail = React.useRef<HTMLElement>(null)
   const list = React.useRef<HTMLDivElement>(null)
   const titleId = React.useId()
-  const [theme, setTheme] = React.useState(initialTheme)
+  const [view, setView] = React.useState<string>(initialTheme ?? 'reference')
+  const [surface,setSurface] = React.useState('auto')
+  const [host,setHost] = React.useState({scheme:'dark',wallpaper:false})
+  React.useEffect(()=>{
+    const media=window.matchMedia('(prefers-color-scheme: dark)')
+    const sync=()=>{
+      const body=document.body, scheme=getComputedStyle(document.documentElement).colorScheme
+      const dark=body.hasAttribute('data-ds-dark-theme') || scheme==='dark' || (scheme!=='light' && media.matches)
+      setHost({scheme:dark?'dark':'light',wallpaper:body.hasAttribute('data-we-wallpaper')})
+    }
+    const observer=new MutationObserver(sync)
+    observer.observe(document.body,{attributes:true,attributeFilter:['data-we-wallpaper','data-ds-dark-theme']})
+    observer.observe(document.documentElement,{attributes:true,attributeFilter:['style','class','data-theme']})
+    sync(); media.addEventListener('change',sync)
+    return ()=>{observer.disconnect();media.removeEventListener('change',sync)}
+  },[])
   const [query, setQuery] = React.useState(initialQuery)
   const [tag, setTag] = React.useState('')
   const [path, setPath] = React.useState(workspace)
@@ -43,6 +59,22 @@ export function DesignReferenceGallery({ api = service, workspace = '', onClose,
   const tags = Array.from(new Set(items.flatMap(item => item.tags ?? [])))
   const filtered = tag ? items.filter(item => item.tags?.includes(tag)) : items
   const selected = filtered.find(item => item.slug === slug) || filtered[0]
+  const look = React.useMemo(()=>appearance(selected,view,host.scheme),[selected,view,host.scheme])
+  const glass = surface==='glass' || (surface==='auto' && host.wallpaper)
+  const [expanded,setExpanded]=React.useState(false)
+  function step(by:number){
+    if(filtered.length<2)return
+    const item=filtered[(filtered.indexOf(selected)+by+filtered.length)%filtered.length]
+    setSlug(item.slug)
+    const grid=list.current
+    const card=grid?.querySelectorAll<HTMLElement>('.dr-card')[filtered.indexOf(item)]
+    if(grid && card){
+      const box=grid.getBoundingClientRect(), row=card.getBoundingClientRect()
+      if(row.top<box.top)grid.scrollTop+=row.top-box.top
+      else if(row.bottom>box.bottom)grid.scrollTop+=row.bottom-box.bottom
+    }
+    if(detail.current) detail.current.scrollTop=0
+  }
 
   React.useEffect(() => {
     let active = true
@@ -93,15 +125,21 @@ export function DesignReferenceGallery({ api = service, workspace = '', onClose,
   }
   return <LanguageContext.Provider value={lang}>
     <style>{styles}</style>
-    <section ref={panel} lang={lang} className="dr-gallery" data-theme={theme} role="region" aria-labelledby={titleId}>
+    <section ref={panel} lang={lang} className="dr-gallery" data-theme={look.scheme} data-appearance={view} data-surface={surface} data-glass={glass?'on':'off'}
+      style={look.vars as React.CSSProperties} role="region" aria-labelledby={titleId}>
       <div className="dr-top dr-row">
-        <h1 id={titleId}>{t('title')}</h1>
+        <h1 id={titleId}><span className="dr-logo" aria-hidden="true"><i/><i/><i/></span>{t('title')}</h1>
         <div className="dr-controls">
           <select className="dr-language" aria-label={t('language')} value={mode} onChange={event => language.choose(event.target.value)}>
             <option value="auto">{t('auto')}</option>
             {Object.entries(languages).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
           </select>
-          <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? t('light') : t('dark')}</button>
+          <select className="dr-appearance" aria-label={t('appearance')} title={t('appearance')} value={view} onChange={e=>setView(e.target.value)}>
+            {(['reference','host','light','dark'] as const).map(k=><option key={k} value={k}>{t(k)}</option>)}
+          </select>
+          <label className="dr-surface">{t('surface')}<select aria-label={t('surface')} value={surface} onChange={e=>setSurface(e.target.value)}>
+            {(['auto','glass','solid'] as const).map(k=><option key={k} value={k}>{t(k)}</option>)}
+          </select></label>
           <button aria-label={t('closeGallery')} title={t('closeGallery') + ' (Esc)'} onClick={close}>{t('close')}</button>
         </div>
       </div>
@@ -132,7 +170,7 @@ export function DesignReferenceGallery({ api = service, workspace = '', onClose,
           </div>
         </section>
         <section className="dr-detail" tabIndex={-1} ref={detail} aria-label={t('detail')}>
-          {selected ? <Detail key={JSON.stringify([status.indexId, selected.slug])} api={api} entry={selected} /> : <p className="dr-muted">{t('select')}</p>}
+          {selected ? <Detail key={JSON.stringify([status.indexId, selected.slug])} api={api} entry={selected} step={step} canStep={filtered.length>1} expanded={expanded} setExpanded={setExpanded} /> : <p className="dr-muted">{t('select')}</p>}
         </section>
       </div>
     </section>

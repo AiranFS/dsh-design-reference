@@ -1,32 +1,63 @@
-# DSH Designreferenzen
+[简体中文](../README.md) · [English](README.en.md)
 
-[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [Bahasa Indonesia](README.id.md)
+# Designreferenzen für DSH
 
-Durchsuchen Sie in DeepSeek Harness 134 Designreferenzen offline und vergleichen Sie Farben, Schriften und Abstände.
+Durchsuchen Sie in **DeepSeek Harness** 134 Designreferenzen offline. Vergleichen Sie Farbpaletten, Typografie und Abstände. Kopieren Sie die Werte zusammen mit dem Quelllink als JSON für Ihre Website, App oder Präsentation.
 
-## Installation und Einstieg
+![Galerie mit Suchergebnissen, Farbpalette und Beispiellayout](gallery.png)
 
-Sie benötigen Node.js 24 und ein DSH-Desktop- oder Webprofil mit Werkzeugen, Skills und Webserver. Laden Sie die `.tgz`-Datei aus dem [Release v0.3.0](https://github.com/AiranFS/dsh-design-reference/releases/tag/v0.3.0) herunter. Führen Sie im Downloadordner den folgenden Befehl aus. Ersetzen Sie bei Bedarf `desktop` durch Ihren Profilnamen.
+## Schnellstart
+
+Sie benötigen Node.js 24 und ein DSH-Profil für Web oder Desktop mit aktivierten Werkzeugen, Skills und Webserver. Ersetzen Sie in den Befehlen `desktop` durch Ihren Profilnamen.
+
+### Veröffentlichte Version installieren
+
+Laden Sie die `.tgz`-Datei der [neuesten Veröffentlichung](https://github.com/AiranFS/dsh-design-reference/releases/latest) herunter. Wechseln Sie in den Downloadordner und verwenden Sie den genauen Dateinamen. Für Version 0.2.0 lautet der Befehl wie folgt.
 
 ~~~sh
+dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
+~~~
+
+Falls Ihr Profil eine manuelle Aktivierung erfordert, aktivieren Sie die Erweiterung unter **Plugins** und laden Sie die DSH-Oberfläche neu.
+
+### Galerie in der Entwicklungsversion 0.3.0 erkunden
+
+1. Wählen Sie in der DSH-Seitenleiste über den Arbeitsbereichen den Eintrag **Designreferenzen**. Die Galerie öffnet sich auf einer eigenen Seite im Hauptbereich.
+2. Suchen Sie nach **Linear** oder `#5e6ad2`. Sobald Sie eine Karte auswählen, übernimmt die gesamte Galerie deren Stil. Sie können auch das DSH-Design übernehmen oder den hellen oder dunklen Modus wählen. Chat, Seitenleiste und globales Design bleiben unverändert.
+3. Die Vorschau zeigt zunächst ein kompaktes Beispiel. Klappen Sie Diagramme, Formular und Liste auf, um die Darstellung zu vergleichen. Im Hintergrundbildmodus erscheint der halbtransparente Milchglaseffekt nur, wenn DSH ein Hintergrundbild bereitstellt. Sie können jederzeit zu einem einfarbigen Hintergrund zurückkehren.
+4. Kopieren Sie die Werte als JSON oder öffnen Sie einen Abschnitt der ursprünglichen `DESIGN.md`. Prüfen Sie zuerst den Cache und laden Sie die Quelle bei Bedarf von GitHub. Eine gespeicherte Projektreferenz beeinflusst nur die Reihenfolge der Suchergebnisse.
+
+## Version 0.3.0 lokal prüfen und aus dem Quellcode installieren
+
+Verwenden Sie Node.js 24, pnpm 11.28.5 und Chrome. Führen Sie die folgenden Befehle im Stammverzeichnis des Repositorys aus.
+
+~~~sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run check
+pnpm run test:browser
+pnpm run preview
+~~~
+
+Öffnen Sie die im Terminal angezeigte lokale Adresse. Beenden Sie den Vorschauserver mit Strg+C. Erstellen und installieren Sie anschließend das lokale Paket.
+
+~~~sh
+npm pack
 dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 ~~~
 
-Wählen Sie in der Seitenleiste über dem **Arbeitsbereich** den Eintrag **Designreferenzen**. Über die integrierte DSH-Panelliste (`sidebar.panellist`) öffnet sich die Galerie im Hauptbereich (`main`). Fehlt der Eintrag, laden Sie die Oberfläche neu und prüfen Sie, ob das Plugin aktiviert ist.
+## Verzeichnisstruktur
 
-## Erste Schritte
+| Verzeichnis | Inhalt |
+| --- | --- |
+| [src/client/](../src/client/) | Galerie, Navigation und Beispiele |
+| [src/core/](../src/core/) | Indexierung, Suche und Cache |
+| [src/host/](../src/host/) | DSH-Werkzeuge und Webanbindung |
+| [src/locales/](../src/locales/) · [skills/](../skills/) | Übersetzungen und Anweisungen für den Agenten |
+| [data/](../data/) | Mitgelieferter Index und Verzeichnisbaum der Quelle |
+| [scripts/](../scripts/) · [tests/](../tests/) | Vorschau, Paketprüfung und Tests |
 
-1. **Suche** – Geben Sie `Linear` oder `#5e6ad2` ein oder filtern Sie nach einem Tag. Öffnen Sie eine Karte, um die Treffergründe zu prüfen und die Design-Tokens samt Quelle als JSON zu kopieren.
-2. **Interaktives Beispiel** – Wechseln Sie zwischen Übersicht, Formular und Aktivitätenliste. Änderungen am Formular bleiben auf das lokale Beispiel beschränkt.
-3. **Originaltext** – Wählen Sie einen Abschnitt und klicken Sie auf **Aus Cache lesen**. Mit **Originaltext laden** rufen Sie das Dokument bei Bedarf von GitHub ab. Überschriften und Zitate bleiben in der Originalsprache.
-4. **Projekteinstellungen** – Geben Sie den absoluten Pfad zum Projektordner ein. Erst **Als Projektreferenz festlegen** speichert die Auswahl. Sie beeinflusst nur die Reihenfolge der Treffer. Mit **Präferenz löschen** heben Sie die Auswahl auf.
+## Quelle, Änderungen und Lizenzen
 
-## Sprache und manuelle Updates
+Der Index basiert auf [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md), Commit [`f263c872e7ca1d41581cfee762df0017ce9018cc`](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc). Das Projekt extrahiert Designwerte, Abschnittspositionen und Quellenangaben. Es ergänzt die lokale Suche, die Galerie und die DSH-Anbindung. Die vollständigen Dokumente verbleiben im ursprünglichen Repository.
 
-Unter **Sprache** können Sie aus 12 Sprachen wählen, darunter Deutsch. **Automatisch** prüft nacheinander die Sprache von DSH, Dokument und Browser. Gibt es keine Übereinstimmung, erscheint die Galerie auf Englisch.
-
-Wählen Sie unter **Indexupdates** die Aktion **Nach Updates suchen**. Prüfen Sie den Commit und die Lizenzänderungen, bevor Sie auf **Update anwenden** klicken. Sie können eine gespeicherte frühere Indexversion wiederherstellen. Das Plugin selbst wird separat aktualisiert.
-
-## Datenquellen
-
-Der Index enthält extrahierte Werte und Quellenangaben aus einem [festen Stand von VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc). Für die Originaltexte gelten die jeweiligen Lizenzbedingungen der Quellen. Beachten Sie die [Hinweise zu Drittanbietern](../THIRD-PARTY.txt). Lokale Daten liegen unter `DSH_HOME/dsh-design-reference`.
+Der Plugin-Code steht unter der [MIT-Lizenz](../LICENSE). Die [Hinweise zu Drittanbietern](../THIRD-PARTY.txt) enthalten den MIT-Lizenztext von VoltAgent. Für einzelne Quellen können weitere Bedingungen gelten. Produktnamen und Marken gehören ihren jeweiligen Inhabern.

@@ -116,7 +116,17 @@
     "body": "Corpo del testo",
     "caption": "Didascalia",
     "contrast": "Contrasto",
-    "back": "Indietro"
+    "back": "Indietro",
+    "appearance": "Aspetto",
+    "reference": "Come il riferimento",
+    "host": "Tema DSH",
+    "surface": "Sfondo",
+    "glass": "Satinato",
+    "solid": "Opaco",
+    "expandDemo": "Mostra esempi",
+    "compactDemo": "Nascondi esempi",
+    "prevRef": "Riferimento precedente",
+    "nextRef": "Riferimento successivo"
   },
   "tags": {
     "极简": "Minimalista",

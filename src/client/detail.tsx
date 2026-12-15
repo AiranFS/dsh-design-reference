@@ -1,3 +1,4 @@
+import { appearance } from './appearance.js'
 import { Sample } from './sample'
 import * as React from 'react'
 import { errorText, useLabels } from './language'
@@ -47,7 +48,11 @@ function Values({values=[]}: {values?:string[]}) {
 const fields = ['typography', 'spacing', 'radius', 'components'] as const
 const pageSize = 3000
 
-export function Detail({ entry, api }: { entry: Entry; api: GalleryApi }) {
+export function Detail({ entry, api, step, canStep, expanded, setExpanded }: {
+  entry:Entry; api:GalleryApi; step:(delta:number)=>void; canStep:boolean; expanded:boolean; setExpanded:(value:boolean)=>void
+}) {
+  const art=React.useMemo(()=>appearance(entry).vars,[entry])
+  const shape=entry.tags?.includes('编辑风')?'arch':entry.tags?.includes('极简')?'square':'disc'
   const { t, message, tagLabel, errorLabel } = useLabels()
   const [copy, setCopy] = React.useState<'processing' | 'copied' | 'copyFailed' | ''>('')
   async function copyTokens() {
@@ -72,12 +77,34 @@ export function Detail({ entry, api }: { entry: Entry; api: GalleryApi }) {
     } finally { setBusy(false) }
   }
   return <>
-    <header className="dr-row"><h2>{entry.name}</h2>
-      {link ? <a href={link} target="_blank" rel="noopener noreferrer">{t('link')} ↗</a> : <span>{t('missing')}</span>}
+    <header className="dr-hero" style={art as React.CSSProperties}>
+      <svg viewBox="0 0 320 220" className="dr-art" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(200 110) rotate(-26)">
+          {shape==='arch' ? Array.from({length:7},(_,i)=><path key={i}
+            d="M-76 146V-44a76 76 0 0 1 152 0v190Z" transform={'translate('+(i*19-62)+' '+(i*10-14)+')'}
+            fill={i%2?'var(--alt)':'var(--brand)'} fillOpacity={.88} stroke="var(--bg)" strokeWidth="2"/>) :
+           shape==='disc' ? Array.from({length:11},(_,i)=><circle key={i} r={130-i*11} cx={i*6-16} cy={i*3-10}
+            fill={i%2?'var(--bg)':'var(--brand)'} stroke="var(--alt)" strokeOpacity={.6}/>) :
+           Array.from({length:10},(_,i)=><rect key={i} x={-102+i*10} y={-102+i*6} width={188-i*9} height={188-i*9}
+            rx={Math.max(2,parseFloat(art['--round'])*2)} fill={i===0?'var(--brand)':'var(--bg)'}
+            fillOpacity={i===0 ? .95 : .24} transform={'rotate('+(i*7)+')'} stroke={i%3?'var(--alt)':'var(--text)'} strokeOpacity={.78} strokeWidth="1.4"/>)}
+        </g>
+      </svg>
+      <div className="dr-hero-copy">
+        <small>{entry.slug}　/　{art['--brand']}</small>
+        <h2>{entry.name}</h2>
+        <div>{entry.tags?.slice(0,3).map(tagLabel).join(' · ')}</div>
+        {link ? <a href={link} target="_blank" rel="noopener noreferrer">{t('link')} ↗</a> : <span>{t('missing')}</span>}
+      </div>
     </header>
-    <p className="dr-muted">{entry.slug}{entry.tags?.length ? ' · ' + entry.tags.map(tagLabel).join(' / ') : ''}</p>
-    {!!entry.reasons?.length && <p>{entry.reasons.map(message).join(' · ')}</p>}
-    <Sample entry={entry} />
+    <div className="dr-row dr-browse-tools">
+      <button className="dr-expand" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{t(expanded?'compactDemo':'expandDemo')} <span aria-hidden="true">{expanded?'−':'+'}</span></button>
+      <div className="dr-controls"><button type="button" aria-label={t('prevRef')} title={t('prevRef')} disabled={!canStep} onClick={()=>step(-1)}>←</button>
+        <button type="button" aria-label={t('nextRef')} title={t('nextRef')} disabled={!canStep} onClick={()=>step(1)}>→</button></div>
+    </div>
+    {expanded && <Sample entry={entry} />}
+    {!!entry.reasons?.length && <p className="dr-reasons">{entry.reasons.map(message).join(' · ')}</p>}
+    {entry.tags && entry.tags.length>3 && <details className="dr-labels"><summary>{t('filter')} · {entry.tags.length}</summary><p>{entry.tags.map(tagLabel).join(' · ')}</p></details>}
     <div className="dr-row">
       <h3>{t('palette')}</h3>
       <button type="button" className="dr-copy" disabled={copy === 'processing'} onClick={copyTokens}>{t('copy')}</button>

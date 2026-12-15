@@ -116,7 +116,17 @@
     "body": "Texto principal",
     "caption": "Pie de foto",
     "contrast": "Contraste",
-    "back": "Volver"
+    "back": "Volver",
+    "appearance": "Apariencia",
+    "reference": "Según referencia",
+    "host": "Tema de DSH",
+    "surface": "Fondo",
+    "glass": "Esmerilado",
+    "solid": "Opaco",
+    "expandDemo": "Ver ejemplos",
+    "compactDemo": "Ocultar ejemplos",
+    "prevRef": "Referencia anterior",
+    "nextRef": "Referencia siguiente"
   },
   "tags": {
     "极简": "Minimalista",

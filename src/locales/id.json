@@ -116,7 +116,17 @@
     "body": "Teks isi",
     "caption": "Keterangan",
     "contrast": "Kontras",
-    "back": "Kembali"
+    "back": "Kembali",
+    "appearance": "Tampilan",
+    "reference": "Ikuti referensi",
+    "host": "Tema DSH",
+    "surface": "Latar",
+    "glass": "Kaca buram",
+    "solid": "Solid",
+    "expandDemo": "Buka contoh",
+    "compactDemo": "Tutup contoh",
+    "prevRef": "Referensi sebelumnya",
+    "nextRef": "Referensi berikutnya"
   },
   "tags": {
     "极简": "Minimalis",

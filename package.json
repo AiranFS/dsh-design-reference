@@ -21,7 +21,7 @@
     "LICENSE",
     "THIRD-PARTY.txt",
     "docs/README.*.md",
-    "docs/gallery.png",
+    "docs/*.png",
     "CHANGELOG.md",
     "CONTRIBUTING.md"
   ],

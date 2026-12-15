@@ -1,28 +1,65 @@
-# DSH Design Reference · Panduan singkat
+[简体中文](../README.md) · [English](README.en.md)
 
-[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [Bahasa Indonesia](README.id.md)
+# Referensi desain untuk DSH
 
-[Rilis v0.3.0](https://github.com/AiranFS/dsh-design-reference/releases/tag/v0.3.0)
+Cari palet warna, ukuran huruf, dan jarak antarelemen untuk situs web, aplikasi, atau presentasi di DeepSeek Harness (DSH). Anda bisa menelusuri 134 referensi secara luring, menyalin nilai desain dalam format JSON, dan membuka bagian tertentu dari dokumen asli saat memerlukan penjelasan lebih lanjut.
 
-## Instalasi
+![Galeri berisi hasil pencarian, palet warna, dan contoh tata letak](gallery.png)
 
-Gunakan Node.js 24 dan profil DSH Web atau Desktop dengan alat, keterampilan, dan server Web aktif. Unduh paket `.tgz` dari halaman rilis di atas. Jalankan perintah berikut di folder unduhan. Ganti `desktop` dengan nama profil Anda jika perlu.
+## Panduan cepat
+
+### Memasang versi rilis
+
+Siapkan Node.js 24 dan profil DSH Desktop atau Web dengan alat, keterampilan, dan server web yang aktif. Unduh berkas `.tgz` dari bagian **Assets** di [halaman rilis terbaru](https://github.com/AiranFS/dsh-design-reference/releases/latest). Jalankan perintah ini di folder unduhan. Contoh ini memakai versi 0.2.0. Sesuaikan nomor versi dengan nama berkas yang diunduh dan ganti `desktop` dengan nama profil Anda.
 
 ~~~sh
+dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
+~~~
+
+Jika profil memerlukan aktivasi manual, aktifkan plugin di halaman pengelolaan plugin, lalu muat ulang antarmuka DSH.
+
+### Mencoba versi pengembangan 0.3.0
+
+Ikuti petunjuk di bawah untuk membangun dan memasang plugin dari kode sumber terlebih dahulu.
+
+1. Pilih **Referensi desain** di menu navigasi DSH di atas daftar ruang kerja. Galeri terbuka di halaman tersendiri di area utama (`main`).
+2. Cari `Linear` atau `#5e6ad2`, lalu pilih kartu. Seluruh halaman galeri otomatis mengikuti gaya referensi itu. Anda juga dapat mengikuti tema DSH atau memilih mode terang maupun gelap secara manual.
+3. Galeri menampilkan contoh sederhana terlebih dahulu. Buka contoh grafik, formulir, dan daftar sesuai kebutuhan. Dalam mode gambar latar, efek kaca buram semitransparan hanya muncul jika DSH sudah memiliki latar belakang. Anda bisa kembali ke warna polos kapan saja. Tampilan obrolan, bilah samping, dan tema global DSH tetap sama.
+4. Periksa warna, ukuran huruf, jarak, dan radius sudut, lalu salin JSON. Saat membuka bagian dokumen, plugin memeriksa cache terlebih dahulu. Plugin baru mengunduh dan memverifikasi dokumen saat Anda memilih untuk memuat teks aslinya.
+
+Untuk memprioritaskan referensi pada pencarian berikutnya, masukkan jalur absolut folder proyek dan simpan preferensi. Preferensi hanya memengaruhi urutan hasil dan dapat dihapus kapan saja.
+
+## Verifikasi lokal dan pembuatan paket
+
+Siapkan Node.js 24, pnpm 11.28.5, dan Chrome. Jalankan perintah berikut dari direktori utama repositori.
+
+~~~sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run check
+pnpm run test:browser
+pnpm run preview
+~~~
+
+Buka alamat lokal yang muncul di terminal dengan Chrome. Pilih dua kartu secara bergantian dan pastikan gaya seluruh halaman galeri ikut berubah. Setelah selesai, tekan Ctrl+C untuk menghentikan pratinjau, lalu buat dan pasang paket pengembangan.
+
+~~~sh
+npm pack
 dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 ~~~
 
-Pilih **Referensi desain** di bilah sisi, tepat di atas ruang kerja. Entri bawaan `sidebar.panellist` membuka galeri di panel utama (`main`). Jika entri belum muncul, muat ulang antarmuka dan pastikan plugin aktif.
+## Struktur direktori
 
-## Menggunakan galeri
+| Lokasi | Isi |
+| --- | --- |
+| [src/client/](../src/client/), [src/locales/](../src/locales/) | Antarmuka galeri dan terjemahan |
+| [src/core/](../src/core/), [src/host/](../src/host/) | Indeks, pencarian, cache, dan integrasi DSH |
+| [data/](../data/), [skills/](../skills/) | Indeks bawaan, informasi sumber, dan keterampilan agen |
+| [scripts/](../scripts/), [tests/](../tests/) | Pratinjau, pemeriksaan paket, dan pengujian otomatis |
 
-1. **Cari secara lokal** dengan `Linear` atau `#5e6ad2`, lalu saring hasil menurut tag. Pilih kartu untuk melihat palet, tipografi, dan spasi. Anda bisa menyalin token desain beserta sumbernya dalam format JSON.
-2. **Coba contoh interaktif.** Lihat ringkasan, ubah isi formulir, dan telusuri daftar aktivitas. Perubahan hanya berlaku dalam contoh lokal.
-3. **Pilih bahasa.** Menu **Bahasa** menyediakan 12 bahasa. Pilih **Bahasa Indonesia** atau kembali ke **Otomatis** untuk mengikuti bahasa antarmuka. Teks sumber tetap dalam bahasa aslinya.
-4. **Simpan preferensi** jika ingin memakai referensi yang sama lagi. Masukkan jalur absolut direktori proyek, lalu pilih **Tetapkan referensi proyek**. Preferensi hanya memengaruhi urutan hasil. Pilih **Hapus preferensi** untuk menghapusnya.
+## Sumber, perubahan, dan lisensi
 
-## Pembaruan manual dan sumber data
+Indeks mengacu pada [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) di commit [`f263c872e7ca1d41581cfee762df0017ce9018cc`](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc). Proyek ini mengekstrak nilai desain, tautan sumber, dan lokasi 4.827 bagian dari 134 dokumen `DESIGN.md`. Dokumen lengkap tetap berada di repositori asal. Pencarian lokal, galeri multibahasa, dan integrasi DSH dikembangkan dalam proyek ini.
 
-Di **Pembaruan indeks**, kosongkan kolom **Commit** untuk memeriksa `main` atau masukkan SHA commit lengkap. Pilih **Periksa pembaruan**, tinjau perubahan dan lisensinya, lalu pilih **Terapkan pembaruan**. Untuk kembali ke versi sebelumnya, pilih versi yang tersimpan lalu klik **Pulihkan**. Pembaruan plugin dilakukan secara terpisah.
+Kode plugin menggunakan [lisensi MIT](../LICENSE). [Pemberitahuan pihak ketiga](../THIRD-PARTY.txt) memuat keterangan hak cipta VoltAgent dan teks lisensi MIT. Setiap dokumen tunduk pada ketentuan sumber masing-masing. Nama merek adalah milik pemegang hak masing-masing.
 
-Indeks lokal memuat nilai desain dan informasi sumber yang diambil dari [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md). Saat membaca dokumen, periksa cache terlebih dahulu. Pilih **Muat teks sumber** untuk mengunduh dokumen yang dipilih. Periksa ketentuan tiap sumber dan [pemberitahuan pihak ketiga](../THIRD-PARTY.txt).
+[Panduan kontribusi](../CONTRIBUTING.md) · [Riwayat perubahan](../CHANGELOG.md) · [Laporkan masalah](https://github.com/AiranFS/dsh-design-reference/issues)

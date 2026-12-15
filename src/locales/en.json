@@ -116,7 +116,17 @@
     "body": "Body",
     "caption": "Caption",
     "contrast": "Contrast",
-    "back": "Back"
+    "back": "Back",
+    "appearance": "Appearance",
+    "reference": "Follow reference",
+    "host": "Use DSH theme",
+    "surface": "Background",
+    "glass": "Frosted",
+    "solid": "Solid",
+    "expandDemo": "Interactive examples",
+    "compactDemo": "Compact view",
+    "prevRef": "Previous reference",
+    "nextRef": "Next reference"
   },
   "tags": {
     "极简": "Minimalist",

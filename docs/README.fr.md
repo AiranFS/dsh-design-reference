@@ -1,27 +1,63 @@
+[简体中文](../README.md) · [English](README.en.md)
+
 # Références de design pour DSH
 
-[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [Bahasa Indonesia](README.id.md)
+Explorez hors ligne 134 références dans **DeepSeek Harness**. Comparez les palettes, les polices et les espacements, puis copiez les valeurs et le lien vers la source au format JSON pour votre site, votre application ou votre présentation.
 
-[Version v0.3.0](https://github.com/AiranFS/dsh-design-reference/releases/tag/v0.3.0)
+![Galerie avec résultats de recherche, palette et exemple de mise en page](gallery.png)
 
-## Installation
+## Démarrage rapide
 
-Utilisez Node.js 24 et un profil DeepSeek Harness Web ou Desktop avec outils, compétences et serveur web. Téléchargez le fichier .tgz de la version v0.3.0 puis exécutez cette commande dans le dossier de téléchargement. Si votre profil porte un autre nom, remplacez desktop.
+Utilisez Node.js 24 et un profil DSH Web ou Desktop avec les outils, les compétences et le serveur web activés. Dans les commandes, remplacez `desktop` par le nom de votre profil.
+
+### Installer une version publiée
+
+Téléchargez le fichier `.tgz` de la [dernière version publiée](https://github.com/AiranFS/dsh-design-reference/releases/latest). Dans le dossier de téléchargement, indiquez le nom exact du fichier obtenu. Pour la version 0.2.0, exécutez la commande suivante.
 
 ~~~sh
+dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
+~~~
+
+Si votre profil exige une activation manuelle, activez l’extension dans **Plugins**, puis actualisez l’interface de DSH.
+
+### Explorer la galerie dans la version de développement 0.3.0
+
+1. Dans la barre latérale de DSH, cliquez sur **Références de design** au-dessus des espaces de travail. La galerie s’ouvre sur une page dédiée dans la zone principale.
+2. Recherchez **Linear** ou `#5e6ad2`. Sélectionnez une fiche pour appliquer son style à toute la galerie. Vous pouvez aussi suivre le thème de DSH ou choisir le mode clair ou sombre. La conversation, la barre latérale et le thème global restent inchangés.
+3. Commencez par l’exemple compact. Dépliez les graphiques, le formulaire et la liste pour comparer le rendu des références. En mode fond d’écran, l’effet de verre dépoli translucide apparaît uniquement si DSH fournit un arrière-plan. Vous pouvez revenir à un fond uni à tout moment.
+4. Copiez les valeurs au format JSON ou consultez une section du fichier `DESIGN.md` d’origine. Consultez d’abord le cache, puis téléchargez la source depuis GitHub si nécessaire. Vous pouvez enregistrer une préférence par projet. Elle modifie uniquement l’ordre des résultats.
+
+## Vérifier et installer la version 0.3.0 à partir des sources
+
+Avec Node.js 24, pnpm 11.28.5 et Chrome, exécutez ces commandes à la racine du dépôt.
+
+~~~sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run check
+pnpm run test:browser
+pnpm run preview
+~~~
+
+Ouvrez l’adresse locale affichée dans le terminal. Arrêtez le serveur de prévisualisation avec Ctrl+C, puis créez et installez le paquet local.
+
+~~~sh
+npm pack
 dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 ~~~
 
-Dans la barre latérale, au-dessus de l’espace de travail, sélectionnez **Références de design**. La liste native des panneaux (`sidebar.panellist`) ouvre la galerie dans le panneau principal (`main`). Si l’entrée manque, actualisez l’interface et vérifiez que l’extension est activée.
+## Structure du dépôt
 
-## Utilisation
+| Dossier | Contenu |
+| --- | --- |
+| [src/client/](../src/client/) | Galerie, navigation et exemples |
+| [src/core/](../src/core/) | Indexation, recherche et cache |
+| [src/host/](../src/host/) | Outils DSH et intégration web |
+| [src/locales/](../src/locales/) · [skills/](../skills/) | Traductions et consignes pour l’agent |
+| [data/](../data/) | Index fourni et arborescence des sources |
+| [scripts/](../scripts/) · [tests/](../tests/) | Prévisualisation, vérification du paquet et tests |
 
-1. **Recherche.** Recherchez une marque comme Linear, un style, un composant ou une couleur comme #5e6ad2. Filtrez par étiquette. La recherche s’effectue en local.
-2. **Exemple interactif.** Ouvrez une carte et essayez les onglets Vue d’ensemble, Formulaire et Activité. Les données sont fictives et les modifications restent propres à l’exemple. Copiez les jetons de design et leur source au format JSON.
-3. **Langue.** Choisissez l’une des 12 langues de la galerie ou sélectionnez Automatique pour suivre la langue de l’interface. Les titres et extraits restent dans leur langue d’origine.
-4. **Préférences.** Pour enregistrer une référence, saisissez le chemin absolu du projet et cliquez sur **Définir comme référence du projet**. Ce choix modifie uniquement l’ordre des résultats. Utilisez **Effacer la préférence** pour le supprimer.
-5. **Mise à jour manuelle.** Dans Mises à jour de l’index, cliquez sur **Rechercher des mises à jour**. Vérifiez le commit, les changements et les licences avant de cliquer sur **Appliquer la mise à jour**. Vous pouvez restaurer un index antérieur. L’extension se met à jour séparément.
+## Origine, modifications et licences
 
-## Sources
+L’index repose sur [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md), à la révision [`f263c872e7ca1d41581cfee762df0017ce9018cc`](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc). Ce projet extrait les valeurs de design, les emplacements des sections et les mentions d’attribution. Il ajoute la recherche locale, la galerie et l’intégration à DSH. Les documents complets restent dans le dépôt d’origine.
 
-L’index initial contient les données extraites de 134 références de [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md/tree/f263c872e7ca1d41581cfee762df0017ce9018cc). Consultez d’abord le cache. **Charger l’original** télécharge le document choisi depuis GitHub. La vérification manuelle de l’index interroge également GitHub. Consultez la licence de chaque source et les [mentions relatives aux tiers](../THIRD-PARTY.txt).
+Le code de l’extension est sous [licence MIT](../LICENSE). Les [mentions relatives aux tiers](../THIRD-PARTY.txt) incluent la licence MIT de VoltAgent. Consultez chaque source pour connaître ses conditions complémentaires. Les noms et les marques appartiennent à leurs propriétaires respectifs.

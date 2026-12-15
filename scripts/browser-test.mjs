@@ -10,7 +10,7 @@ let browser
 try {
   assert.equal(tools.size,3);assert.equal(skills.length,1)
   browser=await chromium.launch({channel:'chrome',headless:true})
-  for (const width of [1440,390]) {
+  if(!process.argv.includes('--style-only')) for (const width of [1440,390]) {
     const page=await browser.newPage({viewport:{width,height:900},locale:'zh-CN'})
     page.setDefaultTimeout(5000)
     const errors=[],writes=[]
@@ -37,6 +37,8 @@ try {
     await page.locator('h2').filter({hasText:'Linear'}).waitFor()
     await page.locator('.dr-card').first().click()
     await page.getByText('#5e6ad2',{exact:true}).first().waitFor()
+    assert.equal(await page.locator('.dr-demo').count(),0)
+    await page.locator('.dr-expand').click()
     const chart=page.locator('.dr-chart polyline')
     const initial=await chart.getAttribute('points');await page.locator('.dr-metrics button').last().click()
     assert.notEqual(await chart.getAttribute('points'),initial)
@@ -48,7 +50,7 @@ try {
     await click('返回');assert.equal(writes.length,0)
     await click('仅读取缓存')
     await page.getByText('尚未缓存',{exact:true}).waitFor()
-    await click('切换亮色')
+    await page.selectOption('.dr-appearance','light')
     assert.deepEqual(await overflow(),[])
     await page.screenshot({path:'.preview/detail-'+width+'.png'})
     await page.locator('summary').first().click()
@@ -66,7 +68,7 @@ try {
     console.log('PASS',width,'px, 134 items, theme, search, cache miss, set/get/clear, Escape')
     await page.close()
   }
-  for (const [locale,lang,query] of [
+  if(!process.argv.includes('--style-only')) for (const [locale,lang,query] of [
     ['en-US','en','dark tech dashboard'],['zh-CN','zh-CN','深色科技感仪表盘'],
     ['zh-HK','zh-TW','深色科技感儀表板'],['ja-JP','ja','ダーク系のテックダッシュボード'],['fr-FR','fr','Linear'],['pt-PT','pt-BR','Linear'],['de-AT','de','Linear'],['ko-KR','ko','Linear'],
     ['it-IT','it','Linear'],['es-MX','es','Linear'],['ru-RU','ru','Linear'],['id-ID','id','Linear'],['sv-SE','en','Linear']
@@ -84,10 +86,13 @@ try {
     if(locale==='en-US') await page.locator('.dr-gallery').screenshot({path:process.argv.includes('--screenshot')?'docs/gallery.png':'.preview/gallery-en.png'})
     await page.locator('.dr-copy').click()
     const data=JSON.parse(await page.evaluate(()=>navigator.clipboard.readText()))
+    const clipped=await page.locator('.dr-card').evaluateAll(cards=>cards.filter(c=>c.scrollHeight>c.clientHeight+1 || c.scrollWidth>c.clientWidth+1).map(c=>c.innerText))
+    assert.deepEqual(clipped,[],locale)
     assert.ok(data.sourceUrl.includes('linear.app'));assert.ok(data.summary.colors.includes('#5e6ad2'))
     await page.setViewportSize({width:390,height:870})
     const spill=await page.evaluate(()=>[...document.querySelectorAll('.dr-gallery,.dr-top,.dr-body,.dr-detail,.dr-grid')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>[e.className,e.scrollWidth,e.clientWidth]))
     assert.deepEqual(spill,[],locale)
+    await page.locator('.dr-expand').click()
     for(const index of [1,2]){
       await page.locator('.dr-switcher button').nth(index).click()
       const example=page.locator('.dr-demo')
@@ -102,4 +107,50 @@ try {
     assert.deepEqual(errors,[]);console.log('PASS',locale,lang,'auto, JSON, 390px, override, reload, reset, live change')
     await page.close()
   }
+  const gallery=await browser.newPage({viewport:{width:1512,height:980},locale:'zh-CN'})
+  gallery.setDefaultTimeout(6000)
+  await gallery.goto(url)
+  await gallery.locator('aside button').click()
+  await gallery.waitForFunction(()=>document.querySelectorAll('.dr-card').length===134)
+  const shell=gallery.locator('.dr-gallery')
+  const state=()=>shell.evaluate(el=>{
+    const style=getComputedStyle(el),aside=getComputedStyle(document.querySelector('aside'))
+    return {scheme:el.dataset.theme,mode:el.dataset.appearance,brand:style.getPropertyValue('--brand').trim(),bg:style.getPropertyValue('--bg'),filter:style.backdropFilter,sidebar:aside.backgroundColor}
+  })
+  const select=async name=>{
+    await gallery.locator('.dr-card').filter({has:gallery.getByText(name,{exact:true})}).first().click()
+    await gallery.locator('h2').filter({hasText:name}).waitFor()
+    return state()
+  }
+  await gallery.getByRole('searchbox').fill('Linear Airbnb Spotify')
+  await gallery.waitForFunction(()=>document.querySelectorAll('.dr-card').length===3)
+  const linear=await select('Linear')
+  assert.equal(linear.scheme,'dark');assert.equal(linear.brand,'#5e6ad2')
+  assert.equal(linear.filter,'none')
+  const shot=async name=>{await gallery.mouse.move(5,900);await shell.screenshot({animations:'disabled',timeout:5000,path:(process.argv.includes('--screenshot')?'docs/':'.preview/')+name+'.png'})}
+  await shot('linear')
+  const air=await select('Airbnb');assert.equal(air.scheme,'light');assert.equal(air.brand,'#ff385c');assert.notEqual(air.bg,linear.bg);assert.equal(air.sidebar,linear.sidebar)
+  await shot('airbnb')
+  const spotify=await select('Spotify');assert.equal(spotify.brand,'#1ed760')
+  await gallery.locator('.dr-browse-tools button').last().click();assert.notEqual((await state()).brand,spotify.brand)
+  await gallery.selectOption('.dr-appearance','host')
+  await gallery.evaluate(()=>{document.documentElement.style.colorScheme='light';document.body.setAttribute('data-we-glass-page','')})
+  await gallery.locator('[data-theme=light]').waitFor();assert.equal((await state()).filter,'none')
+  await gallery.evaluate(()=>{document.body.setAttribute('data-ds-dark-theme','');document.body.setAttribute('data-we-wallpaper','');document.body.style.background='radial-gradient(ellipse at 20% 10%,#ee6b55,transparent 55%),radial-gradient(ellipse at 95% 55%,#31cfeb,transparent 54%),linear-gradient(120deg,#142b73,#7133c5)'})
+  await gallery.locator('[data-theme=dark][data-glass=on]').waitFor()
+  const cdp=await gallery.context().newCDPSession(gallery)
+  const transparency=async value=>cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-transparency',value}]})
+  await transparency('reduce')
+  assert.equal((await state()).filter,'none')
+  await gallery.selectOption('.dr-surface select','glass');assert.match((await state()).filter,/blur/)
+  await gallery.selectOption('.dr-surface select','auto')
+  await transparency('no-preference')
+  assert.match((await state()).filter,/blur/)
+  const locked=await state();await select('Airbnb');assert.equal((await state()).bg,locked.bg)
+  await gallery.selectOption('.dr-appearance','reference');await select('Linear');await shot('glass')
+  await gallery.selectOption('.dr-surface select','solid');assert.equal((await state()).filter,'none')
+  await gallery.selectOption('.dr-surface select','glass');assert.match((await state()).filter,/blur/)
+  await gallery.selectOption('.dr-surface select','auto');await gallery.evaluate(()=>document.body.removeAttribute('data-we-wallpaper'))
+  await gallery.locator('[data-glass=off]').waitFor();assert.equal((await state()).filter,'none')
+  await gallery.close();console.log('PASS live styling, locked modes, glass, host changes and sidebar isolation')
 } finally {await browser?.close();server.close()}
