@@ -1,0 +1,7 @@
+node_modules/
+lib/
+.preview/
+.runtime/
+release/
+*.log
+.DS_Store

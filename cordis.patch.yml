@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-design-reference
+      name: dsh-design-reference
+      config: {}

@@ -1,0 +1,29 @@
+name: Check plugin
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@11.28.5
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run check
+      - run: pnpm run test:browser
+      - name: Verify the packaged plugin
+        run: |
+          mkdir -p release unpacked
+          npm pack --ignore-scripts --pack-destination release
+          tar -xzf release/*.tgz -C unpacked
+          node scripts/verify-package.mjs unpacked/package
+          sha256sum release/*.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dsh-design-reference
+          path: release/*.tgz

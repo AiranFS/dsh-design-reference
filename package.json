@@ -1,0 +1,81 @@
+{
+  "name": "dsh-design-reference",
+  "version": "0.2.0",
+  "description": "Search 134 design references in DeepSeek Harness. Browse colors and typography offline, read selected DESIGN.md sections, and save optional project preferences.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./skill": "./skills/design-reference/SKILL.md",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib/",
+    "data/index.json",
+    "skills/",
+    "cordis.patch.yml",
+    "dsh.plugin.json",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY.txt",
+    "docs/README.*.md",
+    "docs/gallery.png",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run test && npm run build && node scripts/verify-package.mjs",
+    "update:index": "node scripts/update-index.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test:browser": "node build.mjs && node scripts/browser-test.mjs",
+    "prepack": "node build.mjs && node scripts/verify-package.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.27",
+    "esbuild": "^0.27.2",
+    "playwright-core": "^1.66.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "yaml": "^2.8.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "immediately": true
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AiranFS/dsh-design-reference.git"
+  },
+  "homepage": "https://github.com/AiranFS/dsh-design-reference#readme",
+  "bugs": {
+    "url": "https://github.com/AiranFS/dsh-design-reference/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "design-md",
+    "design-tokens",
+    "color-palette",
+    "typography",
+    "offline"
+  ],
+  "packageManager": "pnpm@11.28.5"
+}

@@ -1,0 +1,141 @@
+import * as React from 'react'
+import { createGalleryApi, type Entry, type GalleryApi, type Status } from './api'
+import { Actions } from './actions'
+import { Detail, Palette } from './detail'
+import { createLanguageStore, errorText, labels, LanguageContext, languages, useLanguage, type LanguageStore } from './language'
+import styles from './styles.css'
+
+const service = createGalleryApi()
+export interface GalleryProps {
+  api?: GalleryApi
+  locale?: string
+  languageStore?: LanguageStore
+  workspace?: string
+  onClose?: () => void
+  initialStatus?: Status
+  initialItems?: Entry[]
+  initialQuery?: string
+  initialTheme?: 'dark' | 'light'
+}
+
+export function DesignReferenceGallery({ api = service, workspace = '', onClose, initialStatus,
+  initialItems, initialQuery = '', initialTheme = 'dark', locale, languageStore }: GalleryProps) {
+  const language = React.useMemo(() => languageStore ?? createLanguageStore(locale), [languageStore, locale])
+  const lang = useLanguage(language)
+  const mode = React.useSyncExternalStore(language.subscribe, language.mode, language.mode)
+  const { t, tagLabel, errorLabel } = labels(lang)
+  const dialog = React.useRef<HTMLDialogElement>(null)
+  const detail = React.useRef<HTMLElement>(null)
+  const list = React.useRef<HTMLDivElement>(null)
+  const titleId = React.useId()
+  const [theme, setTheme] = React.useState(initialTheme)
+  const [query, setQuery] = React.useState(initialQuery)
+  const [tag, setTag] = React.useState('')
+  const [path, setPath] = React.useState(workspace)
+  const [status, setStatus] = React.useState<Status>(initialStatus ?? {})
+  const [items, setItems] = React.useState<Entry[]>(initialItems ?? [])
+  const [slug, setSlug] = React.useState('')
+  const [revision, refresh] = React.useReducer(n => n + 1, 0)
+  const [loading, setLoading] = React.useState(initialItems === undefined)
+  const [error, setError] = React.useState('')
+  const [statusError, setStatusError] = React.useState('')
+  const scope = path.trim()
+  const tags = Array.from(new Set(items.flatMap(item => item.tags ?? [])))
+  const filtered = tag ? items.filter(item => item.tags?.includes(tag)) : items
+  const selected = filtered.find(item => item.slug === slug) || filtered[0]
+
+  React.useEffect(() => {
+    const element = dialog.current!
+    element.showModal()
+    return () => element.close()
+  }, [])
+  React.useEffect(() => {
+    let active = true
+    const timer = setTimeout(async () => {
+      try {
+        const result = await api.status(scope)
+        if (active) { setStatus(result); setStatusError('') }
+      } catch (err) { if (active) setStatusError(errorText(err)) }
+    }, scope ? 300 : 0)
+    return () => { active = false; clearTimeout(timer) }
+  }, [scope, api, revision])
+  React.useEffect(() => {
+    let active = true
+    setLoading(true); setError('')
+    const timer = setTimeout(async () => {
+      try {
+        const result = await api.search(query.trim(), scope)
+        if (!active) return
+        setItems(result.items)
+        setTag(current => result.items.some(item => item.tags?.includes(current)) ? current : '')
+        if (list.current) list.current.scrollTop = 0
+      } catch (err) { if (active) { setError(errorText(err)); setItems([]); setTag('') } }
+      finally { if (active) setLoading(false) }
+    }, scope ? 300 : query ? 180 : 0)
+    return () => { active = false; clearTimeout(timer) }
+  }, [query, scope, api, revision])
+  function close() {
+    dialog.current?.close()
+    onClose?.()
+  }
+  function choose(item: Entry) {
+    setSlug(item.slug)
+    if (detail.current) {
+      detail.current.scrollTop = 0
+      detail.current.scrollIntoView({block:'nearest'})
+      detail.current.focus({preventScroll:true})
+    }
+  }
+  return <LanguageContext.Provider value={lang}>
+    <style>{styles}</style>
+    <dialog lang={lang} ref={dialog} className="dr-gallery" data-theme={theme} role="dialog" aria-modal="true" aria-labelledby={titleId}
+      onCancel={event => { event.preventDefault(); close() }}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && !event.nativeEvent.isComposing) {
+          event.preventDefault(); event.stopPropagation(); close()
+        }
+      }}>
+      <div className="dr-top dr-row">
+        <h1 id={titleId}>{t('title')}</h1>
+        <div className="dr-controls">
+          <select className="dr-language" aria-label={t('language')} value={mode} onChange={event => language.choose(event.target.value)}>
+            <option value="auto">{t('auto')}</option>
+            {Object.entries(languages).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
+          </select>
+          <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? t('light') : t('dark')}</button>
+          <button aria-label={t('closeGallery')} title={t('closeGallery') + ' (Esc)'} onClick={close}>{t('close')}</button>
+        </div>
+      </div>
+      <Actions api={api} status={status} selected={selected} workspace={path} onWorkspace={value => {
+        setPath(value); setStatus(current => ({...current, preference: null}))
+      }} refresh={refresh} />
+      {statusError && <p role="alert">{errorLabel(statusError)}</p>}
+      <div className="dr-body">
+        <section className="dr-browser" aria-label={t('gallery')}>
+          <div className="dr-search dr-controls">
+            <input type="search" autoFocus aria-label={t('search')} placeholder={t('searchHint')} value={query}
+              onChange={event => { setQuery(event.target.value); setTag(''); setSlug('') }} />
+            <select aria-label={t('filter')} value={tag} onChange={event => { setTag(event.target.value); setSlug('') }}>
+              <option value="">{t('all')}</option>{tags.map(item => <option key={item} value={item}>{tagLabel(item)}</option>)}
+            </select>
+          </div>
+          <div className="dr-count dr-muted" role="status">{loading ? t('searching') :
+            t(status.total == null ? 'count' : 'total').replace('{n}', String(filtered.length)).replace('{total}', String(status.total))}</div>
+          <div ref={list} className="dr-grid" aria-busy={loading}>
+            {error && <div role="alert">{errorLabel(error)} <button onClick={refresh}>{t('retry')}</button></div>}
+            {!loading && !error && !filtered.length && <p>{t('empty')}</p>}
+            {filtered.map(item => <button key={item.slug} className="dr-card" aria-pressed={selected?.slug === item.slug}
+              onClick={() => choose(item)}>
+              <Palette entry={item} compact />
+              <strong>{item.name}</strong>
+              <span className="dr-muted">{item.tags?.slice(0, 3).map(tagLabel).join(' · ') || item.slug}</span>
+            </button>)}
+          </div>
+        </section>
+        <section className="dr-detail" tabIndex={-1} ref={detail} aria-label={t('detail')}>
+          {selected ? <Detail key={JSON.stringify([status.indexId, selected.slug])} api={api} entry={selected} /> : <p className="dr-muted">{t('select')}</p>}
+        </section>
+      </div>
+    </dialog>
+  </LanguageContext.Provider>
+}
