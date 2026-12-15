@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
-  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="npm: unpublished" src="https://img.shields.io/badge/npm-unpublished-777777?style=flat-square&amp;logo=npm&amp;logoColor=white"></a>
+  <a href="https://www.npmjs.com/package/dsh-design-reference"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-design-reference?style=flat-square&amp;logo=npm&amp;logoColor=white&amp;color=CB3837"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
@@ -33,7 +33,7 @@
 
 ### Установка с помощью агента
 
-Отправьте эту фразу агенту с доступом к вашему компьютеру. [Инструкция для агента (на английском)](agent-install.md)
+Отправьте эту фразу агенту с доступом к вашему компьютеру.
 
 ~~~text
 Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
@@ -42,6 +42,14 @@ Install and verify the latest stable release of AiranFS/dsh-design-reference in 
 ### Установка вручную
 
 Понадобятся Node.js 24 и профиль DSH Web или Desktop с включёнными инструментами, навыками и веб-сервером.
+
+**[npm](https://www.npmjs.com/package/dsh-design-reference)**
+
+~~~sh
+dsh plugin --profile desktop add dsh-design-reference
+~~~
+
+**GitHub Releases · .tgz**
 
 1. Скачайте файл `.tgz` со [страницы последнего выпуска](https://github.com/AiranFS/dsh-design-reference/releases/latest) и переименуйте его в `dsh-design-reference.tgz`.
 2. Откройте терминал в папке загрузок. Если вы используете другой профиль, замените `desktop` в команде на имя своего профиля.
@@ -53,8 +61,6 @@ dsh plugin --profile desktop add ./dsh-design-reference.tgz
 Если требуется ручная активация, включите плагин в разделе «Плагины» и обновите интерфейс DSH. Откройте **«Дизайн-референсы»** на боковой панели. Расположение зависит от установленной версии.
 
 ## Обзор галереи
-
-На снимках экрана показана галерея из основной ветки репозитория. Набор функций в выпуске на GitHub может отличаться.
 
 ![Галерея с результатами поиска, цветовой палитрой и примером макета](gallery.png)
 

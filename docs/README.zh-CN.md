@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
-  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="npm: unpublished" src="https://img.shields.io/badge/npm-unpublished-777777?style=flat-square&amp;logo=npm&amp;logoColor=white"></a>
+  <a href="https://www.npmjs.com/package/dsh-design-reference"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-design-reference?style=flat-square&amp;logo=npm&amp;logoColor=white&amp;color=CB3837"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
@@ -37,7 +37,7 @@
 
 ### 一句话让 Agent 帮你安装
 
-把下面这句话发给能操作本机的 Agent。 [Agent 安装指南（英文）](agent-install.md)
+把下面这句话发给能操作本机的 Agent。
 
 ~~~text
 Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
@@ -46,6 +46,14 @@ Install and verify the latest stable release of AiranFS/dsh-design-reference in 
 ### 手动安装
 
 准备 Node.js 24 或更高版本，以及已启用工具、技能和 Web 服务的 DSH 配置。
+
+**[npm](https://www.npmjs.com/package/dsh-design-reference)**
+
+~~~sh
+dsh plugin --profile desktop add dsh-design-reference
+~~~
+
+**GitHub Releases · .tgz**
 
 1. 打开 [最新发行版](https://github.com/AiranFS/dsh-design-reference/releases/latest)，在 **Assets** 下载以 `.tgz` 结尾的安装包，将文件重命名为 `dsh-design-reference.tgz`。
 2. 在下载目录执行下方命令。若使用其他配置，把 `desktop` 换成对应的名称。
@@ -60,7 +68,7 @@ dsh plugin --profile desktop add ./dsh-design-reference.tgz
 
 ## 效果浏览
 
-在主分支中，从工作区上方打开图库，搜索 `Linear Airbnb Spotify`，依次点选三张卡片即可比较整页风格。下图取自主分支，发行版的入口和功能以[发行说明](https://github.com/AiranFS/dsh-design-reference/releases)为准。
+从工作区上方打开图库，搜索 `Linear Airbnb Spotify`，依次点选三张卡片即可比较整页风格。
 
 [![在图库搜索深色科技感仪表盘，查看 Linear 的配色和组件参数](gallery.png)](gallery.png)
 

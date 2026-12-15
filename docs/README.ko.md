@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
-  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="npm: unpublished" src="https://img.shields.io/badge/npm-unpublished-777777?style=flat-square&amp;logo=npm&amp;logoColor=white"></a>
+  <a href="https://www.npmjs.com/package/dsh-design-reference"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-design-reference?style=flat-square&amp;logo=npm&amp;logoColor=white&amp;color=CB3837"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
@@ -33,7 +33,7 @@
 
 ### 에이전트로 설치하기
 
-이 기기를 사용할 수 있는 에이전트에게 다음 문장을 보내세요. [에이전트 설치 가이드(영어)](agent-install.md)
+이 기기를 사용할 수 있는 에이전트에게 다음 문장을 보내세요.
 
 ~~~text
 Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
@@ -42,6 +42,14 @@ Install and verify the latest stable release of AiranFS/dsh-design-reference in 
 ### 직접 설치하기
 
 Node.js 24를 준비하고 도구, 스킬, 웹 서버가 활성화된 DSH 데스크톱 또는 웹 프로필을 선택하세요.
+
+**[npm](https://www.npmjs.com/package/dsh-design-reference)**
+
+~~~sh
+dsh plugin --profile desktop add dsh-design-reference
+~~~
+
+**GitHub Releases · .tgz**
 
 [최신 릴리스](https://github.com/AiranFS/dsh-design-reference/releases/latest)의 **Assets**에서 `.tgz` 파일을 내려받아 이름을 `dsh-design-reference.tgz`로 바꾸세요. 다운로드 폴더에서 다음 명령을 실행하세요. 다른 프로필을 사용한다면 `desktop`을 해당 프로필 이름으로 바꾸세요.
 
@@ -52,8 +60,6 @@ dsh plugin --profile desktop add ./dsh-design-reference.tgz
 수동으로 활성화해야 하는 경우 플러그인 관리 화면에서 플러그인을 켜고 DSH를 새로 고치세요. 사이드바에서 **디자인 레퍼런스**를 여세요. 설치한 버전에 따라 위치가 달라질 수 있습니다.
 
 ## 미리 보기
-
-아래 화면은 메인 브랜치를 기준으로 합니다. GitHub 릴리스에서 사용할 수 있는 기능은 메인 브랜치와 다를 수 있습니다.
 
 ![갤러리의 검색 결과와 색상 팔레트, 레이아웃 예시](gallery.png)
 

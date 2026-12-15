@@ -7,8 +7,7 @@ function introHasReleaseAndNpm(text) {
   const header=text.split(/^## /m)[0]
   const release=header.includes('img.shields.io/github/v/release/AiranFS/dsh-design-reference')
   const npm=header.includes('img.shields.io/npm/v/dsh-design-reference?')
-  const pending=header.includes('img.shields.io/badge/npm-unpublished-') && header.includes('alt="npm: unpublished"')
-  return release && npm!==pending
+  return release && npm && header.includes('https://www.npmjs.com/package/dsh-design-reference') && !header.includes('npm-unpublished')
 }
 
 test('all language guides link to checked-in files and explain source builds', async()=>{
@@ -50,8 +49,9 @@ test('every quick start points to one copyable Agent prompt and the same install
     const [,overview,quick,gallery]=text.split(/^## /m)
     assert.ok(overview.includes('[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)'),f)
     assert.doesNotMatch(gallery,/wallpaper[ -]engine|dsh-plugin-wallpaper/i,f)
-    const guide=f==='README.md'?'docs/agent-install.md':'agent-install.md'
-    assert.ok(quick.includes(']('+guide+')'),f)
+    assert.doesNotMatch(quick,/\]\((?:docs\/)?agent-install[.]md\)/,f)
+    assert.ok(quick.includes('dsh plugin --profile desktop add dsh-design-reference'),f)
+    assert.equal(quick.split('agent-install.md').length,2,f+' should reference the guide only in the prompt')
     const prompt=quick.match(/~~~text\n([^\n]+)\n~~~/)?.[1]
     assert.ok(prompt?.startsWith('Install ') && prompt.includes('https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md'),f)
     assert.ok(quick.indexOf(prompt)<quick.indexOf('dsh plugin --profile'),f)

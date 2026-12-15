@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
-  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="npm: unpublished" src="https://img.shields.io/badge/npm-unpublished-777777?style=flat-square&amp;logo=npm&amp;logoColor=white"></a>
+  <a href="https://www.npmjs.com/package/dsh-design-reference"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-design-reference?style=flat-square&amp;logo=npm&amp;logoColor=white&amp;color=CB3837"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
@@ -33,7 +33,7 @@ Cette extension de **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-
 
 ### Installation par un agent
 
-Envoyez cette phrase à un agent qui a accès à votre ordinateur. [Guide pour les agents (en anglais)](agent-install.md)
+Envoyez cette phrase à un agent qui a accès à votre ordinateur.
 
 ~~~text
 Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
@@ -43,6 +43,14 @@ Install and verify the latest stable release of AiranFS/dsh-design-reference in 
 
 Utilisez Node.js 24 et un profil DSH Web ou Desktop avec les outils, les compétences et le serveur web activés.
 
+**[npm](https://www.npmjs.com/package/dsh-design-reference)**
+
+~~~sh
+dsh plugin --profile desktop add dsh-design-reference
+~~~
+
+**GitHub Releases · .tgz**
+
 1. Téléchargez le fichier `.tgz` de la [dernière version publiée](https://github.com/AiranFS/dsh-design-reference/releases/latest) et renommez-le en `dsh-design-reference.tgz`.
 2. Ouvrez un terminal dans le dossier de téléchargement. Si vous utilisez un autre profil, remplacez `desktop` par son nom dans la commande suivante.
 
@@ -51,8 +59,6 @@ dsh plugin --profile desktop add ./dsh-design-reference.tgz
 ~~~
 
 Si nécessaire, activez l’extension dans **Plugins**, puis actualisez l’interface de DSH. Ouvrez **Références de design** dans la barre latérale. Son emplacement dépend de la version installée.
-
-Certaines fonctionnalités de la branche principale peuvent manquer dans la version publiée sur GitHub.
 
 ## Explorer la galerie
 

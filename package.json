@@ -72,13 +72,18 @@
     "url": "https://github.com/AiranFS/dsh-design-reference/issues"
   },
   "keywords": [
-    "deepseek-harness",
     "dsh-plugin",
-    "design-md",
+    "deepseek-harness",
+    "dsh",
+    "deepseek",
+    "agent-skills",
+    "design-systems",
     "design-tokens",
+    "design-md",
     "color-palette",
     "typography",
-    "offline"
+    "ui-design",
+    "local-first"
   ],
   "packageManager": "pnpm@11.28.5"
 }

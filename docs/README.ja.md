@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/AiranFS/dsh-design-reference?style=flat-square&amp;color=5454E8"></a>
-  <a href="https://github.com/AiranFS/dsh-design-reference/releases/latest"><img alt="npm: unpublished" src="https://img.shields.io/badge/npm-unpublished-777777?style=flat-square&amp;logo=npm&amp;logoColor=white"></a>
+  <a href="https://www.npmjs.com/package/dsh-design-reference"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-design-reference?style=flat-square&amp;logo=npm&amp;logoColor=white&amp;color=CB3837"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/AiranFS/dsh-design-reference?style=flat-square&amp;logo=github&amp;color=DF8024"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-008574?style=flat-square"></a>
   <a href="https://github.com/AiranFS/dsh-design-reference/blob/main/package.json"><img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-357940?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white"></a>
@@ -33,7 +33,7 @@
 
 ### エージェントにインストールを依頼する
 
-端末を操作できるエージェントに次の一文を送ってください。 [エージェント向け手順（英語）](agent-install.md)
+端末を操作できるエージェントに次の一文を送ってください。
 
 ~~~text
 Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
@@ -42,6 +42,14 @@ Install and verify the latest stable release of AiranFS/dsh-design-reference in 
 ### 手動でインストールする
 
 Node.js 24 と、ツール、スキル、Web サーバーが有効な DSH デスクトップ版または Web 版のプロファイルを用意します。
+
+**[npm](https://www.npmjs.com/package/dsh-design-reference)**
+
+~~~sh
+dsh plugin --profile desktop add dsh-design-reference
+~~~
+
+**GitHub Releases · .tgz**
 
 [最新リリース](https://github.com/AiranFS/dsh-design-reference/releases/latest)の **Assets** から `.tgz` ファイルをダウンロードし、名前を `dsh-design-reference.tgz` に変更します。別のプロファイルを使う場合は `desktop` をその名前に置き換え、ダウンロード先のフォルダーで次のコマンドを実行します。
 
@@ -52,8 +60,6 @@ dsh plugin --profile desktop add ./dsh-design-reference.tgz
 手動での有効化が必要な場合は、プラグイン管理画面で有効にしてから DSH を再読み込みします。サイドバーから「デザイン参考集」を開きます。表示位置はインストールしたバージョンによって異なります。
 
 ## 表示例
-
-以下はメインブランチの画面です。GitHub のリリース版では、利用できる機能が異なる場合があります。
 
 ![ギャラリーの検索結果、カラーパレット、レイアウト例](gallery.png)
 
