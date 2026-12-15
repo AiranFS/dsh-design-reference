@@ -27,9 +27,19 @@
 
 ## Tentang proyek
 
-Referensi desain adalah plugin DeepSeek Harness (DSH) dengan galeri dalam 12 bahasa. Anda bisa menelusuri 134 referensi desain secara luring, membandingkan palet warna, ukuran huruf, dan jarak antarelemen, lalu menyalin nilai yang dibutuhkan dalam format JSON untuk situs web, aplikasi, atau presentasi.
+Referensi desain adalah plugin [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) dengan galeri dalam 12 bahasa. Anda bisa menelusuri 134 referensi desain secara luring, membandingkan palet warna, ukuran huruf, dan jarak antarelemen, lalu menyalin nilai yang dibutuhkan dalam format JSON untuk situs web, aplikasi, atau presentasi.
 
 ## Panduan cepat
+
+### Instalasi dengan agen
+
+Kirim kalimat ini ke agen yang dapat mengakses komputer Anda. [Panduan instalasi untuk agen (bahasa Inggris)](agent-install.md)
+
+~~~text
+Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
+~~~
+
+### Instalasi manual
 
 Siapkan Node.js 24 dan pilih profil DSH Desktop atau Web yang sudah mengaktifkan alat, keterampilan, dan server web.
 

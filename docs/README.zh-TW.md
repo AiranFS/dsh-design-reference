@@ -27,9 +27,19 @@
 
 ## 專案簡介
 
-「設計參考」是 DeepSeek Harness（DSH）的外掛，介面支援 12 種語言。製作網頁、應用程式或簡報時，你可以離線搜尋 134 筆設計參考，比較配色、字級和間距，再將需要的設計參數複製為 JSON。
+「設計參考」是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）的外掛，介面支援 12 種語言。製作網頁、應用程式或簡報時，你可以離線搜尋 134 筆設計參考，比較配色、字級和間距，再將需要的設計參數複製為 JSON。
 
 ## 快速開始
+
+### 一句話請 Agent 安裝
+
+將這句提示詞交給可操作本機的 Agent。 [Agent 安裝指南（英文）](agent-install.md)
+
+~~~text
+Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
+~~~
+
+### 手動安裝
 
 準備 Node.js 24，並選用已啟用工具、技能與 Web 伺服器的 DSH 桌面版或網頁版設定檔。
 

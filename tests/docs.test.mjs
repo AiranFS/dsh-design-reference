@@ -32,3 +32,25 @@ test('all language guides link to checked-in files and explain source builds', a
     }
   }
 })
+
+test('every quick start points to one copyable Agent prompt and the same installation guide', async()=>{
+  const files=['README.md',...(await readdir('docs')).filter(f=>f.startsWith('README.')).map(f=>'docs/'+f)]
+  const prompts=new Set()
+  for(const f of files){
+    const text=await readFile(f,'utf8')
+    const [,overview,quick,gallery]=text.split(/^## /m)
+    assert.ok(overview.includes('[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)'),f)
+    assert.doesNotMatch(gallery,/wallpaper[ -]engine|dsh-plugin-wallpaper/i,f)
+    const guide=f==='README.md'?'docs/agent-install.md':'agent-install.md'
+    assert.ok(quick.includes(']('+guide+')'),f)
+    const prompt=quick.match(/~~~text\n([^\n]+)\n~~~/)?.[1]
+    assert.ok(prompt?.startsWith('Install ') && prompt.includes('https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md'),f)
+    assert.ok(quick.indexOf(prompt)<quick.indexOf('dsh plugin --profile'),f)
+    prompts.add(prompt)
+  }
+  assert.equal(prompts.size,1)
+  const guide=await readFile('docs/agent-install.md','utf8')
+  for(const phrase of ['/releases/latest','SHA256SUMS.txt','dsh plugin --profile','design_reference_search','linear.app','design_reference_read','design_reference_preference']) assert.ok(guide.includes(phrase),phrase)
+  const manifest=JSON.parse(await readFile('package.json','utf8'))
+  assert.ok(manifest.files.includes('docs/agent-install.md'))
+})

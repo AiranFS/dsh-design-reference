@@ -21,6 +21,7 @@
     "LICENSE",
     "THIRD-PARTY.txt",
     "docs/README.*.md",
+    "docs/agent-install.md",
     "docs/*.png",
     "CHANGELOG.md",
     "CONTRIBUTING.md"

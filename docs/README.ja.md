@@ -27,9 +27,19 @@
 
 ## プロジェクト概要
 
-「デザイン参考集」は DeepSeek Harness（DSH）用のプラグインです。12 言語に対応したギャラリーで、134 件のデザイン資料をオフラインで検索できます。Web ページやアプリ、スライドの配色や文字サイズ、余白を見比べて、必要な値を JSON 形式でコピーできます。
+「デザイン参考集」は [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）用のプラグインです。12 言語に対応したギャラリーで、134 件のデザイン資料をオフラインで検索できます。Web ページやアプリ、スライドの配色や文字サイズ、余白を見比べて、必要な値を JSON 形式でコピーできます。
 
 ## クイックスタート
+
+### エージェントにインストールを依頼する
+
+端末を操作できるエージェントに次の一文を送ってください。 [エージェント向け手順（英語）](agent-install.md)
+
+~~~text
+Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
+~~~
+
+### 手動でインストールする
 
 Node.js 24 と、ツール、スキル、Web サーバーが有効な DSH デスクトップ版または Web 版のプロファイルを用意します。
 

@@ -27,9 +27,19 @@
 
 ## Panoramica del progetto
 
-Questo plugin per **DeepSeek Harness (DSH)** ti permette di consultare offline 134 riferimenti di design. L’interfaccia è disponibile in 12 lingue. Confronta palette, caratteri e spaziature per il tuo sito, la tua app o la tua presentazione.
+Questo plugin per **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH)** ti permette di consultare offline 134 riferimenti di design. L’interfaccia è disponibile in 12 lingue. Confronta palette, caratteri e spaziature per il tuo sito, la tua app o la tua presentazione.
 
 ## Guida rapida
+
+### Installazione con un agente
+
+Invia questa frase a un agente con accesso al tuo computer. [Guida per gli agenti (in inglese)](agent-install.md)
+
+~~~text
+Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
+~~~
+
+### Installazione manuale
 
 Servono Node.js 24 e un profilo DSH Web o Desktop con strumenti, competenze e server web attivi.
 

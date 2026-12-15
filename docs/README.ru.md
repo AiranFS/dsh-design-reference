@@ -27,9 +27,19 @@
 
 ## О проекте
 
-Плагин DSH Design Reference добавляет в **DeepSeek Harness (DSH)** галерею из 134 дизайн-референсов, доступных без подключения к сети. Интерфейс переведён на 12 языков. Сравните цвета, типографику и отступы на одном и том же макете, а затем скопируйте параметры оформления и ссылку на источник в формате JSON.
+Плагин DSH Design Reference добавляет в **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH)** галерею из 134 дизайн-референсов, доступных без подключения к сети. Интерфейс переведён на 12 языков. Сравните цвета, типографику и отступы на одном и том же макете, а затем скопируйте параметры оформления и ссылку на источник в формате JSON.
 
 ## Быстрый старт
+
+### Установка с помощью агента
+
+Отправьте эту фразу агенту с доступом к вашему компьютеру. [Инструкция для агента (на английском)](agent-install.md)
+
+~~~text
+Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
+~~~
+
+### Установка вручную
 
 Понадобятся Node.js 24 и профиль DSH Web или Desktop с включёнными инструментами, навыками и веб-сервером.
 

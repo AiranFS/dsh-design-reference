@@ -27,9 +27,19 @@
 
 ## 프로젝트 소개
 
-디자인 레퍼런스는 DeepSeek Harness(DSH)에서 디자인 자료 134개를 오프라인으로 검색할 수 있는 플러그인입니다. 갤러리는 12개 언어를 지원합니다. 웹 페이지, 앱, 슬라이드에 어울리는 색상과 글자 크기, 여백을 비교하고 필요한 값을 JSON 형식으로 복사하세요.
+디자인 레퍼런스는 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)(DSH)에서 디자인 자료 134개를 오프라인으로 검색할 수 있는 플러그인입니다. 갤러리는 12개 언어를 지원합니다. 웹 페이지, 앱, 슬라이드에 어울리는 색상과 글자 크기, 여백을 비교하고 필요한 값을 JSON 형식으로 복사하세요.
 
 ## 빠른 시작
+
+### 에이전트로 설치하기
+
+이 기기를 사용할 수 있는 에이전트에게 다음 문장을 보내세요. [에이전트 설치 가이드(영어)](agent-install.md)
+
+~~~text
+Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
+~~~
+
+### 직접 설치하기
 
 Node.js 24를 준비하고 도구, 스킬, 웹 서버가 활성화된 DSH 데스크톱 또는 웹 프로필을 선택하세요.
 

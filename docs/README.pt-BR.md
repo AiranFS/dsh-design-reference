@@ -27,9 +27,19 @@
 
 ## Visão geral do projeto
 
-O DSH Design Reference reúne 134 referências de design para consulta offline no **DeepSeek Harness (DSH)**. A interface está disponível em 12 idiomas. Compare cores, tipografia e espaçamentos no mesmo layout e copie os valores e o link da fonte em JSON.
+O DSH Design Reference reúne 134 referências de design para consulta offline no **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH)**. A interface está disponível em 12 idiomas. Compare cores, tipografia e espaçamentos no mesmo layout e copie os valores e o link da fonte em JSON.
 
 ## Início rápido
+
+### Instalar com um agente
+
+Envie esta frase a um agente com acesso ao seu computador. [Guia de instalação para agentes (em inglês)](agent-install.md)
+
+~~~text
+Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
+~~~
+
+### Instalação manual
 
 Use o Node.js 24 e um perfil do DSH Web ou Desktop com ferramentas, habilidades e servidor web habilitados.
 

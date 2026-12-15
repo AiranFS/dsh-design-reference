@@ -27,9 +27,19 @@
 
 ## Présentation du projet
 
-Cette extension de **DeepSeek Harness (DSH)** permet de consulter 134 références de design hors ligne. L’interface est disponible en 12 langues. Comparez les palettes, les polices et les espacements pour votre site, votre application ou votre présentation.
+Cette extension de **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH)** permet de consulter 134 références de design hors ligne. L’interface est disponible en 12 langues. Comparez les palettes, les polices et les espacements pour votre site, votre application ou votre présentation.
 
 ## Démarrage rapide
+
+### Installation par un agent
+
+Envoyez cette phrase à un agent qui a accès à votre ordinateur. [Guide pour les agents (en anglais)](agent-install.md)
+
+~~~text
+Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
+~~~
+
+### Installation manuelle
 
 Utilisez Node.js 24 et un profil DSH Web ou Desktop avec les outils, les compétences et le serveur web activés.
 

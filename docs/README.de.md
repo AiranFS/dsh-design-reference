@@ -27,9 +27,19 @@
 
 ## Projektübersicht
 
-In **DeepSeek Harness (DSH)** können Sie mit dieser Erweiterung 134 Designreferenzen offline durchsuchen. Die Benutzeroberfläche ist in 12 Sprachen verfügbar. Vergleichen Sie Farben, Schriften und Abstände für Ihre Website, App oder Präsentation.
+In **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH)** können Sie mit dieser Erweiterung 134 Designreferenzen offline durchsuchen. Die Benutzeroberfläche ist in 12 Sprachen verfügbar. Vergleichen Sie Farben, Schriften und Abstände für Ihre Website, App oder Präsentation.
 
 ## Schnellstart
+
+### Installation per Agent
+
+Senden Sie diesen Satz an einen Agenten mit Zugriff auf Ihren Rechner. [Installationsanleitung für Agenten (Englisch)](agent-install.md)
+
+~~~text
+Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
+~~~
+
+### Manuelle Installation
 
 Sie benötigen Node.js 24 und ein DSH-Profil für Web oder Desktop mit aktivierten Werkzeugen, Skills und Webserver.
 

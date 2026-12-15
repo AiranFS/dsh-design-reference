@@ -27,13 +27,23 @@
 
 ## 项目简介
 
-**DSH 设计参考**是 DeepSeek Harness 的离线设计图库。选中一张卡片，图库的配色、字体、间距和圆角就会随之变化。用同一组按钮、输入框和列表比较不同风格，再把选好的参数带到网页、应用或演示稿里。
+**DSH 设计参考**是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的离线设计图库。选中一张卡片，图库的配色、字体、间距和圆角就会随之变化。用同一组按钮、输入框和列表比较不同风格，再把选好的参数带到网页、应用或演示稿里。
 
 - **找灵感**　按品牌、风格、色值或组件检索 134 项参考，支持 12 种语言。
 - **看细节**　展开图表、表单和列表，查看交互状态，或按章节读原始设计文档。
 - **带走参数**　复制带来源的 JSON，保留原始设计值。只有明确保存时，选择才会记为项目偏好。
 
 ## 快速开始
+
+### 一句话让 Agent 帮你安装
+
+把下面这句话发给能操作本机的 Agent。 [Agent 安装指南（英文）](agent-install.md)
+
+~~~text
+Install and verify the latest stable release of AiranFS/dsh-design-reference in my active DSH profile using https://raw.githubusercontent.com/AiranFS/dsh-design-reference/main/docs/agent-install.md without restarting DSH.
+~~~
+
+### 手动安装
 
 准备 Node.js 24 或更高版本，以及已启用工具、技能和 Web 服务的 DSH 配置。
 
@@ -54,14 +64,14 @@ dsh plugin --profile desktop add ./dsh-design-reference.tgz
 
 [![在图库搜索深色科技感仪表盘，查看 Linear 的配色和组件参数](gallery.png)](gallery.png)
 
-<p align="center"><a href="linear.png">Linear · 深色</a>　·　<a href="airbnb.png">Airbnb · 浅色</a>　·　<a href="glass.png">壁纸与磨砂背景</a></p>
+<p align="center"><a href="linear.png">Linear · 深色</a>　·　<a href="airbnb.png">Airbnb · 浅色</a>　·　<a href="glass.png">磨砂背景</a></p>
 
 | 想看什么 | 在图库里这样做 |
 | --- | --- |
 | 比较整体风格 | 外观选「跟随参考」，用左右箭头切换，聊天区与侧栏保留原有主题。 |
 | 固定浏览环境 | 选择「跟随宿主」、浅色或深色。详情区仍展示所选风格。 |
 | 查看操作状态 | 点「展开交互示例」，切换图表、编辑示例表单或筛选列表。 |
-| 搭配壁纸 | 背景可选自动、磨砂或实色。自动模式识别 Wallpaper Engine 的壁纸标记，并遵循系统的减少透明度偏好。 |
+| 调整背景 | 可选自动、磨砂或实色。自动模式根据宿主背景和系统的透明度偏好调整显示。 |
 
 <details>
 <summary><strong>如何让智能体参考这些设计？</strong></summary>
