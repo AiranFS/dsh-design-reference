@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { resolveLocale, translateMessage, translateTag } from '../i18n.js'
+import { languageNames, resolveLocale, translateMessage, translateTag } from '../i18n.js'
 import { text, type Language, type Key } from './messages'
 
 type Mode = Language | 'auto'
@@ -10,7 +10,7 @@ type HostLocale = {
   locale?: string
 }
 const storageKey = 'dsh-design-reference.language'
-export const languages = { en:'English', 'zh-CN':'简体中文', 'zh-TW':'繁體中文', ja:'日本語' }
+export const languages = languageNames as Record<Language,string>
 
 export function createLanguageStore(host?: HostLocale | string, browser = typeof window === 'undefined' ? undefined : window) {
   function read(): Mode {

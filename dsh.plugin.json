@@ -1,7 +1,7 @@
 {
   "name": "dsh-design-reference",
   "description": "Search 134 design references in DeepSeek Harness. Browse colors and typography offline, read selected DESIGN.md sections, and save optional project preferences.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "entry": {
     "name": "dsh-design-reference",
     "inject": [

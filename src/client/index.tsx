@@ -1,50 +1,32 @@
 import * as React from 'react'
 import type { Context } from '@deepseek-ai/cordis'
-import { createLanguageStore, labels, useLanguage, type LanguageStore } from './language'
-import { createStore } from './store'
+import { createLanguageStore, labels } from './language'
 import { DesignReferenceGallery } from './components'
 
 export { createGalleryApi } from './api'
 export { DesignReferenceGallery }
 export type { GalleryProps } from './components'
-export const inject = ['slots']
+export const inject = ['slots', 'layout', 'locale']
+const panelId = 'design-reference'
 
-type Controls = { store: ReturnType<typeof createStore>; languageStore?: LanguageStore; getWorkspace?: () => string }
-
-function useVisibility(store: Controls['store']) {
-  return React.useSyncExternalStore(store.subscribe, store.snapshot, store.snapshot)
-}
-
-export function SidebarAction({ store, languageStore, wide = true }: Controls & { wide?: boolean }) {
-  const visible = useVisibility(store)
-  const language = React.useMemo(() => languageStore ?? createLanguageStore(), [languageStore])
-  const lang = useLanguage(language)
-  const title = labels(lang).t('title')
-  return <button type="button" lang={lang} title={title} aria-label={title} aria-haspopup="dialog" aria-expanded={visible}
-    style={{ display:'flex', alignItems:'center', gap:9, padding:'7px 10px', justifyContent:wide ? 'flex-start' : 'center', width:'100%', color:'inherit', background:'transparent',
-      border:0, cursor:'pointer', font:'inherit', whiteSpace:'nowrap', overflow:'hidden' }} onClick={store.open}>
-    <span aria-hidden="true" style={{ fontSize:18, lineHeight:1 }}>▦</span>{wide && <span>{title}</span>}
-  </button>
-}
-
-function Overlay({ store, languageStore, getWorkspace }: Controls) {
-  const visible = useVisibility(store)
-  return visible ? <DesignReferenceGallery languageStore={languageStore} onClose={store.close} workspace={getWorkspace?.()} /> : null
+// DSH renders the actual button, tooltip, hover and keyboard focus around the glyph.
+export function GalleryIcon({size=18, active=false}) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth={1.7} strokeLinejoin="round" aria-hidden="true">
+    <rect x="2.5" y="3" width="19" height="18" rx="3" fill={active ? 'currentColor' : 'none'} fillOpacity={.15}/>
+    <path d="M3 10h18M10 10v11"/><rect x="13.5" y="13.5" width="4.5" height="4" rx="1" fill="currentColor" stroke="none"/>
+  </svg>
 }
 
 export function apply(ctx: Context) {
-  const slots = ctx.get('slots')
-  if (!slots) return
-  const store = createStore()
-  const languageStore = createLanguageStore(ctx.get('locale') ?? ctx.get('i18n') ?? ctx.get('language'))
-  // An optional host path only pre-fills the editable field. Saving is always explicit.
-  const getWorkspace = () => {
-    const value = ctx.get('workingDirectory')
-    return typeof value === 'string' ? value.trim() : ''
-  }
-  const name = 'sidebar.footer.action'
-  slots.inject(name, () => slots.register({ name, id: 'design-reference', order: 15,
-    label: () => labels(languageStore.language()).t('title'), inject: () => ({ store, languageStore }) }, SidebarAction))
-  slots.inject('shell.overlay', () => slots.register({ name: 'shell.overlay', id: 'design-reference', order: 15,
-    inject: () => ({ store, languageStore, getWorkspace }) }, Overlay))
+  const slots = ctx.get('slots'), layout = ctx.get('layout')
+  const languageStore = createLanguageStore(ctx.get('locale'))
+  slots.inject('main', () => slots.register({ name:'main', key:panelId, inject: () => {
+    const path = ctx.get('workingDirectory')
+    return {languageStore, workspace:typeof path==='string' ? path.trim() : '', onClose:()=>layout.selectPanel(null)}
+  }}, DesignReferenceGallery))
+  slots.inject('sidebar.panellist', () => slots.register({
+    name:'sidebar.panellist', id:panelId, order:1000,
+    label:()=>labels(languageStore.language()).t('title'),
+  }, GalleryIcon))
 }

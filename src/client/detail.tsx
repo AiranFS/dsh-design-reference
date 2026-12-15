@@ -1,3 +1,4 @@
+import { Sample } from './sample'
 import * as React from 'react'
 import { errorText, useLabels } from './language'
 import type { Entry, GalleryApi, ReadPage } from './api'
@@ -36,24 +37,6 @@ export function Palette({ entry, compact = false }: { entry: Entry; compact?: bo
   </span>
 }
 
-function Sample({entry}: {entry: Entry}) {
-  const { t } = useLabels()
-  const colors = entry.summary?.colors?.filter(c=>/^#[0-9a-f]{6}$/i.test(c)) || []
-  if (!colors.length) return null
-  const luminance = (hex: string) => [1,3,5].reduce((y,i,k)=> {
-    const v = parseInt(hex.slice(i,i+2),16)/255
-    return y+[.2126,.7152,.0722][k]*(v<=.04045 ? v/12.92 : ((v+.055)/1.055)**2.4)
-  },0)
-  const contrastText = (hex: string) => luminance(hex) > .179 ? '#000000' : '#ffffff'
-  const ordered = [...colors].sort((a,b)=>luminance(a)-luminance(b))
-  const bg = entry.tags?.includes('暗色') ? ordered[0] : ordered.at(-1)!
-  const accent = colors.find(c=>Math.abs(luminance(bg)-luminance(c))>.09) || colors[0]
-  const rounding = entry.summary?.radius?.find(v=>/^\d{1,2}px$/.test(v) && parseInt(v)>=4)
-  return <div className="dr-sample" style={{backgroundColor:bg,color:contrastText(bg),borderRadius:rounding}}>
-    <div><small>{t('sample')}　/　Aa 01</small><strong>{t('weekly')}</strong></div>
-    <span style={{backgroundColor:accent,color:contrastText(accent),borderRadius:rounding}}>{t('read')} ↗</span>
-  </div>
-}
 function Values({values=[]}: {values?:string[]}) {
   const { t } = useLabels()
   if (!values.length) return <>—</>

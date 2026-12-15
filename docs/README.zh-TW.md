@@ -1,20 +1,22 @@
 # DSH 設計參考
 
-[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+[English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [Bahasa Indonesia](README.id.md)
 
 在 DeepSeek Harness 裡為獨立網頁、應用程式和簡報挑選配色、字級與間距。離線搜尋 134 筆設計資料，預覽色票與排版，複製 JSON 參數，必要時再按章節讀取原文。
 
 ![圖庫與設計參數](gallery.png)
 
+切換概覽、表單與動態，試用指標圖、輸入狀態與清單篩選。範例依參考配色、間距、圓角和字級呈現。儲存只影響當前預覽。對比度以主要按鈕的文字和底色計算。關閉或按 Esc 返回對話。
+
 ## 安裝與移除
 
-需要 Node.js 24 及具備工具、技能與 Web 服務的 DSH 桌面或網頁設定檔。目標版本為 0.2.2-rc.5。從 [v0.2.0 發行頁](https://github.com/AiranFS/dsh-design-reference/releases/tag/v0.2.0) 下載 .tgz，於下載目錄執行下列命令。其他設定檔請將 desktop 換成實際名稱。
+需要 Node.js 24 及具備工具、技能與 Web 服務的 DSH 桌面或網頁設定檔。目標版本為 0.2.2-rc.5。從 [v0.3.0 發行頁](https://github.com/AiranFS/dsh-design-reference/releases/tag/v0.3.0) 下載 .tgz，於下載目錄執行下列命令。其他設定檔請將 desktop 換成實際名稱。
 
 ~~~sh
-dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
+dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 ~~~
 
-從側欄底部開啟「設計參考」。若尚未出現，請重新整理頁面，視需要在外掛頁啟用。移除命令為 **dsh plugin --profile desktop remove dsh-design-reference**，本機快取和偏好會保留。
+從側欄工作區上方開啟「設計參考」。若尚未出現，請重新整理頁面，視需要在外掛頁啟用。移除命令為 **dsh plugin --profile desktop remove dsh-design-reference**，本機快取和偏好會保留。
 
 ## 使用方式
 
@@ -27,7 +29,9 @@ design-reference 技能由代理視需求選用。design_reference_search 預設
 
 ## 語言、資料與來源
 
-圖庫依序採用 DSH、頁面及瀏覽器語言，預設回退英文。可手動改用繁體中文、簡體中文、英文或日文，選自動即可恢復跟隨。工具說明和技能依載入時的程序語言設定，支援以 language 指定 zh-TW、zh-CN、en 或 ja。
+圖庫依序採用 DSH、頁面與瀏覽器的語言，最後回退英文。可手選上方 12 種語言，選自動即可恢復跟隨。工具說明和技能以載入時的程序語言為準。設定項 language 可用以下代碼。
+
+`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `id`
 
 搜尋在本機執行。資料存放在 DSH_HOME/dsh-design-reference，偏好以專案路徑雜湊區分。請在可信任的本機設定檔使用。取得原文和更新時透過 DSH Web 服務或 Node 連線到 GitHub。沒有背景更新或統計回報。
 

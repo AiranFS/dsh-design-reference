@@ -32,7 +32,7 @@ async function render(props = {}) {
 
 test('gallery renders dark, accessible and offline with indexed metadata', async () => {
   const html = await render({ workspace: 'E:/project', initialStatus: { total: 1, commit: 'abcdef12345' } })
-  for (const value of ['role="dialog"', 'aria-modal="true"', 'data-theme="dark"', '设计参考', 'Linear', '极简', '名称匹配',
+  for (const value of ['role="region"', 'dr-example', 'dr-chart', 'dr-switcher', 'dr-type-scale', 'data-theme="dark"', '设计参考', 'Linear', '极简', '名称匹配',
     '#123456', 'Inter 16px', '8px', '6px', 'Card', 'https://example.org/linear', 'Fonts', '仅读取缓存', '读取原文', '内存', '配色示意',
     'E:/project', '设为项目参考', '清除偏好', '检查更新', '应用更新', '回退', '<style>', '@media']) {
     assert.ok(html.includes(value), value)
@@ -46,27 +46,22 @@ test('light gallery escapes upstream values and excludes unsafe CSS and source l
   assert.doesNotMatch(html, /<script>|javascript:|url\(https:\/\/invalid/)
   assert.match(await render({initialItems: []}), /没有匹配/)
 })
-test('two slots share one store and resolve the available workspace on demand', async () => {
+test('one native launcher above the workspace opens the matching main panel', async () => {
   const { apply, inject } = await load()
-  assert.deepEqual(inject, ['slots'])
-  const entries = new Map()
-  const slots = { inject: (name, register) => register(), register: (opts, component) => entries.set(opts.name, { opts, component }) }
-  apply({get: key => ({slots, locale: 'zh-CN', workingDirectory: 'E:/test'})[key]})
-  assert.deepEqual([...entries.keys()], ['sidebar.footer.action', 'shell.overlay'])
-  const sidebar = entries.get('sidebar.footer.action'), overlay = entries.get('shell.overlay')
-  const props = overlay.opts.inject()
-  assert.equal(props.store, sidebar.opts.inject().store)
-  assert.equal(props.getWorkspace(), 'E:/test')
-  const output = () => renderToStaticMarkup(React.createElement(overlay.component, props))
-  assert.equal(output(), '')
-  props.store.open()
-  assert.match(output(), /role="dialog"/)
-  props.store.close()
-  assert.equal(output(), '')
-  const button = wide => renderToStaticMarkup(React.createElement(sidebar.component, { ...sidebar.opts.inject(), wide }))
-  assert.match(button(true), />设计参考<\/span>/)
-  assert.match(button(false), /aria-label="设计参考"/)
-  assert.doesNotMatch(button(false), />设计参考</)
+  assert.ok(inject.includes('slots') && inject.includes('layout'))
+  const entries = new Map(), calls=[]
+  const slots = { inject: (_, register) => register(), register: (opts, component) => entries.set(opts.name, { opts, component }) }
+  apply({get: key => ({slots,layout:{selectPanel:id=>calls.push(id)},locale:'zh-CN',workingDirectory:'E:/test'})[key]})
+  assert.deepEqual([...entries.keys()].sort(), ['main','sidebar.panellist'])
+  const sidebar = entries.get('sidebar.panellist'), main = entries.get('main')
+  assert.equal(sidebar.opts.id,main.opts.key)
+  assert.equal(sidebar.opts.label(),'设计参考')
+  assert.match(renderToStaticMarkup(React.createElement(sidebar.component,{size:16,active:true})),/<svg/)
+  const props=main.opts.inject()
+  assert.equal(props.workspace,'E:/test')
+  const content=renderToStaticMarkup(React.createElement(main.component,props))
+  assert.match(content,/role="region"/);assert.doesNotMatch(content,/<dialog/)
+  props.onClose();assert.deepEqual(calls,[null])
 })
 
 test('entry-level licensing remains visible independently of repository terms', async () => {
@@ -128,22 +123,11 @@ test('each locale covers gallery controls, accessibility, sample and empty state
   }
 })
 
-test('sidebar still renders independently with only a visibility store', async () => {
-  const { SidebarAction } = await load()
-  const store = { subscribe: () => () => {}, snapshot: () => false, open() {} }
-  const html = renderToStaticMarkup(React.createElement(SidebarAction, {store}))
-  assert.match(html, /aria-label="Design References"/)
-})
-
-test('host language is shared by sidebar, slot label and overlay', async () => {
-  const { apply } = await load()
-  const entries = new Map()
-  const slots = { inject: (_, register) => register(), register: (opts, component) => entries.set(opts.name, { opts, component }) }
-  apply({ get: key => ({slots, i18n: { language: 'ja-JP' }})[key] })
-  const sidebar = entries.get('sidebar.footer.action'), overlay = entries.get('shell.overlay')
-  assert.equal(sidebar.opts.label(), 'デザイン参考集')
-  const display = slot => renderToStaticMarkup(React.createElement(slot.component, slot.opts.inject()))
-  assert.match(display(sidebar), /aria-label="デザイン参考集"/)
-  overlay.opts.inject().store.open()
-  assert.match(display(overlay), /lang="ja"/)
+test('the host label and gallery both follow the DSH locale',async()=>{
+  const {apply}=await load(), entries=new Map()
+  const slots={inject:(_,fn)=>fn(),register:(opts,component)=>entries.set(opts.name,{opts,component})}
+  apply({get:key=>({slots,layout:{},locale:{getSnapshot:()=>({active:'ja-JP'})}})[key]})
+  assert.equal(entries.get('sidebar.panellist').opts.label(),'デザイン参考集')
+  const panel=entries.get('main')
+  assert.match(renderToStaticMarkup(React.createElement(panel.component,panel.opts.inject())),/lang="ja"/)
 })

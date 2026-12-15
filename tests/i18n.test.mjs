@@ -9,7 +9,7 @@ const load=()=>import('../src/i18n.js');
 test('locale hints respect script, region and ordered browser preferences',async()=>{
   const {resolveLocale}=await load();
   for(const [expected,...hints] of [
-    ['en'],['en','auto','fr'],['en','EN-gb','ja'],['ja','auto',['fr','ja-JP','en-US']],
+    ['en'],['fr','auto','fr'],['en','EN-gb','ja'],['ja','auto',['sv','ja-JP','en-US']],
     ['zh-CN','zh-Hans-HK'],['zh-TW','zh-Hant-CN'],['zh-TW','zh_hk'],['zh-TW','zh-MO'],
     ['zh-CN','zh-SG'],['zh-CN','zh'],['zh-TW',null,' AUTO ',['zh-TW']],['ja','ja_JP.UTF-8']
   ]) assert.equal(resolveLocale(...hints),expected,JSON.stringify(hints));

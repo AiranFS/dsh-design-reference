@@ -24,7 +24,7 @@ export function DesignReferenceGallery({ api = service, workspace = '', onClose,
   const lang = useLanguage(language)
   const mode = React.useSyncExternalStore(language.subscribe, language.mode, language.mode)
   const { t, tagLabel, errorLabel } = labels(lang)
-  const dialog = React.useRef<HTMLDialogElement>(null)
+  const panel = React.useRef<HTMLElement>(null)
   const detail = React.useRef<HTMLElement>(null)
   const list = React.useRef<HTMLDivElement>(null)
   const titleId = React.useId()
@@ -44,11 +44,6 @@ export function DesignReferenceGallery({ api = service, workspace = '', onClose,
   const filtered = tag ? items.filter(item => item.tags?.includes(tag)) : items
   const selected = filtered.find(item => item.slug === slug) || filtered[0]
 
-  React.useEffect(() => {
-    const element = dialog.current!
-    element.showModal()
-    return () => element.close()
-  }, [])
   React.useEffect(() => {
     let active = true
     const timer = setTimeout(async () => {
@@ -74,27 +69,31 @@ export function DesignReferenceGallery({ api = service, workspace = '', onClose,
     }, scope ? 300 : query ? 180 : 0)
     return () => { active = false; clearTimeout(timer) }
   }, [query, scope, api, revision])
-  function close() {
-    dialog.current?.close()
-    onClose?.()
-  }
+  const close = () => onClose?.()
+  React.useEffect(() => {
+    // A busy control can temporarily release focus to the document body.
+    const escape = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.key !== 'Escape' || event.isComposing || event.keyCode === 229) return
+      const root=panel.current
+      if (!root || !root.getClientRects().length || document.querySelector('dialog[open], [aria-modal="true"]')) return
+      if (event.target !== document.body && !root.contains(event.target as Node)) return
+      event.preventDefault()
+      onClose?.()
+    }
+    document.addEventListener('keydown',escape)
+    return () => document.removeEventListener('keydown',escape)
+  }, [onClose])
   function choose(item: Entry) {
     setSlug(item.slug)
     if (detail.current) {
       detail.current.scrollTop = 0
-      detail.current.scrollIntoView({block:'nearest'})
+      if (detail.current.closest('.dr-gallery')!.clientWidth <= 800) detail.current.scrollIntoView({block:'start'})
       detail.current.focus({preventScroll:true})
     }
   }
   return <LanguageContext.Provider value={lang}>
     <style>{styles}</style>
-    <dialog lang={lang} ref={dialog} className="dr-gallery" data-theme={theme} role="dialog" aria-modal="true" aria-labelledby={titleId}
-      onCancel={event => { event.preventDefault(); close() }}
-      onKeyDown={event => {
-        if (event.key === 'Escape' && !event.nativeEvent.isComposing) {
-          event.preventDefault(); event.stopPropagation(); close()
-        }
-      }}>
+    <section ref={panel} lang={lang} className="dr-gallery" data-theme={theme} role="region" aria-labelledby={titleId}>
       <div className="dr-top dr-row">
         <h1 id={titleId}>{t('title')}</h1>
         <div className="dr-controls">
@@ -136,6 +135,6 @@ export function DesignReferenceGallery({ api = service, workspace = '', onClose,
           {selected ? <Detail key={JSON.stringify([status.indexId, selected.slug])} api={api} entry={selected} /> : <p className="dr-muted">{t('select')}</p>}
         </section>
       </div>
-    </dialog>
+    </section>
   </LanguageContext.Provider>
 }

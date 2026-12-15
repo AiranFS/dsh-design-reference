@@ -12,7 +12,7 @@ The browser test needs Chrome. The preview binds to a loopback port and uses a s
 
 ## Changes
 
-- For a locale, cover the sidebar, dialog, labels, accessibility names, status messages, search synonyms, tool descriptions, skill and documentation. Keep canonical slugs, token values and source text unchanged.
+- For a locale, start with src/locales/en.json and cover the sidebar, main panel, labels, accessibility names, status messages, search synonyms, tool descriptions, skill and documentation. Keep canonical slugs, token values and source text unchanged.
 - For a parser fix, add a minimal synthetic fixture and check that unrelated entries keep their metadata. Never include local settings, full upstream documents or personal paths in a report. Include the public slug, language, plugin and DSH versions, steps and expected behavior.
 - To regenerate the bundled index, use an exact checkout of the revision recorded in data/source-tree.json with original line endings. Run the following command with its path. Verify the source notices and update counts, tests and documentation whenever the snapshot changes.
 

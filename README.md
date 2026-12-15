@@ -1,20 +1,22 @@
 # DSH Design Reference
 
-[English](README.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [日本語](docs/README.ja.md)
+[English](README.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Русский](docs/README.ru.md) · [Italiano](docs/README.it.md) · [Bahasa Indonesia](docs/README.id.md)
 
 Find a palette, type scale or spacing system while building a page, app or slide deck in **DeepSeek Harness**. Browse 134 references offline, compare details in the gallery and copy design values as JSON. Open the original DESIGN.md only when you need context.
 
 ![Design Reference gallery showing search, a palette and a sample layout](docs/gallery.png)
 
+Switch between Overview, Form and Activity to compare metrics, input states and list filters. The examples use sample data, never save to a project and adapt to the selected palette, spacing, radius and available type sizes. The contrast ratio compares the sample primary button text and fill. Close the panel or press Escape to return to the conversation.
+
 ## Install
 
-Use Node.js 24 and a DSH Web or Desktop profile with tools, skills and the Web server. The host integration targets DSH 0.2.2-rc.5. Download the **.tgz** asset from [v0.2.0](https://github.com/AiranFS/dsh-design-reference/releases/tag/v0.2.0) and run this command in the download folder. Replace desktop with your profile name if needed.
+Use Node.js 24 and a DSH Web or Desktop profile with tools, skills and the Web server. The host integration targets DSH 0.2.2-rc.5. Download the **.tgz** asset from [v0.3.0](https://github.com/AiranFS/dsh-design-reference/releases/tag/v0.3.0) and run this command in the download folder. Replace desktop with your profile name if needed.
 
 ~~~sh
-dsh plugin --profile desktop add ./dsh-design-reference-0.2.0.tgz
+dsh plugin --profile desktop add ./dsh-design-reference-0.3.0.tgz
 ~~~
 
-Open **Design References** at the bottom of the sidebar. Refresh the interface if the entry has yet to appear. If your profile requires manual activation, enable the bundle in Plugins. To remove it, run **dsh plugin --profile desktop remove dsh-design-reference**. Cached data and saved preferences remain in the plugin data directory.
+Open **Design References** in the navigation above Workspaces. Refresh the interface if the entry has yet to appear. If your profile requires manual activation, enable the bundle in Plugins. To remove it, run **dsh plugin --profile desktop remove dsh-design-reference**. Cached data and saved preferences remain in the plugin data directory.
 
 ## Try it
 
@@ -33,7 +35,9 @@ The **design-reference** skill is optional. A useful prompt is “Build a compac
 
 ## Languages and storage
 
-The gallery follows DSH, then the document and browser languages, with English as fallback. Override it locally with English, Simplified Chinese, Traditional Chinese or Japanese. Select Auto to follow the interface again. The host tool descriptions and skill follow the process locale when loaded. A bundle config language of en, zh-CN, zh-TW or ja overrides that choice.
+The gallery follows DSH, the document and the browser in order, then falls back to English. Pick any of the 12 languages above or Auto. Tool descriptions and the skill use the process locale on load. The optional bundle setting language accepts these codes.
+
+`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, `it`, `id`
 
 Search runs locally. The plugin stores data under **DSH_HOME/dsh-design-reference**. It uses a hash of the project path as the preference filename. Use a trusted local DSH profile. Reads and manual index checks use the configured DSH Web provider when available, otherwise Node fetch, to contact GitHub. No background updater or analytics. Check changes, review the commit and apply it explicitly. Previous indexes are retained for rollback. Index updates and plugin updates are separate.
 

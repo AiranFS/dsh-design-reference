@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Open Design References in the main panel from the native sidebar row above Workspaces. The row uses DSH's hover, keyboard-focus and active states. Cards, buttons and color swatches highlight on hover.
+- Explore sample metrics, edit a local form and filter activity. Preview a type scale and primary button contrast using the current reference.
+- Add Korean, German, French, Spanish, Brazilian Portuguese, Russian, Italian and Indonesian across the gallery, search, agent instructions and guides.
+
 ## 0.2.0
 
 First public source release. The gallery follows the interface language and offers English, Simplified Chinese, Traditional Chinese and Japanese. Search understands corresponding design terms. Copy a selection as JSON for use in a separate project. The package includes translated skill instructions and a local index of 134 references.
