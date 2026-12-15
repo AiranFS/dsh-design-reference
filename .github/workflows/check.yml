@@ -6,10 +6,10 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm install --global pnpm@11.28.5
@@ -23,7 +23,7 @@ jobs:
           tar -xzf release/*.tgz -C unpacked
           node scripts/verify-package.mjs unpacked/package
           sha256sum release/*.tgz
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: dsh-design-reference
           path: release/*.tgz
