@@ -24,4 +24,11 @@ test('truncated host response is rejected, and missing Web service uses the supp
   await assert.rejects(read('https://api.github.com/'),/截断/)
   const native=hostFetch(()=>undefined,async()=>new Response('hello'))
   assert.equal(await (await native('https://api.github.com/')).text(),'hello')
+  const malformed=hostFetch(()=>({fetch:async()=>({statusCode:200,truncated:false,body:null})}))
+  await assert.rejects(malformed('https://api.github.com/'),/响应格式/)
+  let called=false
+  const aborted=hostFetch(()=>({fetch:async()=>{called=true;return {statusCode:200,truncated:false,body:{kind:'text',content:'ok'}}}}))
+  const c=new AbortController();c.abort(new DOMException('stop','AbortError'))
+  await assert.rejects(aborted('https://api.github.com/',{signal:c.signal}),{name:'AbortError'})
+  assert.equal(called,false)
 })

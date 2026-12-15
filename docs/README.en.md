@@ -64,11 +64,17 @@ If your profile requires manual activation, enable the plugin in **Plugins** and
 
 ![Design gallery with search results, a color palette and a sample layout](gallery.png)
 
-Compare [Linear](linear.png) and [Airbnb](airbnb.png), or see the [frosted glass effect](glass.png).
+Compare [Linear](linear.png) and [Airbnb](airbnb.png), or see the [frosted glass effect](glass.png). Select a card or use the up/down arrow keys. The [message-bar reader](composer.png) filters light and dark references with a wheel, slider or drag.
 
 - Search for **Linear** or `#5e6ad2` and select a card. The whole gallery takes on that style. Expand the charts, form and list to compare the same content across references.
 - The gallery follows DSH or uses a light or dark theme. Its background is translucent by default. Auto respects the system transparency setting. Frosted and solid backgrounds are also available. Use the sidebar to leave the gallery.
 - Copy the design values as JSON. For details, open a section of the original `DESIGN.md` from the cache or load the document from GitHub on demand. Saving a project reference is optional and only changes the order of search results.
+
+## Settings and quick reading
+
+Choose Sidebar, Message bar or Both in Settings → Design References. The message bar reader leaves the current draft intact. Changing references keeps the selected example tab, form values and activity filter while the gallery is open.
+
+Use `/design Linear` to read the first page, `/design linear.app --sections` for an outline and `/design linear.app #colors` for one section. Append `--offline` for cache-only access. Otherwise a cache miss fetches the pinned source. Follow the returned command for the next 3,000 characters.
 
 ## Local verification
 

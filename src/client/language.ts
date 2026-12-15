@@ -80,7 +80,12 @@ export function labels(lang: Language) {
     const translated = message(value)
     return translated === value && lang !== 'zh-CN' ? t('serviceError') + ' · ' + value : translated
   }
-  return { lang, t, message, tagLabel, errorLabel }
+  const toneLabel = (key: string) => {
+    if (key === 'all') return t('showAll')
+    if (key === 'light' && lang === 'zh-CN') return '亮色'
+    return tagLabel(key === 'light' ? '浅色' : '暗色')
+  }
+  return { lang, t, message, tagLabel, errorLabel, toneLabel }
 }
 export function useLabels() { return labels(React.useContext(LanguageContext)) }
 export function errorText(err: unknown) { return err instanceof Error ? err.message : String(err) }

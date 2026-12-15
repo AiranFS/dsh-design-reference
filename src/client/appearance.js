@@ -27,7 +27,7 @@ function numberFrom(values,min,max,fallback){
   const px=values.filter(v=>/^\d+(?:\.\d+)?px$/.test(v)).map(parseFloat).filter(x=>x>=min&&x<=max)
   return px[0]??fallback
 }
-function referenceScheme(tags = [], fallback = 'dark') {
+export function referenceScheme(tags = [], fallback = 'dark') {
   if (tags.includes('浅色')) return 'light'
   if (tags.includes('暗色')) return 'dark'
   return fallback

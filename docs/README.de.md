@@ -72,6 +72,12 @@ Die Galerie kann dem DSH-Design folgen oder den hellen oder dunklen Modus verwen
 
 Kopieren Sie die Werte mit dem Quelllink als JSON oder lesen Sie gezielt einen Abschnitt aus der ursprünglichen `DESIGN.md`. Prüfen Sie zuerst den lokalen Cache und laden Sie den Text nur bei Bedarf von GitHub. Eine gespeicherte Projektreferenz ändert lediglich die Reihenfolge der Suchergebnisse.
 
+## Einstellungen und Schnellzugriff
+
+Wählen Sie unter **Einstellungen → Designreferenzen** zwischen **Seitenleiste**, **Nachrichtenleiste** oder **Beides**. Der Leser in der Nachrichtenleiste lässt den aktuellen Entwurf unverändert. Zwischen den Referenzen wechseln Sie per Mausrad, Ziehen, Schieberegler oder Pfeiltasten; die Hell-/Dunkel-Filter grenzen die Auswahl ein. Die [Nachrichtenleisten-Ansicht](composer.png) zeigt diesen Ablauf.
+
+Mit `/design Linear` lesen Sie die erste Seite, mit `/design linear.app --sections` das Inhaltsverzeichnis und mit `/design linear.app #colors` einen einzelnen Abschnitt. `--offline` beschränkt den Zugriff auf den Cache. Bei einem Cache-Miss wird ansonsten die festgelegte Quelle abgerufen. Folgen Sie dem zurückgegebenen Befehl für die nächsten 3.000 Zeichen.
+
 ## Lokale Prüfung
 
 Verwenden Sie Node.js 24 und die unter `packageManager` in [package.json](../package.json) angegebene pnpm-Version. Für die Browsertests benötigen Sie Chrome. Führen Sie diese Befehle im Stammverzeichnis des Repositorys aus.

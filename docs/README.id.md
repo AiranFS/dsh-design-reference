@@ -71,6 +71,12 @@ Jika perlu, aktifkan plugin secara manual di halaman pengelolaan plugin, lalu mu
 
 Agar referensi pilihan Anda muncul lebih awal pada pencarian berikutnya, masukkan jalur absolut folder proyek dan simpan preferensi. Preferensi hanya memengaruhi urutan hasil pencarian dan dapat dihapus kapan saja.
 
+## Pengaturan dan pembacaan cepat
+
+Di **Pengaturan → Referensi Desain**, pilih **Bilah sisi**, **Bilah pesan**, atau **Keduanya**. Pembaca bilah pesan mempertahankan draf saat ini. Ganti referensi dengan roda mouse, menyeret, slider, atau tombol panah atas/bawah, lalu saring referensi terang atau gelap. [Tampilan bilah pesan](composer.png) memperlihatkan alur ini.
+
+Gunakan `/design Linear` untuk halaman pertama, `/design linear.app --sections` untuk daftar bagian, dan `/design linear.app #colors` untuk bagian warna. `--offline` membatasi pembacaan ke cache. Jika tidak ada di cache, dokumen diambil dari sumber yang disematkan. Ikuti perintah yang dikembalikan untuk membaca 3.000 karakter berikutnya.
+
 ## Verifikasi lokal
 
 Siapkan Node.js 24, Chrome, dan pnpm sesuai versi yang ditentukan oleh `packageManager` di [package.json](../package.json). Jalankan perintah berikut secara berurutan dari direktori utama repositori.

@@ -1,13 +1,17 @@
 import * as React from 'react'
 import { createGalleryApi, type Entry, type GalleryApi, type Status } from './api'
+import { Controls, createDisplay, type Display } from './settings'
+import { useSampleState } from './sample'
 import { Actions } from './actions'
 import { Detail, Palette } from './detail'
-import { createLanguageStore, errorText, labels, LanguageContext, languages, useLanguage, type LanguageStore } from './language'
+import { createLanguageStore, errorText, labels, LanguageContext, useLanguage, type LanguageStore } from './language'
 import { appearance, groupReferences } from './appearance.js'
 import styles from './styles.css'
 
 const service = createGalleryApi()
+const useLayout = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect
 export interface GalleryProps {
+  display?: Display
   api?: GalleryApi
   locale?: string
   languageStore?: LanguageStore
@@ -15,21 +19,22 @@ export interface GalleryProps {
   initialStatus?: Status
   initialItems?: Entry[]
   initialQuery?: string
+  onOpened?: () => void
   initialTheme?: 'dark' | 'light'
 }
 
-export function DesignReferenceGallery({ api = service, workspace = '', initialStatus,
-  initialItems, initialQuery = '', initialTheme, locale, languageStore }: GalleryProps) {
+export function DesignReferenceGallery({ api = service, display: supplied, workspace = '', initialStatus,
+  initialItems, initialQuery = '', initialTheme, locale, languageStore, onOpened }: GalleryProps) {
+  React.useEffect(()=>{ onOpened?.() },[onOpened])
   const language = React.useMemo(() => languageStore ?? createLanguageStore(locale), [languageStore, locale])
   const lang = useLanguage(language)
-  const mode = React.useSyncExternalStore(language.subscribe, language.mode, language.mode)
-  const { t, tagLabel, errorLabel } = labels(lang)
+  const display = React.useMemo(()=>supplied ?? createDisplay(initialTheme),[supplied,initialTheme])
+  const {view,surface}=React.useSyncExternalStore(display.subscribe,display.get,display.get)
+  const { t, tagLabel, errorLabel, toneLabel } = labels(lang)
   const [initial] = React.useState(() => initialQuery || initialItems ? undefined : api.peek(workspace.trim()))
   const detail = React.useRef<HTMLElement>(null)
   const list = React.useRef<HTMLDivElement>(null)
   const titleId = React.useId()
-  const [view, setView] = React.useState<string>(initialTheme ?? 'reference')
-  const [surface,setSurface] = React.useState('translucent')
   const [hostScheme,setHostScheme] = React.useState('dark')
   React.useEffect(()=>{
     const media=window.matchMedia('(prefers-color-scheme: dark)')
@@ -48,6 +53,14 @@ export function DesignReferenceGallery({ api = service, workspace = '', initialS
   const [tag, setTag] = React.useState('')
   const [tone, setTone] = React.useState('all')
   const [path, setPath] = React.useState(workspace)
+  const prevWorkspace = React.useRef(workspace)
+  React.useEffect(() => {
+    if (prevWorkspace.current !== workspace) {
+      prevWorkspace.current = workspace
+      setPath(workspace)
+      setStatus(current => ({...current, preference: null}))
+    }
+  }, [workspace])
   const [status, setStatus] = React.useState<Status>(initialStatus ?? initial?.status ?? {})
   const [items, setItems] = React.useState<Entry[]>(initialItems ?? initial?.items ?? [])
   const [slug, setSlug] = React.useState('')
@@ -65,11 +78,6 @@ export function DesignReferenceGallery({ api = service, workspace = '', initialS
   const visible = tone === 'all' ? groups : groups.filter(group => group.scheme === tone)
   const filtered = visible.flatMap(group => group.items)
   const selected = filtered.find(item => item.slug === slug) || filtered[0]
-  const toneLabel = (key: string) => {
-    if (key === 'all') return t('showAll')
-    if (key === 'light' && lang === 'zh-CN') return '亮色'
-    return tagLabel(key === 'light' ? '浅色' : '暗色')
-  }
   function filterByTone(value: string) {
     setAnimate(true)
     setTone(value)
@@ -78,14 +86,9 @@ export function DesignReferenceGallery({ api = service, workspace = '', initialS
   }
   const look = React.useMemo(()=>appearance(selected,view,hostScheme),[selected,view,hostScheme])
   const glass = surface === 'glass'
+  const sample = useSampleState()
   const [expanded,setExpanded]=React.useState(false)
-  function step(by:number){
-    if(filtered.length<2)return
-    setAnimate(true)
-    const item=filtered[(filtered.indexOf(selected)+by+filtered.length)%filtered.length]
-    setSlug(item.slug)
-  }
-  React.useLayoutEffect(() => {
+  useLayout(() => {
     const grid=list.current
     const card=grid?.querySelector<HTMLElement>('.dr-card[aria-pressed=true]')
     if(grid && card){
@@ -94,8 +97,8 @@ export function DesignReferenceGallery({ api = service, workspace = '', initialS
       else if(row.bottom>box.bottom)grid.scrollTop+=row.bottom-box.bottom
     }
   }, [selected?.slug, tone, tag, items])
-  React.useLayoutEffect(() => {
-    if (detail.current) detail.current.scrollTop = 0
+  useLayout(() => {
+    if (detail.current && !expanded) detail.current.scrollTop = 0
   }, [selected?.slug])
 
   React.useEffect(() => {
@@ -124,13 +127,25 @@ export function DesignReferenceGallery({ api = service, workspace = '', initialS
     if (timer === undefined) void load()
     return () => { clearTimeout(timer); controller.abort() }
   }, [query, scope, workspace, api, revision])
+  function browse(e: React.KeyboardEvent<HTMLButtonElement>,item: Entry){
+    if(e.altKey || e.ctrlKey || e.metaKey || e.nativeEvent.isComposing)return
+    const index=filtered.indexOf(item)
+    const next=({ArrowUp:index-1,ArrowDown:index+1,Home:0,End:filtered.length-1,PageUp:index-8,PageDown:index+8} as Record<string,number>)[e.key]
+    if(typeof next!=='number')return
+    e.preventDefault()
+    const target=Math.max(0,Math.min(next,filtered.length-1))
+    setSlug(filtered[target].slug)
+    list.current?.querySelectorAll<HTMLButtonElement>('.dr-card')[target]?.focus({preventScroll:true})
+  }
   function choose(item: Entry) {
     setAnimate(true)
     setSlug(item.slug)
     if (detail.current) {
-      detail.current.scrollTop = 0
-      if (detail.current.closest('.dr-gallery')!.clientWidth <= 800) detail.current.scrollIntoView({block:'start'})
-      detail.current.focus({preventScroll:true})
+      if (!expanded) detail.current.scrollTop = 0
+      if (detail.current.closest('.dr-gallery')!.clientWidth <= 800) {
+        detail.current.scrollIntoView({block:'start'})
+        detail.current.focus({preventScroll:true})
+      }
     }
   }
   return <LanguageContext.Provider value={lang}>
@@ -139,22 +154,8 @@ export function DesignReferenceGallery({ api = service, workspace = '', initialS
       style={look.vars as React.CSSProperties} role="region" aria-labelledby={titleId}>
       <div className="dr-top dr-row">
         <h1 id={titleId}><span className="dr-logo" aria-hidden="true"><i/><i/><i/></span>{t('title')}</h1>
-        <div className="dr-controls">
-          <select className="dr-language" aria-label={t('language')} value={mode} onChange={event => language.choose(event.target.value)}>
-            <option value="auto">{t('auto')}</option>
-            {Object.entries(languages).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
-          </select>
-          <select className="dr-appearance" aria-label={t('appearance')} title={t('appearance')} value={view} onChange={e=>{ setAnimate(true); setView(e.target.value) }}>
-            {(['reference','host','light','dark'] as const).map(k=><option key={k} value={k}>{t(k)}</option>)}
-          </select>
-          <label className="dr-surface">{t('surface')}<select aria-label={t('surface')} value={surface} onChange={e=>setSurface(e.target.value)}>
-            {(['translucent','auto','glass','solid'] as const).map(k=><option key={k} value={k}>{t(k)}</option>)}
-          </select></label>
-        </div>
+        <Controls languageStore={language} display={display} animate={()=>setAnimate(true)} />
       </div>
-      <Actions api={api} status={status} selected={selected} workspace={path} onWorkspace={value => {
-        setPath(value); setStatus(current => ({...current, preference: null}))
-      }} refresh={refresh} />
       <div className="dr-body">
         <section className="dr-browser" aria-label={t('gallery')}>
           <div className="dr-search dr-controls">
@@ -184,8 +185,9 @@ export function DesignReferenceGallery({ api = service, workspace = '', initialS
             </div>}
             {!loading && !error && !filtered.length && <p>{t('empty')}</p>}
             {visible.map(group => <React.Fragment key={group.scheme}>
-              {visible.length > 1 && <h3 className="dr-group-title">{toneLabel(group.scheme)}</h3>}
+              {visible.length > 1 && <h3 className="dr-group-title">{toneLabel(group.scheme)} <span>{group.items.length}</span></h3>}
               {group.items.map(item => <button key={item.slug} className="dr-card" data-scheme={group.scheme}
+                type="button" tabIndex={selected?.slug===item.slug?0:-1} onKeyDown={e=>browse(e,item)}
                 aria-pressed={selected?.slug === item.slug} onClick={() => choose(item)}>
                 <Palette entry={item} compact />
                 <strong>{item.name}</strong>
@@ -196,11 +198,14 @@ export function DesignReferenceGallery({ api = service, workspace = '', initialS
           </div>
         </section>
         <section className="dr-detail" tabIndex={-1} ref={detail} aria-label={t('detail')}>
-          {selected ? <Detail key={JSON.stringify([status.indexId, selected.slug])} api={api} entry={selected} step={step} canStep={filtered.length>1} expanded={expanded} setExpanded={setExpanded} /> : loading ?
+          {selected ? <Detail sample={sample} key={JSON.stringify([status.indexId, selected.slug])} api={api} entry={selected} expanded={expanded} setExpanded={setExpanded} /> : loading ?
             <div className="dr-skeleton dr-placeholder-detail" aria-hidden="true"><i/><i/><i/></div> :
             <p className="dr-muted">{t('select')}</p>}
         </section>
       </div>
+      <Actions api={api} status={status} selected={selected} workspace={path} onWorkspace={value => {
+        setPath(value); setStatus(current => ({...current, preference: null}))
+      }} refresh={refresh} />
     </section>
   </LanguageContext.Provider>
 }

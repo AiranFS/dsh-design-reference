@@ -72,14 +72,18 @@ dsh plugin --profile desktop add ./dsh-design-reference.tgz
 
 [![在图库搜索深色科技感仪表盘，查看 Linear 的配色和组件参数](gallery.png)](gallery.png)
 
-<p align="center"><a href="linear.png">Linear · 深色</a>　·　<a href="airbnb.png">Airbnb · 浅色</a>　·　<a href="glass.png">磨砂背景</a></p>
+<p align="center"><a href="linear.png">Linear · 深色</a>　·　<a href="airbnb.png">Airbnb · 浅色</a>　·　<a href="glass.png">磨砂背景</a>　·　<a href="composer.png">消息栏速查</a></p>
 
 | 想看什么 | 在图库里这样做 |
 | --- | --- |
-| 比较整体风格 | 外观选「跟随参考」，用左右箭头切换，聊天区与侧栏保留原有主题。 |
+| 比较整体风格 | 外观选「跟随参考」，依次点选卡片，或用上下方向键切换。聊天区与侧栏保留原有主题。 |
 | 固定浏览环境 | 选择「跟随宿主」、浅色或深色。详情区仍展示所选风格。 |
 | 查看操作状态 | 点「展开交互示例」，切换图表、编辑示例表单或筛选列表。 |
 | 调整背景 | 默认半透明，可选自动、磨砂或实色。自动模式跟随系统透明度偏好。通过 DSH 侧栏切换页面。 |
+| 选择入口 | 在 DSH「设置 → 设计参考」选择侧栏、消息栏或两处。语言、外观、背景和入口位置保存在当前客户端。 |
+| 对照表单 | 展开示例后切换参考，保留当前示例页签、表单草稿和筛选状态。离开图库后清空示例数据。 |
+
+在消息栏点「设计参考」可查找品牌、选择章节、读取原文，或打开完整图库。直接输入 `/design Linear` 可在会话中查看首段原文。命令优先使用缓存，缺失时从固定来源获取。添加 `--offline` 只查缓存。用 `/design linear.app --sections` 查看章节，再用 `/design linear.app #colors` 读取颜色章节。长文按 3000 字符分页，按返回的命令继续，例如 `/design linear.app @3000`。
 
 <details>
 <summary><strong>如何让智能体参考这些设计？</strong></summary>

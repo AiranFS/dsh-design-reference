@@ -72,6 +72,12 @@ La galleria può seguire il tema di DSH oppure usare la modalità chiara o scura
 
 Copia i valori e il link alla fonte in formato JSON oppure consulta la sezione del file `DESIGN.md` originale che ti interessa. Controlla prima la cache locale e scarica il testo da GitHub solo quando serve. Se salvi una preferenza per il progetto, cambia solo l’ordine dei risultati.
 
+## Impostazioni e lettura rapida
+
+In **Impostazioni → Riferimenti di design** scegli **Barra laterale**, **Barra dei messaggi** o **Entrambe**. Il lettore nella barra dei messaggi mantiene la bozza corrente. Cambia riferimento con la rotellina, trascinando, con il dispositivo di scorrimento o le frecce su/giù e filtra i riferimenti chiari o scuri. La [vista della barra dei messaggi](composer.png) mostra queste azioni.
+
+Usa `/design Linear` per la prima pagina, `/design linear.app --sections` per l’indice e `/design linear.app #colors` per la sezione dei colori. `--offline` limita la lettura alla cache. Altrimenti, se un documento manca nella cache, viene recuperato dalla sorgente fissata. Segui il comando restituito per leggere i successivi 3.000 caratteri.
+
 ## Verifica locale
 
 Usa Node.js 24 e la versione di pnpm indicata nel campo `packageManager` di [package.json](../package.json). Per i test nel browser serve Chrome. Esegui questi comandi dalla radice del repository.

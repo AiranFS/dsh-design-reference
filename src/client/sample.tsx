@@ -35,15 +35,21 @@ const tabs=['overview','form','activity'] as const
 const rows=[['design','complete','09:40'],['reviewDemo','draft','11:20'],['report','published','14:10']] as const
 const series=[[28,44,35,52,41,66,60,73,51,79,66,92],[49,34,55,56,76,67,89,82,61,54,56,71]]
 
-export function Sample({entry}:{entry:Entry}) {
-  const {t,lang}=useLabels()
-  const look=React.useMemo(()=>appearance(entry),[entry])
+export function useSampleState() {
   const [tab,setTab]=React.useState<typeof tabs[number]>('overview')
   const [metric,setMetric]=React.useState(0)
   const [draft,setDraft]=React.useState<string|null>(null)
   const [weekly,setWeekly]=React.useState(true)
   const [saved,setSaved]=React.useState(false)
   const [onlyDone,setOnlyDone]=React.useState(false)
+  return {tab,setTab,metric,setMetric,draft,setDraft,weekly,setWeekly,saved,setSaved,onlyDone,setOnlyDone}
+}
+
+export type SampleState = ReturnType<typeof useSampleState>
+export function Sample({entry,state}:{entry:Entry;state:SampleState}) {
+  const {t,lang}=useLabels()
+  const look=React.useMemo(()=>appearance(entry),[entry])
+  const {tab,setTab,metric,setMetric,draft,setDraft,weekly,setWeekly,saved,setSaved,onlyDone,setOnlyDone}=state
   const id=React.useId().replace(/:/g,'')
   const name=draft ?? t('exampleTitle')
   const number=new Intl.NumberFormat(lang)

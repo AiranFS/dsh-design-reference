@@ -71,6 +71,12 @@ dsh plugin --profile desktop add ./dsh-design-reference.tgz
 
 若想在下次搜尋時優先顯示這筆參考，請輸入專案資料夾的絕對路徑並儲存偏好。偏好只影響搜尋結果的排序，隨時可清除。
 
+## 設定與快速閱讀
+
+在 **設定 → 設計參考** 選擇側欄、訊息列或兩者。訊息列閱讀器保留目前的草稿，可用滾輪、拖曳、滑桿或上下方向鍵切換參考，並以淺色／深色篩選候選。[訊息列畫面](composer.png)展示這些操作。
+
+使用 `/design Linear` 閱讀第一頁，`/design linear.app --sections` 查看章節，`/design linear.app #colors` 讀取顏色章節。加入 `--offline` 僅讀取快取；否則快取缺失時會從固定來源取得。依返回的命令繼續讀取接下來的 3,000 個字元。
+
 ## 本機驗證
 
 準備 Node.js 24、Chrome，以及 [package.json](../package.json) 的 `packageManager` 欄位指定的 pnpm 版本。在專案根目錄依序執行下列指令。

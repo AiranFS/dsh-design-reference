@@ -70,6 +70,12 @@ Compare os estilos de [Linear](linear.png) e [Airbnb](airbnb.png) ou veja o [efe
 - Use o tema do DSH ou escolha o modo claro ou escuro. O fundo é translúcido por padrão. Você também pode escolher o modo automático, o vidro fosco ou o fundo sólido. Use a barra lateral para mudar de página.
 - Copie os valores em JSON. Para consultar uma seção do `DESIGN.md` original, verifique o cache e baixe o documento do GitHub só se precisar. Salvar uma referência para o projeto é opcional e só altera a ordem dos resultados da busca.
 
+## Configurações e leitura rápida
+
+Em **Configurações → Referências de design**, escolha **Barra lateral**, **Barra de mensagens** ou **Ambas**. O leitor da barra de mensagens preserva o rascunho atual. Alterne as referências com a roda do mouse, arrastando, pelo controle deslizante ou pelas setas para cima/baixo, e filtre entre claras e escuras. A [visualização da barra de mensagens](composer.png) mostra esse fluxo.
+
+Use `/design Linear` para a primeira página, `/design linear.app --sections` para o índice e `/design linear.app #colors` para a seção de cores. `--offline` restringe a leitura ao cache. Caso contrário, uma ausência no cache busca a fonte fixada. Siga o comando retornado para os próximos 3.000 caracteres.
+
 ## Verificação local
 
 Use o Node.js 24 e a versão do pnpm indicada no campo `packageManager` do [package.json](../package.json). Os testes de navegador exigem o Chrome. Na raiz do repositório, execute os comandos a seguir.

@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
+
+- Add a settings section, a session-specific message bar reader and a native /design command with section and offline support.
+- Keep example drafts, tabs and filters while comparing references. Show just the automatic mode label in the language selector.
+- Replace the composer theme selector with a draggable, keyboard-accessible reference picker. Filter light and dark references, show verified cache status immediately, and keep the picker geometry stable.
+- Restore full-width hero artwork, remove redundant browse arrows, and keep project preferences and index updates in separate tabs.
+
+- Label language, appearance and background at all times. Show the resolved language in automatic mode. Use a compact reference list and put the palette and typography first.
 
 - Leave navigation to the host sidebar. Drop the gallery close action, global Escape handler and search autofocus.
 - Show a loading layout on first open, reuse the last workspace's catalog briefly and cancel obsolete reads. Use a translucent surface by default, with blur available on request.

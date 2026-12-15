@@ -1,5 +1,5 @@
 import { appearance } from './appearance.js'
-import { Sample } from './sample'
+import { Sample, type SampleState } from './sample'
 import * as React from 'react'
 import { errorText, useLabels } from './language'
 import type { Entry, GalleryApi, ReadPage } from './api'
@@ -53,36 +53,21 @@ function Values({values=[]}: {values?:string[]}) {
 const fields = ['typography', 'spacing', 'radius', 'components'] as const
 const pageSize = 3000
 
-export function Detail({ entry, api, step, canStep, expanded, setExpanded }: {
-  entry:Entry; api:GalleryApi; step:(delta:number)=>void; canStep:boolean; expanded:boolean; setExpanded:(value:boolean)=>void
+export function Detail({ entry, api, expanded, setExpanded, sample }: {
+  sample: SampleState
+  entry:Entry; api:GalleryApi; expanded:boolean; setExpanded:(value:boolean)=>void
 }) {
-  const art=React.useMemo(()=>appearance(entry).vars,[entry])
-  const shape=entry.tags?.includes('编辑风')?'arch':entry.tags?.includes('极简')?'square':'disc'
-  const { t, message, tagLabel, errorLabel } = useLabels()
+  const { t, message, tagLabel } = useLabels()
   const [copy, setCopy] = React.useState<'processing' | 'copied' | 'copyFailed' | ''>('')
   async function copyTokens() {
     setCopy('processing')
     setCopy(await copyDesign(entry) ? 'copied' : 'copyFailed')
   }
-  const [section, setSection] = React.useState('')
-  const [page, setPage] = React.useState<ReadPage>()
-  const [busy, setBusy] = React.useState(false)
-  const [error, setError] = React.useState('')
-  const [online, setOnline] = React.useState(false)
   const link = sourceLink(entry.sourceUrl)
-  async function read(fetch: boolean, offset = 0) {
-    setBusy(true)
-    setError('')
-    try {
-      const value = await api.read({ slug: entry.slug, fetch, sectionId: section || undefined, offset, limit: pageSize })
-      setPage(value)
-      setOnline(fetch)
-    } catch (err) {
-      setError(errorText(err))
-    } finally { setBusy(false) }
-  }
+  const art=React.useMemo(()=>appearance(entry).vars,[entry])
+  const shape=entry.tags?.includes('编辑风')?'arch':entry.tags?.includes('极简')?'square':'disc'
   return <>
-    <header className="dr-hero" style={art as React.CSSProperties}>
+    <header className="dr-hero" data-design={entry.slug} style={art as React.CSSProperties}>
       <svg viewBox="0 0 320 220" className="dr-art" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
         <g transform="translate(200 110) rotate(-26)">
           {shape==='arch' ? Array.from({length:7},(_,i)=><path key={i}
@@ -102,14 +87,7 @@ export function Detail({ entry, api, step, canStep, expanded, setExpanded }: {
         {link ? <a href={link} target="_blank" rel="noopener noreferrer">{t('link')} ↗</a> : <span>{t('missing')}</span>}
       </div>
     </header>
-    <div className="dr-row dr-browse-tools">
-      <button className="dr-expand" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{t(expanded?'compactDemo':'expandDemo')} <span aria-hidden="true">{expanded?'−':'+'}</span></button>
-      <div className="dr-controls"><button type="button" aria-label={t('prevRef')} title={t('prevRef')} disabled={!canStep} onClick={()=>step(-1)}>←</button>
-        <button type="button" aria-label={t('nextRef')} title={t('nextRef')} disabled={!canStep} onClick={()=>step(1)}>→</button></div>
-    </div>
-    {expanded && <Sample entry={entry} />}
     {!!entry.reasons?.length && <p className="dr-reasons">{entry.reasons.map(message).join(' · ')}</p>}
-    {entry.tags && entry.tags.length>3 && <details className="dr-labels"><summary>{t('filter')} · {entry.tags.length}</summary><p>{entry.tags.map(tagLabel).join(' · ')}</p></details>}
     <div className="dr-row">
       <h3>{t('palette')}</h3>
       <button type="button" className="dr-copy" disabled={copy === 'processing'} onClick={copyTokens}>{t('copy')}</button>
@@ -121,8 +99,43 @@ export function Detail({ entry, api, step, canStep, expanded, setExpanded }: {
         <th scope="row">{t(key)}</th><td><Values values={entry.summary?.[key]} /></td>
       </tr>)}
     </tbody></table>
-    <div className="dr-row"><h3>{t('source')}</h3><span role="status" className="dr-muted">{t(page ? page.cacheStatus : 'unread')}</span></div>
-    {entry.license?.reviewRequired && <p>{t('review')}</p>}
+    <div className="dr-row dr-extras">
+      <button className="dr-expand" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{t(expanded?'compactDemo':'expandDemo')} <span aria-hidden="true">{expanded?'−':'+'}</span></button>
+      {entry.tags && entry.tags.length>3 && <details className="dr-labels"><summary>{t('filter')} · {entry.tags.length}</summary><p>{entry.tags.map(tagLabel).join(' · ')}</p></details>}
+    </div>
+    {expanded && <Sample entry={entry} state={sample} />}
+    <Reader api={api} entry={entry} />
+  </>
+}
+
+export function Reader({api,entry,compact=false,onRead}:{api:GalleryApi;entry:Entry;compact?:boolean;onRead?:(available:boolean)=>void}) {
+  const {t,errorLabel}=useLabels()
+  const [section, setSection] = React.useState('')
+  const [page, setPage] = React.useState<ReadPage>()
+  const [busy, setBusy] = React.useState(false)
+  const [error, setError] = React.useState('')
+  const [online, setOnline] = React.useState(false)
+  const controller=React.useRef<AbortController | null>(null)
+  React.useEffect(()=>()=>controller.current?.abort(),[])
+  async function read(fetch: boolean, offset = 0) {
+    const request = new AbortController()
+    controller.current?.abort()
+    controller.current = request
+    setBusy(true)
+    setError('')
+    try {
+      const value = await api.read({ slug: entry.slug, fetch, sectionId: section || undefined, offset, limit: pageSize }, request.signal)
+      if (request.signal.aborted) return
+      onRead?.(value.available)
+      setPage(value)
+      setOnline(fetch)
+    } catch (err) {
+      if (!request.signal.aborted) setError(errorText(err))
+    } finally { if (!request.signal.aborted) setBusy(false) }
+  }
+  return <>
+    <div className="dr-row"><h3>{t('source')}</h3>{compact && page?.available ? <button type="button" className="dr-read-jump" onClick={e=>e.currentTarget.closest('.dr-scroll')?.querySelector('pre')?.focus()}>{t('read')} ↓</button> : <span role="status" className="dr-muted">{t(busy?'loading':page ? page.cacheStatus : 'unread')}</span>}</div>
+    {!compact && <>
     {(entry.license?.repository || entry.license?.document || entry.license?.analyzedBy || entry.license?.copying) && <details>
       <summary>{t('license')}</summary>
       {entry.license.repository && <p>{t('repository')} · {entry.license.repository}</p>}
@@ -130,7 +143,7 @@ export function Detail({ entry, api, step, canStep, expanded, setExpanded }: {
       {entry.license.analyzedBy && <p>{t('analyzedBy')} · {entry.license.analyzedBy}</p>}
       {entry.license.copying && <p>{entry.license.copying}</p>}
     </details>}
-    {entry.license?.cacheAllowed === false && <p className="dr-muted">{t('temporary')}</p>}
+    </>}
     <div className="dr-controls">
       <select aria-label={t('section')} disabled={busy} value={section} onChange={event => {
         setSection(event.target.value); setPage(undefined); setError('')
@@ -138,18 +151,20 @@ export function Detail({ entry, api, step, canStep, expanded, setExpanded }: {
         <option value="">{t('full')}</option>
         {entry.sections?.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
       </select>
-      <button disabled={busy} onClick={() => read(false)}>{t('cached')}</button>
-      <button disabled={busy} className="dr-primary" onClick={() => read(true)}>{t('fetch')}</button>
+      <button type="button" disabled={busy} onClick={() => read(false)}>{t('cached')}</button>
+      <button type="button" disabled={busy} className="dr-primary" onClick={() => read(true)}>{t('fetch')}</button>
     </div>
+    <div className={compact?'dr-read-output':undefined}>
     {busy && <p role="status">{t('loading')}</p>}
     {error && <p role="alert">{errorLabel(error)}</p>}
     {page?.available && <>
       <div className="dr-row dr-pages">
-        <button disabled={busy || page.offset === 0} onClick={() => read(online, Math.max(0, page.offset - pageSize))}>{t('prevPage')}</button>
+        <button type="button" disabled={busy || page.offset === 0} onClick={() => read(online, Math.max(0, page.offset - pageSize))}>{t('prevPage')}</button>
         <span>{page.total ? page.offset + 1 : 0}–{page.nextOffset ?? page.total} / {page.total}</span>
-        <button disabled={busy || page.nextOffset == null} onClick={() => read(online, page.nextOffset!)}>{t('nextPage')}</button>
+        <button type="button" disabled={busy || page.nextOffset == null} onClick={() => read(online, page.nextOffset!)}>{t('nextPage')}</button>
       </div>
       <pre tabIndex={0}><code>{page.text}</code></pre>
     </>}
+    </div>
   </>
 }

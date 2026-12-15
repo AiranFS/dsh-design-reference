@@ -56,8 +56,13 @@ export class DesignReferenceStore {
     const {items}=searchIndex(index,{query,limit,workspace,browse:!query,preference});
     return {
       status:{indexId:index.indexId,commit:index.commit,total:index.entries.length,preference,versions:this.#versions},
-      items:items.map(({slug,name,tags,reasons,sourceUrl,summary,license,sections})=>({
-        slug,name,tags,reasons,sourceUrl,summary,license,sections:sections.map(({id,title})=>({id,title}))
+      items:await Promise.all(items.map(async row=>{
+        const {slug,name,tags,reasons,sourceUrl,summary,license,sections}=row;
+        return {
+          slug,name,tags,reasons,sourceUrl,summary,license,
+          cached:await this.cache.hasCached(index,row),
+          sections:sections.map(({id,title})=>({id,title}))
+        };
       }))
     };
   }

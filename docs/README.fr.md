@@ -72,6 +72,12 @@ La galerie peut reprendre le thème de DSH ou utiliser le mode clair ou sombre. 
 
 Copiez les valeurs et le lien vers la source au format JSON ou consultez la section du fichier `DESIGN.md` d’origine qui vous intéresse. Vérifiez d’abord le cache local, puis téléchargez le texte depuis GitHub si nécessaire. Une préférence enregistrée pour le projet modifie uniquement l’ordre des résultats.
 
+## Paramètres et lecture rapide
+
+Dans **Paramètres → Références de design**, choisissez **Barre latérale**, **Barre de message** ou **Les deux**. Le lecteur de la barre de message conserve le brouillon en cours. Changez de référence à la molette, par glissement, avec le curseur ou les flèches haut/bas, et filtrez les références claires ou sombres. La [vue de la barre de message](composer.png) illustre ces actions.
+
+Utilisez `/design Linear` pour lire la première page, `/design linear.app --sections` pour le sommaire et `/design linear.app #colors` pour la section des couleurs. `--offline` limite la lecture au cache. Sinon, un absent du cache est récupéré depuis la source épinglée. Suivez la commande renvoyée pour lire les 3 000 caractères suivants.
+
 ## Vérification locale
 
 Utilisez Node.js 24 et la version de pnpm indiquée dans le champ `packageManager` de [package.json](../package.json). Les tests dans le navigateur nécessitent Chrome. Exécutez ces commandes à la racine du dépôt.

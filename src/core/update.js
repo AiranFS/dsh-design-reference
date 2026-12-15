@@ -48,6 +48,7 @@ export async function updateIndex({dataDir,source,now},active,versions,{action,c
     if(!versions.some(row=>row.indexId===indexId)) throw Error('请选择已保留的索引版本');
     candidate=await readVersion(dataDir,indexId,active.repository);
   } else if(action==='check' || action==='apply') {
+    if(action==='apply' && commit===undefined) throw Error('请先检查版本');
     commit=commit===undefined ? await source.main() : assertSha(commit);
     if(commit===active.commit) candidate=active;
     else {

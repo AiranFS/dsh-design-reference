@@ -18,7 +18,7 @@ test('all language guides link to checked-in files and explain source builds', a
   assert.ok(cover.readUInt32BE(16)>=1600 && cover.readUInt32BE(20)>=640)
   for(const f of files){
     const text=await readFile(f,'utf8')
-    for(const token of ['dsh plugin --profile desktop add ./dsh-design-reference.tgz','pnpm run check','pnpm run preview','pnpm run test:browser','npm pack','VoltAgent/awesome-design-md','/releases/latest']) assert.ok(text.includes(token),f+' '+token)
+    for(const token of ['dsh plugin --profile desktop add ./dsh-design-reference.tgz','pnpm run check','pnpm run preview','pnpm run test:browser','npm pack','VoltAgent/awesome-design-md','/releases/latest','/design linear.app --sections','composer.png']) assert.ok(text.includes(token),f+' '+token)
     assert.doesNotMatch(text,/\bv?\d+\.\d+\.\d+\b/,f)
     assert.equal((text.match(/<h1 align="center">/g)||[]).length,1,f)
     assert.ok(introHasReleaseAndNpm(text),f+' needs release and npm badges')
@@ -27,6 +27,7 @@ test('all language guides link to checked-in files and explain source builds', a
     assert.equal((intro.match(/cover\.png/g)||[]).length,1,f)
     assert.ok(!intro.includes('gallery.png') && sections.length>=5,f)
     assert.doesNotMatch(text,/^\|.*!\[/m,f)
+    assert.doesNotMatch(text,/左右箭头|left\/right arrows/i,f)
     assert.equal((text.match(/!\[[^\]]*\]\((?:docs\/)?gallery\.png\)/g)||[]).length,1,f)
     const anchors=sections.map(s=>'#'+s.split('\n')[0].trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N} _-]/gu,'').replaceAll(' ','-'))
     for (const [,target] of intro.matchAll(/href="(#[^"]+)"/g)) assert.ok(anchors.includes(target),f+' '+target)

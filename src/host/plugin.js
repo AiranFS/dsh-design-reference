@@ -1,3 +1,4 @@
+import { designCommand } from './command.js'
 import {hostLanguage, labels} from './locale.js'
 import {translateMessage, translateTag} from '../i18n.js'
 import { readFile } from 'node:fs/promises'
@@ -16,6 +17,10 @@ const workspaceOf = (ctx,exec) => {
 }
 export async function registerPlugin(ctx,{store,packageRoot,language}) {
   const lang = hostLanguage(language)
+  // Older hosts may lack command discovery. Keep the gallery usable there.
+  if (ctx.inject) ctx.inject(['commands'], commandCtx => {
+    commandCtx.commands.register(designCommand(store, lang))
+  })
   const [search,range,read,offset,page,preference,integer,choose] = labels[lang]
   const file = join(packageRoot,'skills','design-reference',lang === 'en' ? 'SKILL.md' : lang+'.md')
   const doc = await readFile(file,'utf8')

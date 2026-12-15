@@ -35,7 +35,17 @@ export class SourceCache {
     this.root=join(dataDir,'cache');
     this.source=source;
   }
+  async hasCached(index, row) {
+    const { commit } = index;
+    const { blobSha, license } = row;
+    const key = join(this.root, commit, blobSha + '.md');
+    const persistent = license.cacheAllowed === true && !license.reviewRequired;
+    const text = persistent ? await readOptional(key) : this.#memory.get(key);
+    if (text == null) return false;
+    try { verifyBlob(text, row); return true; } catch { return false; }
+  }
   async read(index,{slug,fetch=false,sectionId=null,offset=0,limit=4000},signal) {
+    signal?.throwIfAborted();
     const row=exactEntry(index,slug);
     const {commit,indexId}=index;
     const {sections,blobSha,sourceUrl,license}=row;
@@ -46,6 +56,7 @@ export class SourceCache {
     const key=join(this.root,commit,blobSha+'.md');
     const persistent=license.cacheAllowed===true && !license.reviewRequired;
     let text=persistent ? await readOptional(key) : this.#memory.get(key);
+    signal?.throwIfAborted();
     let cacheStatus=persistent ? 'hit' : 'memory';
     if(text!=null) {
       try { verifyBlob(text,row); } catch { text=null; }

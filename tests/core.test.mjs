@@ -211,6 +211,9 @@ test('review-required license only permits memory caching and integrity failures
   const slug='github';
   assert.equal((await store.read({slug,fetch:true})).cacheStatus,'memory');
   assert.equal((await store.read({slug})).available,true);
+  const g1 = await store.gallery({ limit: 10 });
+  assert.equal(g1.items.find(x => x.slug === 'linear.app')?.cached, false);
+  assert.equal(g1.items.find(x => x.slug === slug)?.cached, true);
   assert.equal((await (await open()).read({slug})).cacheStatus,'miss');
   await assert.rejects((await open(async()=>new Response('bad'))).read({slug:'figma',fetch:true}));
   assert.equal((await store.read({slug:'figma'})).available,false);
@@ -275,4 +278,15 @@ test('failed network, parsing and disk writes preserve the active version',async
   await mkdir(join(dataDir,'current.json'),{recursive:true});
   await assert.rejects(store.update({action:'apply',commit:next}));
   assert.equal((await store.status()).indexId,index.indexId);
+});
+
+test('apply requires an explicit commit and offline read honors AbortSignal',async t=>{
+  const calls=[];
+  const {open}=await setup(t);
+  const store=await open(async url=>{calls.push(url);return new Response(JSON.stringify({sha:next}));});
+  await assert.rejects(store.update({action:'apply'}),/版本/);
+  assert.equal(calls.length,0);
+  const controller=new AbortController();
+  controller.abort(new DOMException('aborted','AbortError'));
+  await assert.rejects(store.read({slug:'linear.app',fetch:false},controller.signal),{name:'AbortError'});
 });

@@ -32,8 +32,9 @@ async function render(props = {}) {
 
 test('gallery renders dark, accessible and offline with indexed metadata', async () => {
   const html = await render({ workspace: 'E:/project', initialStatus: { total: 1, commit: 'abcdef12345' } })
-  for (const value of ['role="region"', 'dr-hero', 'dr-expand', 'data-appearance="reference"', '设计参考', 'Linear', '极简', '名称匹配',
-    '#123456', 'Inter 16px', '8px', '6px', 'Card', 'https://example.org/linear', 'Fonts', '仅读取缓存', '读取原文', '内存', '展开交互示例',
+  assert.doesNotMatch(html, /上一项|下一项/)
+  for (const value of ['role="region"', 'dr-hero-copy', 'dr-expand', 'data-appearance="reference"', '设计参考', 'Linear', '极简', '名称匹配',
+    '#123456', 'Inter 16px', '8px', '6px', 'Card', 'https://example.org/linear', 'Fonts', '仅读取缓存', '读取原文', 'dr-logo', 'dr-art', '展开交互示例',
     'E:/project', '设为项目参考', '清除偏好', '检查更新', '应用更新', '回退', '<style>', '@media']) {
     assert.ok(html.includes(value), value)
   }
@@ -52,7 +53,7 @@ test('one native launcher above the workspace opens the matching main panel', as
   const entries = new Map(), calls=[]
   const slots = { inject: (_, register) => register(), register: (opts, component) => entries.set(opts.name, { opts, component }) }
   apply({get: key => ({slots,layout:{selectPanel:id=>calls.push(id)},locale:'zh-CN',workingDirectory:'E:/test'})[key]})
-  assert.deepEqual([...entries.keys()].sort(), ['main','sidebar.panellist'])
+  assert.deepEqual([...entries.keys()].sort(), ['conversation.input.left','main','settings.section','sidebar.panellist'])
   const sidebar = entries.get('sidebar.panellist'), main = entries.get('main')
   assert.equal(sidebar.opts.id,main.opts.key)
   assert.equal(sidebar.opts.label(),'设计参考')
@@ -131,7 +132,7 @@ test('SSR defaults to English and translates text without changing tag values', 
   for (const text of ['lang="en"', 'Design References', 'aria-label="Language"', 'class="dr-language"',
     'value="auto" selected=""', 'value="极简">Minimalist</option>', 'Name match', '1 of 4', 'Copy design tokens',
     'aria-label="Search design references"', 'Project preferences', 'Check for updates', 'Light theme', 'Follow reference',
-    'Interactive examples', 'Read from cache', 'in memory only', 'document license']) {
+    'Interactive examples', 'Read from cache', 'role="tabpanel"']) {
     assert.ok(html.includes(text), text)
   }
   assert.doesNotMatch(html, /设计参考|名称匹配|每周简报/)
@@ -146,6 +147,10 @@ test('each locale covers gallery controls, accessibility, sample and empty state
   ]) {
     const html = await render({locale})
     assert.ok(!html.includes('aria-label="'+close+'"'))
+    assert.ok(html.includes('<span>'+language+'</span><select class="dr-language"'),locale+' visible language label')
+    assert.match(html,/class="dr-art"/)
+    assert.match(html,/class="dr-logo"/)
+    assert.match(html,/role="tab" aria-selected="true"|role="tab"[^>]+aria-selected="true"/)
     for (const text of ['lang="'+locale+'"', title, 'aria-label="'+language+'"', copy, expand,
       'value="en"','value="zh-CN"','value="zh-TW"','value="ja"']) assert.ok(html.includes(text), locale+' '+text)
     assert.ok((await render({locale,initialItems:[]})).includes(empty), locale)
@@ -159,4 +164,14 @@ test('the host label and gallery both follow the DSH locale',async()=>{
   assert.equal(entries.get('sidebar.panellist').opts.label(),'デザイン参考集')
   const panel=entries.get('main')
   assert.match(renderToStaticMarkup(React.createElement(panel.component,panel.opts.inject())),/lang="ja"/)
+})
+
+test('main gallery and composer dock share one GalleryApi instance for cache synchronization',async()=>{
+  const {apply}=await load(), entries=new Map()
+  const slots={inject:(_,fn)=>fn(),register:(opts,component)=>entries.set(opts.name,{opts,component})}
+  apply({get:key=>({slots,layout:{},locale:'en',workingDirectory:'E:/shared'})[key]})
+  const mainProps=entries.get('main').opts.inject()
+  const dockProps=entries.get('conversation.input.left').opts.inject('session-1')
+  assert.ok(mainProps.api && dockProps.api)
+  assert.equal(mainProps.api,dockProps.api)
 })

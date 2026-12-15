@@ -13,6 +13,8 @@ type ActionsProps = {
 
 export function Actions({ api, selected, status, workspace, onWorkspace, refresh }: ActionsProps) {
   const { lang, t, message: translate, errorLabel } = useLabels()
+  const [tab,setTab]=React.useState<'project'|'index'>('project')
+  const id=React.useId()
   const [commit, setCommit] = React.useState('')
   const [previous, setPrevious] = React.useState('')
   const [checked, setChecked] = React.useState<Update>()
@@ -50,8 +52,19 @@ export function Actions({ api, selected, status, workspace, onWorkspace, refresh
     })
   }
   return <div className="dr-settings" aria-busy={busy}>
-    <details>
-      <summary>{t('project')}{preference && workspace.trim() ? ' · ' + (preference.name || preference.slug) : ''}</summary>
+    <div className="dr-tabs" role="tablist" aria-label={t('title')}>
+      {(['project','index'] as const).map(key=><button type="button" role="tab" key={key} id={id+key}
+        aria-selected={tab===key} aria-controls={id+key+'-panel'} tabIndex={tab===key?0:-1}
+        onClick={()=>{setTab(key);setMessage('');setError('')}} disabled={busy}
+        onKeyDown={ev=>{
+          if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return
+          ev.preventDefault()
+          const next=ev.key==='Home'?'project':ev.key==='End'?'index':key==='project'?'index':'project'
+          const button=document.getElementById(id+next);button?.click();button?.focus()
+        }}>{t(key)}</button>)}
+      <span className="dr-muted">{tab==='project' ? (workspace.trim() && (preference?.name || preference?.slug)) : status.commit?.slice(0,8)}</span>
+    </div>
+    <div role="tabpanel" id={id+'project-panel'} aria-labelledby={id+'project'} hidden={tab!=='project'}>
       <div className="dr-controls">
         <label>{t('workspace')}<input disabled={busy} value={workspace} placeholder={t('pathHint')} onChange={event => {
           setSaved(undefined); setMessage(''); setError(''); onWorkspace(event.target.value)
@@ -60,9 +73,8 @@ export function Actions({ api, selected, status, workspace, onWorkspace, refresh
         <button disabled={busy || !workspace.trim()} onClick={() => save()}>{t('clear')}</button>
       </div>
       <p className="dr-muted">{selected && <>{t('selected')} · {selected.name} — </>}{t('ranking')}</p>
-    </details>
-    <details>
-      <summary>{t('index')}{status.commit ? ' · ' + status.commit.slice(0, 8) : ''}</summary>
+    </div>
+    <div role="tabpanel" id={id+'index-panel'} aria-labelledby={id+'index'} hidden={tab!=='index'}>
       <div className="dr-controls">
         <label>{t('commit')}<input disabled={busy} value={commit} placeholder={t('commitHint')} onChange={event => {
           setCommit(event.target.value); setChecked(undefined); setMessage('')
@@ -87,7 +99,7 @@ export function Actions({ api, selected, status, workspace, onWorkspace, refresh
         </select>
         <button disabled={busy || !versions.some(v => v.indexId === previous)} onClick={() => update({ action:'rollback', indexId:previous })}>{t('rollback')}</button>
       </div>
-    </details>
+    </div>
     {busy && <p role="status">{t('processing')}</p>}
     {error && <p role="alert">{errorLabel(error)}</p>}
     {message && <p role="status">{t(message)}{message === 'saved' && saved ? ' · ' + (saved.name || saved.slug) : ''}</p>}

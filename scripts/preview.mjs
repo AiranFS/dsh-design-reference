@@ -40,19 +40,35 @@ window.__ModuleLoader__={load({id,factory}){
   if(id!=='dsh-design-reference')throw Error(id)
   const ui=factory(name=>modules[name])
   const views=new Map()
-  const slots={inject:(_,fn)=>fn(),register(spec,Component){views.set(spec.name,{spec,Component})}}
+  let redraw=()=>{}
+  const slots={inject:(_,fn)=>fn(),register(spec,Component){
+    if(views.has(spec.name))throw Error('Duplicate slot: '+spec.name)
+    views.set(spec.name,{spec,Component});redraw()
+    return ()=>{views.delete(spec.name);redraw()}
+  }}
   const layout={selectPanel:id=>show(id)}
-  ui.apply({get:key=>({slots,layout,workingDirectory:new URLSearchParams(location.search).get('workspace')})[key]})
-  const {spec:row,Component:Icon}=views.get('sidebar.panellist')
+  const params=new URLSearchParams(location.search)
+  ui.apply({get:key=>({slots,layout,workingDirectory:params.get('workspace')})[key]})
   const {spec:panel,Component:Panel}=views.get('main')
-  if(row.id!==panel.key)throw Error('Mismatched panel')
   const root=createRoot(document.getElementById('root'))
   const zh=navigator.language.startsWith('zh')
-  function show(active){
+  const integrations=params.has('integrations')
+  let active=null,session='first'
+  function slot(name){const item=views.get(name);return item && <item.Component {...item.spec.inject(session)}/>}
+  function show(id){
+    active=id
     const current=active===panel.key
-    root.render(<><aside><nav><button className="panelRow" aria-label={row.label()} aria-current={current?'page':undefined} onClick={()=>show(panel.key)}><Icon active={current} size={18}/><span>{row.label()}</span></button></nav><h2>{zh?'工作区':'Workspaces'}</h2></aside>
-      <main>{current && <Panel {...panel.inject()}/>}</main></>)
+    const row=views.get('sidebar.panellist')
+    if(row && row.spec.id!==panel.key)throw Error('Mismatched panel')
+    root.render(<><aside><nav>{row && <button className="panelRow" aria-label={row.spec.label()} aria-current={current?'page':undefined} onClick={()=>show(panel.key)}><row.Component active={current} size={18}/><span>{row.spec.label()}</span></button>}</nav><h2>{zh?'工作区':'Workspaces'}</h2>
+      {integrations && <><button id="settings" onClick={()=>show('settings')}>设置</button><button id="chat" onClick={()=>show(null)}>会话</button></>}
+      </aside><main>{current ? <Panel {...panel.inject()}/> : integrations && (active==='settings' ? slot('settings.section') :
+        <div style={{padding:16,display:'flex',flexDirection:'column',justifyContent:'flex-end',height:'90vh',colorScheme:'dark'}}>
+          <textarea aria-label="草稿"/><div style={{display:'flex',justifyContent:'center',marginTop:6}}>{slot('conversation.input.left')}</div>
+        </div>)}</main></>)
   }
+  redraw=()=>show(active)
+  window.switchSession=id=>{session=id;show(null)}
   // Exercise host navigation without wiring a plugin-specific close action.
   window.selectPreviewPanel = show
   show(null)

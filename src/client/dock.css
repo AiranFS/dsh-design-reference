@@ -1,0 +1,77 @@
+button.dr-trigger {
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+  height:28px;min-height:28px;max-height:28px;padding:0 9px;border-radius:8px;
+  border:1px solid var(--dsw-alias-border-l2,currentColor);background:transparent;
+  color:var(--dsw-alias-label-secondary,inherit);font:600 12px/1 system-ui;
+  font-family:var(--dsw-font-family,inherit);white-space:nowrap;cursor:pointer;
+}
+.dr-trigger:hover,.dr-trigger[aria-expanded=true],.dr-dock button:enabled:hover {background:var(--dsw-alias-bg-layer-3,color-mix(in srgb,currentColor 12%,transparent))}
+.dr-trigger[aria-expanded=true]{border-color:currentColor}
+.dr-dock {
+  --line:var(--dsw-alias-border-l3,color-mix(in srgb,currentColor 20%,transparent));
+  --muted:var(--dsw-alias-label-secondary,color-mix(in srgb,currentColor 75%,transparent));
+  position:fixed;inset:auto;margin:0;box-sizing:border-box;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--dsw-radius-panel,16px);padding:0;
+  background:var(--dsw-menu-surface-fill,var(--dsw-alias-bg-layer-2,Canvas));
+  backdrop-filter:var(--dsw-menu-backdrop-filter,none);color:var(--dsw-alias-label-primary,CanvasText);
+  box-shadow:var(--dsw-elevation-prominent,0 8px 30px #0003);font:12px/1.5 system-ui;
+  font-family:var(--dsw-font-family,inherit);text-align:left;white-space:normal;overflow-wrap:anywhere;-webkit-app-region:no-drag;
+}
+.dr-dock:popover-open {display:flex;flex-direction:column}
+.dr-dock:empty {visibility:hidden}
+.dr-dock header,.dr-dock .dr-row {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dr-dock header {padding:7px 10px 5px 14px;flex:none}
+.dr-dock strong {margin-right:auto;font-size:13px}
+.dr-dock .dr-scroll {padding:0 14px 14px;overflow:auto;overscroll-behavior:contain;min-height:0}
+.dr-dock :is(input,select,button){box-sizing:border-box;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit;padding:5px 8px}
+.dr-dock :is(input,select){width:100%;background:var(--dsw-alias-bg-layer-1,color-mix(in srgb,currentColor 5%,transparent))}
+.dr-dock :is(button,summary,select){cursor:pointer}
+.dr-dock button:disabled {opacity:.5;cursor:default}
+.dr-dock header button {border:0;color:var(--muted)}
+.dr-dock header button:last-child {font-size:17px;line-height:1}
+.dr-dock .dr-tones {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:7px 0 0;padding:3px;border-radius:8px;background:var(--dsw-alias-bg-layer-1,color-mix(in srgb,currentColor 6%,transparent));border:1px solid var(--line)}
+.dr-dock .dr-tones button {border:0;border-radius:6px;padding:4px 6px;font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.dr-dock .dr-tones button[aria-pressed=true] {color:inherit;font-weight:600;background:var(--dsw-alias-bg-layer-3,color-mix(in srgb,currentColor 14%,transparent));box-shadow:inset 0 0 0 1px var(--line)}
+.dr-dock .dr-tones span {font-size:11px;opacity:.85;margin-inline-start:2px}
+.dr-dock .dr-picker {margin:8px 0}
+.dr-dock .dr-choice {user-select:none;touch-action:none;cursor:grab;border-radius:8px}
+.dr-dock .dr-choice:active {cursor:grabbing}
+.dr-dock .dr-choice:focus:not(:focus-visible) {outline:none}
+.dr-dock .dr-choice:focus-visible {outline:2px solid currentColor;outline-offset:1px}
+.dr-dock .dr-choice:has([aria-setsize="1"]) {touch-action:auto;cursor:default}
+.dr-dock .dr-choice [role=option] {box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 9px;border-radius:7px;color:var(--muted)}
+.dr-dock .dr-choice [role=option]:hover {background:color-mix(in srgb,currentColor 6%,transparent)}
+.dr-dock .dr-choice [aria-selected=true] {font-weight:600;color:inherit;background:color-mix(in srgb,currentColor 12%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.dr-dock .dr-item-text {flex:1;min-width:0;line-height:18px}
+.dr-dock .dr-item-text>div {display:flex;align-items:center;gap:8px}
+.dr-dock .dr-item-text span {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.dr-dock .dr-item-tags {color:var(--muted);font-weight:400}
+.dr-dock .dr-cache {flex:none;font-size:12px;font-weight:500;white-space:nowrap}
+.dr-dock .dr-cache[data-cached=true] {color:light-dark(#05703e,#64dc9e)}
+.dr-dock .dr-cache[data-cached=false] {color:light-dark(#b32335,#ff8990)}
+.dr-dock .dr-seek>span {width:10ch;text-align:center;flex:none}
+.dr-dock .dr-scroll {scrollbar-gutter:stable;overflow-anchor:none}
+/* Keep the top controls stationary while the document scrolls below them. */
+.dr-dock .dr-read-output {height:0;display:flow-root;overflow:visible}
+.dr-dock .dr-read-output pre {padding-bottom:16px}
+.dr-dock .dr-read-jump {padding:0;border:none;line-height:18px}
+.dr-dock .dr-row:has(h3) {height:20px;white-space:nowrap}
+.dr-dock .dr-row>code {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-dock .dr-row>a {flex:none}
+.dr-dock .dr-controls select {width:100%;min-width:0}
+.dr-dock .dr-seek {display:flex;align-items:center;gap:8px;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.dr-dock .dr-seek input {flex:1;cursor:pointer;accent-color:var(--dsw-alias-label-primary,CanvasText);padding:0;margin:0;background:transparent;min-width:0}
+.dr-dock .dr-seek button {width:28px;height:28px;padding:0;font:18px/1 system-ui}
+.dr-dock .dr-strip {display:flex;flex:none;gap:3px}
+.dr-dock i {width:17px;height:17px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--line)}
+.dr-dock :is(code,summary,a,.dr-muted){color:var(--muted)}
+.dr-dock h3 {font:600 12px/1.5 system-ui;margin:0}
+.dr-dock .dr-row:has(h3){border-top:1px solid var(--line);padding-top:9px;margin:10px 0 4px}
+.dr-dock .dr-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+.dr-dock .dr-controls select {grid-column:1/-1}
+.dr-dock .dr-primary {background:var(--dsw-alias-label-primary,CanvasText);color:var(--dsw-alias-bg-layer-1,Canvas)}
+.dr-dock .dr-primary:enabled:hover {background:var(--dsw-alias-label-primary,CanvasText);opacity:.85}
+.dr-dock option {background:Canvas;color:CanvasText}
+.dr-dock .dr-pages {margin-top:8px;flex-wrap:wrap}
+.dr-dock pre {white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace;user-select:text}
+.dr-dock pre code {color:inherit}
